@@ -403,3 +403,32 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
     .proceso-pasos li::after { display: none; }
 }
 .glosario th { background: none; color: var(--texto); font-size: .86rem; width: 190px; vertical-align: top; border-bottom: 1px solid var(--grid); }
+
+/* ---------- Página Power BI ---------- */
+.acciones-portada { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.boton-primario { display: inline-flex; align-items: center; gap: .45rem; background: var(--banda); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: .9rem; border-radius: 10px; padding: .5rem .95rem; }
+.boton-primario:hover { filter: brightness(1.12); }
+.boton-primario .icono { width: 16px; height: 16px; }
+.acciones-portada .boton-sec { display: inline-flex; align-items: center; text-decoration: none; font-size: .9rem; padding: .5rem .95rem; border-radius: 10px; }
+.pbi-intro { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(220px, 1fr); gap: 1rem; align-items: start; }
+.pbi-video video { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--borde); background: #fff; }
+.pbi-datos { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.pbi-datos li { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+    padding: .75rem 1rem; display: flex; align-items: baseline; gap: .7rem; font-size: .86rem; color: var(--texto-2); }
+.pbi-datos b { font-size: 1.45rem; color: var(--serie-1-fuerte); min-width: 2.6rem; font-variant-numeric: tabular-nums; }
+.pbi-grande img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--borde); }
+.pbi-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; margin-top: .8rem; }
+.pbi-controles { display: flex; gap: .4rem; align-items: center; }
+.pbi-controles .boton-sec { text-decoration: none; font-size: .85rem; padding: .35rem .75rem; }
+.pbi-miniaturas { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .55rem; }
+.pbi-miniaturas button { width: 100%; font: inherit; cursor: pointer; background: var(--superficie); border: 2px solid var(--borde); border-radius: 10px;
+    padding: .3rem; display: flex; flex-direction: column; gap: .3rem; color: var(--texto-2); font-size: .72rem; text-align: left; transition: border-color .15s, transform .15s; }
+.pbi-miniaturas button:hover { border-color: var(--texto-3); transform: translateY(-2px); }
+.pbi-miniaturas button.activa { border-color: var(--serie-1); color: var(--texto); font-weight: 600; }
+.pbi-miniaturas img { width: 100%; height: auto; border-radius: 5px; display: block; }
+.pbi-miniaturas span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .15rem; }
+@media (max-width: 1000px) {
+    .pbi-intro { grid-template-columns: minmax(0, 1fr); }
+    .pbi-miniaturas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

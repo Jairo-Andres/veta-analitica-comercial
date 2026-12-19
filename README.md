@@ -4,17 +4,23 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 **Veta** es el nombre del proyecto: la veta es la línea natural del mármol. La empresa real no se nombra. Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
 
-**[Ver la demo en vivo](https://veta-analitica.vercel.app)**
+**[Ver la demo en vivo](https://veta-analitica.vercel.app)** · **[Ver el tablero de Power BI](https://veta-analitica.vercel.app/powerbi)**
 
 ![Recorrido de 20 segundos por la demo: proceso animado, filtros por trimestre y unidad de negocio, asesores, radar de demanda y tema oscuro](docs/img/demo.gif)
 
 | | |
 |---|---|
-| **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
+| **Demo web** | Visor en Blazor WebAssembly: 11 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
 | **Tablero** | Power BI de 9 páginas sobre el mismo modelo estrella, en formato `.pbip` · `powerbi/` |
 | **Pipeline** | Python + pandas orquestado con Apache Airflow 3 · `etl/`, `airflow/` |
 | **Radar en vivo** | 6 fuentes públicas (DANE, datos.gov.co, festivos) en DuckDB, DAGs por fuente conectados con *Assets* · `etl/fuentes/`, `etl/radar.py` |
 | **Calidad** | 19 chequeos del modelo + 5 del radar, 13 pruebas con pytest, CI en GitHub Actions |
+
+### El tablero en Power BI
+
+Nueve páginas, una por objetivo de negocio, con segmentadores sincronizados, meta mensual ajustable y navegación por botones. Las 9 páginas también se ven en la web, en [/powerbi](https://veta-analitica.vercel.app/powerbi).
+
+![Recorrido de 30 segundos por el Power BI: portada, cuadro de control, filtro cruzado al hacer clic en una barra y páginas de mercado, precios y calidad](docs/img/powerbi_recorrido.gif)
 
 ![Resumen del visor web](docs/img/web_home.png)
 
@@ -57,7 +63,7 @@ El radar es una señal, no un pronóstico validado: ver [limitaciones](#limitaci
 
 ### Tablero en Power BI
 
-Nueve páginas, una por objetivo de negocio, con segmentadores comunes, meta mensual ajustable y navegación por botones. Mismo sistema visual que el visor web.
+El mismo sistema visual que el visor web. El recorrido animado está [arriba](#el-tablero-en-power-bi) y la galería completa, en [/powerbi](https://veta-analitica.vercel.app/powerbi).
 
 ![Resumen del negocio](docs/img/powerbi_resumen.jpg)
 

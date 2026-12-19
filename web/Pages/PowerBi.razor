@@ -1,0 +1,84 @@
+@page "/powerbi"
+
+<PageTitle>Tablero en Power BI · Veta</PageTitle>
+
+<Encabezado Titulo="Tablero en Power BI" Etiqueta="El tablero original"
+            Pregunta="Las 9 páginas del Power BI que construimos para el director comercial, tal como se ven en Power BI Desktop.">
+    Este visor web replica sus medidas y su diseño; aquí está el original. Cada página responde un objetivo de negocio (OB, ver el
+    <a href="proyecto#glosario">glosario</a>) y tiene segmentadores sincronizados (filtros que se mantienen al cambiar de página)
+    y botones de navegación.
+</Encabezado>
+
+<div class="pbi-intro">
+    <figure class="grafico pbi-video">
+        <video src="img/powerbi/recorrido.mp4" poster="img/powerbi/resumen.webp" autoplay muted loop playsinline preload="metadata"
+               aria-label="Recorrido de 30 segundos por el tablero de Power BI: inicio, resumen, mercado, precios y calidad"></video>
+        <p class="grafico-fuente">Recorrido de 30 s en Power BI Desktop: botón al cuadro de control, filtro cruzado al hacer clic en una barra y cambio de página.</p>
+    </figure>
+    <ul class="pbi-datos">
+        <li><b>9</b><span>páginas: inicio, cuadro de control y 7 de análisis</span></li>
+        <li><b>42</b><span>medidas DAX (fórmulas de Power BI)</span></li>
+        <li><b>3 + 7</b><span>tablas de hechos y dimensiones en el modelo</span></li>
+        <li><b>6</b><span>segmentadores sincronizados: mes, trimestre, UEN, asesor, segmento y zona</span></li>
+        <li><b>1</b><span>parámetro «Meta mensual» que recalcula el cumplimiento</span></li>
+    </ul>
+</div>
+
+<h2>Las 9 páginas</h2>
+<section class="pbi-galeria" aria-label="Galería de páginas del Power BI">
+    <figure class="grafico pbi-grande">
+        <a href="@($"img/powerbi/{actual.Archivo}.webp")" target="_blank" rel="noopener" title="Abrir en tamaño completo">
+            <img src="@($"img/powerbi/{actual.Archivo}.webp")" alt="@($"Página {actual.Nombre} del Power BI")" width="1992" height="1152" />
+        </a>
+        <figcaption class="pbi-pie">
+            <div>
+                <span class="grafico-titulo">@(indice + 1). @actual.Nombre</span>
+                <span class="grafico-sub">@actual.Descripcion</span>
+            </div>
+            <div class="pbi-controles">
+                @if (actual.Ruta is not null)
+                {
+                    <a class="boton-sec" href="@actual.Ruta">Ver en la web</a>
+                }
+                <button class="boton-sec" @onclick="() => Mover(-1)" aria-label="Página anterior">←</button>
+                <button class="boton-sec" @onclick="() => Mover(1)" aria-label="Página siguiente">→</button>
+            </div>
+        </figcaption>
+    </figure>
+    <ol class="pbi-miniaturas">
+        @for (var i = 0; i < Paginas.Length; i++)
+        {
+            var j = i;
+            <li>
+                <button class="@(i == indice ? "activa" : "")" @onclick="() => indice = j" aria-current="@(i == indice ? "true" : null)">
+                    <img src="@($"img/powerbi/{Paginas[i].Archivo}-mini.webp")" alt="" loading="lazy" width="480" height="278" />
+                    <span>@(i + 1). @Paginas[i].Nombre</span>
+                </button>
+            </li>
+        }
+    </ol>
+</section>
+
+<p class="nota">Capturas exportadas desde Power BI Desktop con los datos anonimizados. El proyecto (.pbip) está en la carpeta
+    <code>powerbi/</code> del repositorio; se abre en Power BI Desktop después de correr <code>configurar.ps1</code>.</p>
+
+@code {
+    private record Pagina(string Archivo, string Nombre, string Descripcion, string? Ruta);
+
+    private static readonly Pagina[] Paginas =
+    [
+        new("inicio", "Inicio", "Portada con botones a cada sección del tablero.", null),
+        new("resumen", "Resumen del negocio", "Cuadro de control: los indicadores de OB1 a OB7, venta mensual frente a la meta y metas 2023.", ""),
+        new("ventas", "Ventas", "OB1: venta neta mes a mes, medidor de cumplimiento y venta acumulada; marcadores para ver gráfico o tabla.", ""),
+        new("portafolio", "Portafolio", "OB2: venta y m² por UEN (unidad de negocio) y los 10 materiales que más venden.", "portafolio"),
+        new("asesores", "Fuerza de ventas", "OB3: venta por asesor, concentración de los 3 primeros y base de comisión.", "asesores"),
+        new("clientes", "Clientes", "OB4: curva de Pareto, clientes activos por mes y peso de empresas frente a personas.", "clientes"),
+        new("mercado", "Mercado", "OB5: mapa de avisos de vivienda en Cartagena, zonas y estacionalidad frente a las ventas.", "mercado"),
+        new("precios", "Precios reales", "OB6: venta nominal frente a real, inflación (IPC) y precio del m² de vivienda por zona.", "precios"),
+        new("calidad", "Calidad del dato", "OB7: anulaciones, devoluciones y las facturas anuladas de mayor valor.", "calidad"),
+    ];
+
+    private int indice = 1;
+    private Pagina actual => Paginas[indice];
+    private void Mover(int paso) => indice = (indice + paso + Paginas.Length) % Paginas.Length;
+}
