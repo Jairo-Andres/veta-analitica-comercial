@@ -7,7 +7,7 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 | | |
 |---|---|
 | **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
-| **Tablero** | Power BI (formato `.pbip`, 9 páginas, 30+ medidas DAX) · `powerbi/` |
+| **Tablero** | Power BI de 9 páginas sobre el mismo modelo (la copia anonimizada `.pbip` se agrega en `powerbi/`) |
 | **Pipeline** | Python + pandas orquestado con Apache Airflow 3 · `etl/`, `airflow/` |
 | **Radar en vivo** | 6 fuentes públicas (DANE, datos.gov.co, festivos) en DuckDB, DAGs por fuente conectados con *Assets* · `etl/fuentes/`, `etl/radar.py` |
 | **Calidad** | 19 chequeos del modelo + 5 del radar, 13 pruebas con pytest, CI en GitHub Actions |
@@ -80,6 +80,23 @@ flowchart LR
     AT & AL --> R[DAG radar_demanda<br/>construir → validar → publicar]
     R --> RJ[(radar.json)] --> BZ2[Blazor: Radar y Salud del pipeline]
 ```
+
+### Airflow funcionando
+
+Los cinco DAGs corriendo en Airflow 3.4. `radar_demanda` no tiene horario: lo disparan los *Assets* que emiten las cargas. En la tercera captura se ve una ejecución en rojo: la validación detuvo la publicación del radar hasta que se corrigió la causa, que es justo para lo que está.
+
+| DAGs | Cargas del DANE | Radar disparado por datos |
+|---|---|---|
+| ![DAGs](docs/img/airflow_dags.png) | ![fuentes_dane](docs/img/airflow_fuentes_dane.png) | ![radar_demanda](docs/img/airflow_radar_demanda.png) |
+
+Fuera de Airflow, el flujo [`Radar en vivo`](.github/workflows/radar.yml) de GitHub Actions corre cada lunes `python -m etl.actualizar_radar`, que hace la misma secuencia. Si el DANE publicó algo nuevo, guarda el `radar.json` en el repositorio y el demo se actualiza solo.
+
+### Limitaciones y validación
+
+- **Los pesos del índice son un supuesto de negocio**, no un modelo entrenado: 35 % vivienda estrato 4-6, 30 % cemento, 15 % no residencial y 10 % para la TRM y el costo de construcción, que restan. El visor deja moverlos en escenarios.
+- **No se pudo validar contra ventas.** Solo hay 12 meses de ventas (2022). La mayor correlación entre el índice y la venta real fue 0,50 con 6 meses de rezago, que con 12 datos no es significativa. Lo honesto es presentarlo como señal de contexto, no como pronóstico.
+- **Las ventas son de 2022 y el mercado de Properati de 2020-2021**, así que se comparan por mes del año y no por fecha.
+- **Los montos están anonimizados.** Sirven para proporciones y tendencias, no para cifras absolutas de la empresa.
 
 ## Arquitectura
 
@@ -156,7 +173,7 @@ cd web
 dotnet run                    # o: dotnet publish -c Release y servir wwwroot
 ```
 
-**Power BI.** Abrir `powerbi/LITOS.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
+**Power BI** (cuando esté la copia anonimizada en `powerbi/`). Abrir `powerbi/LITOS.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
 
 ## Estructura
 
@@ -168,13 +185,15 @@ etl/fuentes/     lectores de DANE (ELIC, ECG, ICOCED, IPC), TRM y calendario
 etl/almacen.py   DuckDB con upsert y bitácora de cargas; etl/radar.py índice adelantado
 airflow/         5 DAGs, Assets, Dockerfile y docker-compose
 web/             visor Blazor WebAssembly (gráficos SVG propios, sin librerías)
-powerbi/         informe y modelo semántico en formato PBIP
+powerbi/         informe y modelo semántico en formato PBIP (en preparación)
 tests/           pruebas de reglas de negocio y privacidad
 docs/img/        capturas
 ```
 
-## Créditos
+## Créditos y licencia
 
 Proyecto final de Visualización de Datos, Pontificia Universidad Javeriana, 2026-2. Trabajo en equipo de tres personas. Pipeline de Airflow, anonimización y visor web: Jairo Andrés Sierra.
 
-Fuentes públicas: [Properati Colombia](https://www.kaggle.com/) (avisos 2020-2021) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).
+Fuentes públicas: DANE ([ELIC](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/licencias-de-construccion), [cemento gris](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/estadisticas-de-cemento-gris), [ICOCED](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-costos-de-la-construccion-de-edificaciones-icoced)), [TRM en datos.gov.co](https://www.datos.gov.co/d/32sa-8pi3), Properati Colombia (avisos 2020-2021, dataset público de Properati) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).
+
+Código bajo licencia [MIT](LICENSE); los datos tienen la nota de uso que está al final de ese archivo.

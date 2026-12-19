@@ -1,0 +1,39 @@
+name: Radar en vivo
+
+# Cada lunes descarga las fuentes públicas (DANE, TRM, festivos), recalcula el radar y,
+# si cambió, publica el nuevo radar.json en el repositorio. Vercel redespliega el visor solo.
+on:
+  schedule:
+    - cron: "0 12 * * 1"     # lunes 7:00 a. m. hora de Colombia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Descargar fuentes y recalcular el radar
+        run: python -m etl.actualizar_radar
+      - name: Publicar si hay datos nuevos
+        run: |
+          git add web/wwwroot/data/radar.json data/modelo/fact_radar_mes.csv
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el radar."
+          else
+            git config user.name "litos-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Radar: actualización automática $(date -u +%Y-%m-%d)"
+            git push
+          fi
