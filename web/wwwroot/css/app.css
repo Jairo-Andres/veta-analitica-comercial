@@ -695,3 +695,40 @@ footer { align-items: center; padding: 1.3rem 2.25rem; }
 .portada-cifras span { color: rgb(255 255 255 / .78); font-weight: 500; }
 @media (max-width: 900px) { .portada { padding: 1.4rem; } .portada h1 { font-size: 1.6rem; } .portada-cifras b { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .portada-etiqueta i { animation: none; } .portada-cifras div:hover { transform: none; } }
+
+/* ---------- Lo que encontramos: resultados destacados ---------- */
+.resultados-cabeza { margin: 2.2rem 0 1rem; padding-left: .9rem; border-left: 5px solid var(--serie-1); }
+.resultados-cabeza h2 { margin: 0; font-size: 1.45rem; }
+.resultados-cabeza p { margin: .25rem 0 0; color: var(--texto-2); font-size: .95rem; }
+.resultados-cabeza p b { color: var(--texto); }
+.portada + .proceso + .resultados-cabeza, .proceso + .resultados-cabeza { margin-top: 2.2rem; }
+.tarjetas-hallazgos { gap: 1rem; }
+.tarjeta-h { --c: var(--serie-1); --c-suave: var(--serie-1-suave); position: relative; overflow: hidden; gap: .45rem; padding: 1.15rem 1.2rem 1rem;
+    border-top: 0; background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%), var(--superficie); }
+.tarjeta-h.mercado { --c: var(--serie-2); --c-suave: color-mix(in srgb, var(--serie-2) 14%, var(--superficie)); }
+.tarjeta-h.alerta { --c: var(--alerta); --c-suave: var(--alerta-suave); }
+.tarjeta-h::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, transparent)); }
+.tarjeta-h:hover { border-color: var(--c); }
+.tarjeta-h-cabeza { display: flex; align-items: center; gap: .55rem; }
+.tarjeta-h-icono { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--c-suave); color: var(--c); }
+.tarjeta-h-icono .icono { width: 19px; height: 19px; }
+.tarjeta-h-id { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.tarjeta-h .cifra { font-size: 2.2rem; line-height: 1.05; margin-top: .2rem; color: var(--c); }
+.tarjeta-h.mercado .cifra, .tarjeta-h.alerta .cifra { color: var(--c); }
+.tarjeta-h .cifra small { font-size: .9rem; font-weight: 600; color: var(--texto-3); }
+.tarjeta-h-titulo { font-size: 1rem; font-weight: 750; color: var(--texto); }
+.tarjeta-h p { font-size: .88rem; line-height: 1.5; }
+.tarjeta-h p b { color: var(--texto); }
+.tarjeta-h-accion { display: block; font-size: .82rem; line-height: 1.45; color: var(--texto-2); background: var(--superficie-2); border: 1px dashed var(--borde);
+    border-radius: 10px; padding: .55rem .7rem; margin-top: .2rem; }
+.tarjeta-h-accion b { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--bueno); margin-bottom: .1rem; }
+.tarjeta-h .ir { color: var(--c); font-weight: 700; padding-top: .3rem; }
+.tarjeta-h:hover .ir .icono { transform: translateX(3px); }
+.tarjeta-h .ir .icono { transition: transform .15s; }
+@media (max-width: 900px) { .tarjeta-h .cifra { font-size: 1.8rem; } }
+
+/* ---------- Tarjeta de marca en tema claro ---------- */
+:root:not([data-tema="oscuro"]) .menu-autor { background: linear-gradient(160deg, #ffffff, #f3f6fb); border-color: var(--borde); box-shadow: 0 6px 18px rgb(16 24 40 / .08); }
+:root:not([data-tema="oscuro"]) .menu-autor-marca strong { color: #141518; }
+:root:not([data-tema="oscuro"]) .menu-autor-rol { color: #6b7380; border-top-color: var(--borde); }
+:root:not([data-tema="oscuro"]) .autor-placa { fill: #eef1f5; stroke: #cfd5de; stroke-width: 1.2; }

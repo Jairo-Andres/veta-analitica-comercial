@@ -31,39 +31,60 @@
 
     <Proceso />
 
-    <h2>Lo que encontramos</h2>
+    <div class="resultados-cabeza">
+        <h2>Lo que encontramos</h2>
+        <p>Los resultados del análisis: cada hallazgo trae <b>la cifra que lo prueba</b>, por qué importa y <b>qué haría la sala con él</b>.</p>
+    </div>
     <div class="tarjetas-hallazgos">
         <a class="tarjeta-h" href="asesores">
+            <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="personas" /></span><span class="tarjeta-h-id">H3 · Fuerza de ventas</span></span>
             <span class="cifra">@Pct(d.Kpis.ConcentracionTop3, 0)</span>
-            <p>de la venta depende de solo 3 asesores. Una renuncia pone en riesgo el mes.</p>
+            <strong class="tarjeta-h-titulo">Tres personas sostienen la sala</strong>
+            <p>de la venta depende de solo <b>3 asesores</b>. Una ausencia o una renuncia <b>pone en riesgo el mes completo</b>; la meta 2023 es bajar a 85 % o menos.</p>
+            <span class="tarjeta-h-accion"><b>Qué hacer</b>Repartir cartera, documentar clientes clave y tener un plan si falta alguno de los tres.</span>
             <span class="ir">Ver asesores <Icono Nombre="flecha" /></span>
         </a>
         <a class="tarjeta-h" href="clientes">
+            <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="cliente" /></span><span class="tarjeta-h-id">H4 · Clientes</span></span>
             <span class="cifra">@d.Pareto.Clientes80 de @Num(d.Pareto.ClientesTotal)</span>
-            <p>clientes explican el 80 % de la venta. Las empresas pesan @Pct(PctEmpresas(d), 0).</p>
+            <strong class="tarjeta-h-titulo">Pocas empresas, mucha venta</strong>
+            <p>clientes explican el <b>80 % de la venta</b>. Las empresas pesan <b>@Pct(PctEmpresas(d), 0)</b> de lo que se vende.</p>
+            <span class="tarjeta-h-accion"><b>Qué hacer</b>Programa de cuentas clave para las empresas y una campaña para que las personas vuelvan.</span>
             <span class="ir">Ver clientes <Icono Nombre="flecha" /></span>
         </a>
         <a class="tarjeta-h" href="precios">
-            <span class="cifra">@Pct(CrecReal(d), 0) <small style="font-size:.9rem;color:var(--texto-3)">y no @Pct(CrecNominal(d), 0)</small></span>
-            <p>es el crecimiento real del 2.º semestre: la inflación de @Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) % se comía una parte.</p>
+            <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="pesos" /></span><span class="tarjeta-h-id">H6 · Precios reales</span></span>
+            <span class="cifra">@Pct(CrecReal(d), 0) <small>y no @Pct(CrecNominal(d), 0)</small></span>
+            <strong class="tarjeta-h-titulo">Parte del crecimiento es inflación</strong>
+            <p>es el crecimiento <b>real</b> del 2.º semestre: la inflación de <b>@Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) %</b> se comía una parte de lo que parecía crecer.</p>
+            <span class="tarjeta-h-accion"><b>Qué hacer</b>Fijar la meta en pesos reales para que una inflación alta no parezca un buen año.</span>
             <span class="ir">Ver precios reales <Icono Nombre="flecha" /></span>
         </a>
         <a class="tarjeta-h alerta" href="calidad">
+            <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="escudo" /></span><span class="tarjeta-h-id">H7 · Calidad del dato</span></span>
             <span class="cifra">1 factura</span>
-            <p>mal digitada explica el @Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado, 0) de todo el valor anulado del año.</p>
+            <strong class="tarjeta-h-titulo">Un error de digitación lo explica casi todo</strong>
+            <p>mal digitada, con un <b>precio unitario de miles de millones</b>, explica el <b>@Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado, 0)</b> de todo el valor anulado del año.</p>
+            <span class="tarjeta-h-accion"><b>Qué hacer</b>Validar en el sistema de facturación precios unitarios fuera de rango antes de emitir.</span>
             <span class="ir">Ver calidad del dato <Icono Nombre="flecha" /></span>
         </a>
         <a class="tarjeta-h mercado" href="mercado">
+            <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="edificio" /></span><span class="tarjeta-h-id">H5 · Mercado</span></span>
             <span class="cifra">1-2 meses</span>
-            <p>antes de que repunte la venta, ya suben los avisos de vivienda en Cartagena.</p>
+            <strong class="tarjeta-h-titulo">La oferta sube antes que la venta</strong>
+            <p>antes de que repunte la venta, ya suben los avisos de vivienda en Cartagena: se disparan en <b>enero y febrero</b> y la sala repunta en <b>marzo</b>.</p>
+            <span class="tarjeta-h-accion"><b>Qué hacer</b>Usar el alza de avisos de enero y febrero para preparar inventario y campañas en las zonas con más proyectos nuevos.</span>
             <span class="ir">Ver mercado <Icono Nombre="flecha" /></span>
         </a>
         @if (radar is not null)
         {
             var (viv, ant) = VariacionLicencias(radar);
-            <a class="tarjeta-h mercado" href="radar">
+            <a class="tarjeta-h @(viv < ant ? "alerta" : "mercado")" href="radar">
+                <span class="tarjeta-h-cabeza"><span class="tarjeta-h-icono"><Icono Nombre="radar" /></span><span class="tarjeta-h-id">@(viv < ant ? "R2" : "R1") · Radar en vivo</span></span>
                 <span class="cifra">@(viv < ant ? "−" : "+")@Pct(Math.Abs(viv / ant - 1), 0)</span>
-                <p>m² de vivienda licenciados en Cartagena en @(radar.Resumen.Hasta / 100) frente a @(radar.Resumen.Hasta / 100 - 1): señal de menos obras para acabados.</p>
+                <strong class="tarjeta-h-titulo">@(viv < ant ? "La señal más adelantada se apagó" : "Vienen más obras para acabados")</strong>
+                <p>m² de vivienda licenciados en Cartagena en <b>@(radar.Resumen.Hasta / 100)</b> frente a @(radar.Resumen.Hasta / 100 - 1): la licencia anticipa la obra, y la obra llega a acabados <b>en algo más de un año</b>.</p>
+                <span class="tarjeta-h-accion"><b>Qué hacer</b>@(viv < ant ? "Cuidar el inventario importado y buscar obras comerciales y hoteleras que compensen." : "Usar las licencias de estratos altos para planear compras de piedra importada con un año de anticipación.")</span>
                 <span class="ir">Ver radar en vivo <Icono Nombre="flecha" /></span>
             </a>
         }
