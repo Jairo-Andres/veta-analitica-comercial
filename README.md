@@ -6,6 +6,8 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 **[Ver la demo en vivo](https://veta-analitica.vercel.app)**
 
+![Recorrido de 20 segundos por la demo: resumen, radar de demanda, mercado, asesores y salud del pipeline](docs/img/demo.gif)
+
 | | |
 |---|---|
 | **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
