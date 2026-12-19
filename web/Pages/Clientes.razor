@@ -4,30 +4,80 @@
 <PageTitle>Clientes · LITOS</PageTitle>
 
 <Cargando Datos="Datos" Context="d">
-    <h1>Clientes</h1>
-    <p class="bajada">OB2: aumentar los clientes que vuelven a comprar.</p>
+    <Encabezado Etiqueta="OB2 · Clientes" Titulo="Clientes" Pregunta="¿Quién compra y cuántos vuelven?" />
 
     <section class="kpis">
-        <Kpi Titulo="Clientes activos" Valor="@Num(d.Kpis.Clientes)" />
+        <Kpi Titulo="Clientes que compraron" Valor="@Num(d.Kpis.Clientes)" Nota="en 2022" />
         <Kpi Titulo="Clientes recurrentes" Valor="@Pct(d.Kpis.PctClientesRecurrentes)" Nota="compran en 2 o más meses" />
-        <Kpi Titulo="80 % de la venta" Valor="@($"{d.Pareto.Clientes80} clientes")" Nota="@($"de {Num(d.Pareto.ClientesTotal)} en total")" Estado="alerta" />
+        <Kpi Titulo="Hacen el 80 % de la venta" Valor="@($"{d.Pareto.Clientes80} clientes")" Estado="alerta" EtiquetaEstado="Muy concentrado"
+             Nota="@($"{Pct(d.Pareto.Clientes80 / (double)d.Pareto.ClientesTotal)} de {Num(d.Pareto.ClientesTotal)}")" />
     </section>
 
-    <BarList Titulo="Venta por segmento" Formatear="Millones"
-                 Barras="@(d.Segmentos.Select(s => new Barra(s.Nombre, s.VentaNeta, $"{Pct(s.Participacion)} · {Num(s.Clientes)} clientes")).ToList())" />
-    <LineChart Titulo="Curva de Pareto: % de la venta según % de clientes" Alto="200"
+    <div class="dos-columnas">
+        <LineChart Titulo="¿Cuántos clientes hacen la venta?" Subtitulo="Eje horizontal: % de clientes, de mayor a menor compra · eje vertical: % acumulado de la venta"
+                   Ancho="520" Alto="300" EtiquetaFinal="false"
                    Etiquetas="@(d.Pareto.Curva.Select((_, i) => $"{Math.Round(i * 100.0 / (d.Pareto.Curva.Count - 1))} %").ToList())"
-                   Series="@([new Serie("% acumulado de la venta", "var(--serie-1)", d.Pareto.Curva.Select(x => (double?)x).ToList())])"
-                   Referencia="0.8" EtiquetaReferencia="80 %"
+                   IndicesEje="@EjePareto(d)"
+                   Series="@([new Serie("% de la venta", "var(--serie-1)", d.Pareto.Curva.Select(x => (double?)x).ToList())])"
+                   Referencia="0.8" EtiquetaReferencia="80 % de la venta"
+                   Anotaciones="@([new LineChart.Anotacion(Cruce(d), $"{d.Pareto.Clientes80} clientes")])"
                    Formatear="v => Pct(v, 0)" />
+        <figure class="grafico">
+            <figcaption><div>
+                <span class="grafico-titulo">Empresas frente a personas</span>
+                <span class="grafico-sub">Qué parte de la venta y qué parte de los clientes es cada segmento</span>
+            </div></figcaption>
+            @{ var seg = d.Segmentos.OrderByDescending(x => x.VentaNeta).ToList(); var totalCli = seg.Sum(x => x.Clientes); }
+            <div class="apiladas">
+                <div class="apilada-fila">
+                    <span class="apilada-titulo">% de la venta</span>
+                    <div class="apilada">
+                        @for (var i = 0; i < seg.Count; i++)
+                        {
+                            <span class="seg seg-@i" style="width:@Ancho(seg[i].Participacion)" title="@($"{seg[i].Nombre}: {Pct(seg[i].Participacion)} de la venta")">@Pct(seg[i].Participacion, 0)</span>
+                        }
+                    </div>
+                </div>
+                <div class="apilada-fila">
+                    <span class="apilada-titulo">% de los clientes</span>
+                    <div class="apilada">
+                        @for (var i = 0; i < seg.Count; i++)
+                        {
+                            var c = seg[i].Clientes / (double)totalCli;
+                            <span class="seg seg-@i" style="width:@Ancho(c)" title="@($"{seg[i].Nombre}: {Num(seg[i].Clientes)} clientes")">@Pct(c, 0)</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="leyenda" style="margin-top:.9rem">
+                @for (var i = 0; i < seg.Count; i++)
+                {
+                    <span class="leyenda-item"><i style="--c:@(i == 0 ? "var(--serie-1)" : "var(--serie-3)");height:10px;width:10px;border-radius:3px"></i>@seg[i].Nombre · @Millones(seg[i].VentaNeta) · @Num(seg[i].Clientes) clientes</span>
+                }
+            </div>
+            <p class="grafico-fuente">Las empresas son un tercio de los clientes y casi cuatro quintos de la venta.</p>
+        </figure>
+    </div>
 
-    <LineChart Titulo="Clientes por mes" Etiquetas="Meses(d)" Formatear="v => Num(v)"
+    <LineChart Titulo="Clientes por mes" Subtitulo="Activos = compraron ese mes · nuevos = primera compra del año" Etiquetas="Meses(d)" Formatear="v => Num(v)" Area="false"
                Series="@([new Serie("Activos", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.Clientes).ToList()),
-                          new Serie("Nuevos", "var(--serie-2)", d.VentasMes.Select(m => (double?)m.ClientesNuevos).ToList())])" />
-    <p class="nota">Enero cuenta a todos como nuevos porque los datos empiezan en 2022.</p>
+                          new Serie("Nuevos", "var(--serie-3)", d.VentasMes.Select(m => (double?)m.ClientesNuevos).ToList())])"
+               Fuente="Enero cuenta a todos como nuevos porque los datos empiezan en 2022." />
 
-    <Hallazgo Id="H4" Titulo="Pocas empresas, mucha venta">
+    <Hallazgo Id="H4" Titulo="Pocas empresas, mucha venta"
+              Accion="Programa de cuentas clave para las 32 empresas y una campaña para que las personas vuelvan.">
         @d.Pareto.Clientes80 clientes explican el 80 % de la venta, y las empresas aportan @Pct(d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion)
         con menos de la mitad de los clientes.
     </Hallazgo>
 </Cargando>
+
+@code {
+    private static string Ancho(double f) => (f * 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private static int Cruce(Tablero d) => Math.Max(0, d.Pareto.Curva.FindIndex(x => x >= 0.8));
+    private static int[] EjePareto(Tablero d)
+    {
+        var n = d.Pareto.Curva.Count - 1;
+        return [0, (int)Math.Round(n * .25), (int)Math.Round(n * .5), (int)Math.Round(n * .75), n];
+    }
+}

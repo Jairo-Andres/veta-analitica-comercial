@@ -1,34 +1,87 @@
-@* Barras horizontales en HTML: etiqueta, barra y valor siempre visibles (sin depender del tooltip). *@
+@* Barras horizontales en HTML. Etiqueta y valor siempre visibles (no dependen del tooltip).
+   - Maximo: muestra los N primeros y agrupa el resto en "Otros".
+   - Si hay valores negativos, las barras salen de un eje central (divergente). *@
 <figure class="grafico">
     @if (!string.IsNullOrEmpty(Titulo))
     {
-        <figcaption><span class="grafico-titulo">@Titulo</span></figcaption>
+        <figcaption>
+            <div>
+                <span class="grafico-titulo">@Titulo</span>
+                @if (!string.IsNullOrEmpty(Subtitulo))
+                {
+                    <span class="grafico-sub">@Subtitulo</span>
+                }
+            </div>
+        </figcaption>
     }
-    <ul class="barras">
-        @foreach (var b in Barras)
+    <ul class="barras @(Divergente ? "divergente" : "") @(Compacta ? "compacta" : "")">
+        @foreach (var b in Visibles)
         {
             <li title="@($"{b.Etiqueta}: {Formatear(b.Valor)}{(b.Detalle is null ? "" : " · " + b.Detalle)}")">
-                <span class="barra-etiqueta">@b.Etiqueta</span>
-                <span class="barra-pista">
-                    <span class="barra-relleno" style="width:@Ancho(b.Valor);background:@(b.Destacada ? ColorDestacado : Color)"></span>
+                <span class="barra-etiqueta">
+                    <span class="barra-nombre">@b.Etiqueta</span>
+                    @if (b.Detalle is not null && !Compacta)
+                    {
+                        <small>@b.Detalle</small>
+                    }
                 </span>
-                <span class="barra-valor">@Formatear(b.Valor)@if (b.Detalle is not null) {<small>@b.Detalle</small>}</span>
+                <span class="barra-pista">
+                    @if (Divergente)
+                    {
+                        <span class="barra-relleno @(b.Valor < 0 ? "neg" : "pos")"
+                              style="width:@Ancho(b.Valor);background:@ColorDe(b)"></span>
+                    }
+                    else
+                    {
+                        <span class="barra-relleno" style="width:@Ancho(b.Valor);background:@ColorDe(b)"></span>
+                    }
+                </span>
+                <span class="barra-valor">@Formatear(b.Valor)</span>
             </li>
         }
     </ul>
+    @if (!string.IsNullOrEmpty(Fuente))
+    {
+        <p class="grafico-fuente">@Fuente</p>
+    }
 </figure>
 
 @code {
     [Parameter, EditorRequired] public List<Barra> Barras { get; set; } = [];
     [Parameter] public string? Titulo { get; set; }
+    [Parameter] public string? Subtitulo { get; set; }
+    [Parameter] public string? Fuente { get; set; }
     [Parameter] public string Color { get; set; } = "var(--serie-1)";
     [Parameter] public string ColorDestacado { get; set; } = "var(--serie-1-fuerte)";
+    [Parameter] public string ColorNegativo { get; set; } = "var(--alerta)";
+    /// <summary>Si es true, las barras no destacadas se pintan en gris para que resalten las destacadas.</summary>
+    [Parameter] public bool AtenuarResto { get; set; }
+    [Parameter] public int? Maximo { get; set; }
+    [Parameter] public string EtiquetaOtros { get; set; } = "Otros";
+    [Parameter] public bool Compacta { get; set; }
     [Parameter] public Func<double, string> Formatear { get; set; } = v => Num(v);
+
+    private bool Divergente => Barras.Any(b => b.Valor < 0) && Barras.Any(b => b.Valor > 0) && Barras.Min(b => b.Valor) < -0.05 * Barras.Max(b => Math.Abs(b.Valor));
+
+    private List<Barra> Visibles
+    {
+        get
+        {
+            if (Maximo is not int n || Barras.Count <= n + 1) return Barras;
+            var resto = Barras.Skip(n).ToList();
+            return [.. Barras.Take(n), new Barra($"{EtiquetaOtros} ({resto.Count})", resto.Sum(b => b.Valor), null)];
+        }
+    }
+
+    private string ColorDe(Barra b) =>
+        Divergente && b.Valor < 0 ? ColorNegativo :
+        b.Destacada ? ColorDestacado :
+        AtenuarResto ? "var(--neutro)" : Color;
 
     private string Ancho(double v)
     {
-        var max = Barras.Count == 0 ? 1 : Barras.Max(x => Math.Abs(x.Valor));
-        var p = max == 0 ? 0 : Math.Abs(v) / max * 100;
+        var max = Visibles.Count == 0 ? 1 : Visibles.Max(x => Math.Abs(x.Valor));
+        var p = max == 0 ? 0 : Math.Abs(v) / max * (Divergente ? 50 : 100);
         return p.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
     }
 }

@@ -17,31 +17,45 @@ else
     var (alto, altoAnt) = Acumulado(m => m.M2Estrato46);
     var a = r.Resumen.Hasta / 100;
 
-    <h1>Radar de demanda de acabados · Cartagena</h1>
-    <p class="bajada">
+    <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Radar de demanda de acabados · Cartagena"
+                Pregunta="¿Viene más o menos trabajo de acabados en los próximos meses?">
         Una sala de piedra vende cuando las obras llegan a acabados. Este índice combina datos públicos que se mueven antes:
-        licencias de construcción y despachos de cemento (DANE), dólar (Banco de la República vía datos.gov.co) y costos de
-        construcción (ICOCED). Lo actualiza Airflow cada vez que una fuente publica un mes nuevo.
-    </p>
+        licencias de construcción y despachos de cemento (DANE), el dólar (TRM) y el costo de construir (ICOCED).
+        Airflow lo recalcula solo cuando una fuente publica un mes nuevo.
+    </Encabezado>
 
     <section class="kpis">
-        <Kpi Titulo="@($"Índice de demanda · {Mes(ultimo.IdMes)}")" Valor="@Num(ultimo.Indice ?? 0, 1)"
-             Nota="@(ultimo.Indice >= 100 ? "por encima del promedio 2019-hoy (100)" : "por debajo del promedio 2019-hoy (100)")"
-             Estado="@(ultimo.Indice >= 100 ? "ok" : "alerta")" />
-        <Kpi Titulo="Cambio en 3 meses" Valor="@Signo((ultimo.Indice ?? 0) - (hace3.Indice ?? 0))" Nota="@($"desde {Mes(hace3.IdMes)}")" />
-        <Kpi Titulo="Licencias → cemento" Valor="@($"{mejor.Meses} meses")" Nota="@($"rezago con mayor correlación (r = {Num(mejor.Correlacion, 2)})")" />
-        <Kpi Titulo="Meses analizados" Valor="@Num(r.Resumen.Meses)" Nota="@($"{Mes(r.Resumen.Desde)} a {Mes(r.Resumen.Hasta)}")" />
+        <div class="kpi @(ultimo.Indice >= 100 ? "kpi-ok" : "kpi-alerta")">
+            <span class="kpi-titulo">Índice de demanda · @Mes(ultimo.IdMes)</span>
+            <span class="kpi-valor">@Num(ultimo.Indice ?? 0, 1)</span>
+            <span class="kpi-estado"><b aria-hidden="true">@(ultimo.Indice >= 100 ? "✓" : "!")</b> @(ultimo.Indice >= 100 ? "Sobre el promedio" : "Bajo el promedio")</span>
+            <div class="medidor" title="80 = muy bajo · 100 = promedio 2019-hoy · 120 = muy alto">
+                <small>80</small><span class="medidor-barra"><i style="left:@PctMedidor(ultimo.Indice ?? 100)"></i></span><small>120</small>
+            </div>
+        </div>
+        <Kpi Titulo="Cambio en 3 meses" Valor="@Signo((ultimo.Indice ?? 0) - (hace3.Indice ?? 0))" Nota="@($"puntos desde {Mes(hace3.IdMes)}")" />
+        <Kpi Titulo="Licencias → obra" Valor="@($"{mejor.Meses} meses")" Nota="@($"rezago con mayor correlación con el cemento (r = {Num(mejor.Correlacion, 2)})")" />
+        <Kpi Titulo="@($"Vivienda licenciada en {a}")" Valor="@((viv < vivAnt ? "−" : "+") + Pct(Math.Abs(viv / vivAnt - 1), 0))" Estado="@(viv < vivAnt ? "alerta" : "ok")"
+             EtiquetaEstado="@(viv < vivAnt ? "Señal de menos obras" : "Más obras en camino")" Nota="@($"ene-{Mes(r.Resumen.Hasta)[..3].ToLower()} frente a {a - 1}")" />
     </section>
 
-    <LineChart Titulo="Índice adelantado de demanda (promedio = 100)" Etiquetas="etiquetas" DesdeCero="false"
-               Formatear="v => Num(v, 1)" FormatoEjeY="v => Num(v)" Referencia="100" EtiquetaReferencia="Promedio"
+    <LineChart Titulo="Índice adelantado de demanda" Subtitulo="Promedio enero 2019 - hoy = 100 · sobre 100, más demanda de acabados que lo normal"
+               Etiquetas="etiquetas" DesdeCero="false" Alto="300"
+               Formatear="v => Num(v, 1)" FormatoEjeY="v => Num(v)" Referencia="100"
+               Anotaciones="@Extremos()"
                Series="@([new Serie("Índice", "var(--serie-1)", r.Meses.Select(m => m.Indice).ToList())])" />
 
     <div class="dos-columnas">
-        <BarList Titulo="@($"Qué mueve el índice en {Mes(ultimo.IdMes)} (puntos sobre 100)")" Formatear="Signo"
-                 ColorDestacado="var(--alerta)" Barras="@Aportes(ultimo)" />
+        <BarList Titulo="@($"¿Qué mueve el índice en {Mes(ultimo.IdMes)}?")" Subtitulo="Puntos que suma (azul) o resta (rojo) cada componente frente a 100"
+                 Formatear="Signo" Barras="@Aportes(ultimo)" />
         <figure class="grafico escenario">
-            <figcaption><span class="grafico-titulo">Escenario: ¿y si los próximos 3 meses…?</span></figcaption>
+            <figcaption>
+                <div>
+                    <span class="grafico-titulo">Simula un escenario</span>
+                    <span class="grafico-sub">¿Y si en los próximos 3 meses cada componente cambia…?</span>
+                </div>
+                <button class="boton-sec" @onclick="Reiniciar">Reiniciar</button>
+            </figcaption>
             @foreach (var c in Componentes)
             {
                 <label>
@@ -51,33 +65,38 @@ else
                     <b>@(escenario[c.Clave] > 0 ? "+" : "")@escenario[c.Clave] %</b>
                 </label>
             }
-            @{ var nuevo = (ultimo.Indice ?? 0) + DeltaEscenario(); }
-            <p class="escenario-resultado">
-                Índice estimado: <strong>@Num(nuevo, 1)</strong>
-                <span>(@Signo(nuevo - (ultimo.Indice ?? 0)) frente a hoy)</span>
-            </p>
-            <p class="nota">Aproximación lineal: mueve el promedio de 3 meses de cada componente y recalcula su puntaje z con la historia.</p>
+            @{ var delta = DeltaEscenario(); }
+            <div class="escenario-resultado">
+                <span>Índice estimado</span>
+                <strong>@Num((ultimo.Indice ?? 0) + delta, 1)</strong>
+                <span class="@(delta > 0.05 ? "sube" : delta < -0.05 ? "baja" : "")">@(Math.Abs(delta) < 0.05 ? "sin cambio" : $"{Signo(delta)} puntos")</span>
+            </div>
+            <p class="grafico-fuente">Aproximación lineal: mueve el promedio de 3 meses de cada componente y recalcula su puntaje z con la historia.</p>
         </figure>
     </div>
 
-    <LineChart Titulo="m² de vivienda estrato 4-6 licenciados (promedio 3 meses)" Etiquetas="etiquetas" Alto="220"
-                   Formatear="v => Num(v)" Series="@([new Serie("m² licenciados", "var(--serie-2)", Media3(r.Meses.Select(m => m.M2Estrato46)))])" />
-        <LineChart Titulo="Despachos de cemento gris a Bolívar, toneladas (promedio 3 meses)" Etiquetas="etiquetas" Alto="220"
-                   Formatear="v => Num(v)" Series="@([new Serie("Toneladas", "var(--serie-2)", Media3(r.Meses.Select(m => m.Cemento)))])" />
+    <h2>Las señales, una por una</h2>
+    <LineChart Titulo="m² de vivienda estrato 4-6 licenciados en Cartagena" Subtitulo="Promedio móvil de 3 meses · DANE, Estadísticas de Licencias de Construcción" Etiquetas="etiquetas" Alto="240"
+               Formatear="v => Num(v)" Series="@([new Serie("m² licenciados", "var(--serie-2)", Media3(r.Meses.Select(m => m.M2Estrato46)))])" />
+    <LineChart Titulo="Despachos de cemento gris a Bolívar" Subtitulo="Toneladas, promedio móvil de 3 meses · DANE, Estadísticas de Cemento Gris" Etiquetas="etiquetas" Alto="240"
+               Formatear="v => Num(v)" Series="@([new Serie("Toneladas", "var(--serie-2)", Media3(r.Meses.Select(m => m.Cemento)))])" />
 
     <div class="dos-columnas">
-        <BarList Titulo="Correlación: m² licenciados hace k meses vs. cemento hoy" Formatear="v => Num(v, 2)" Color="var(--neutro)"
+        <BarList Titulo="¿Cuánto tarda una licencia en volverse obra?" Subtitulo="Correlación entre m² licenciados hace k meses y el cemento de hoy"
+                 Formatear="v => Num(v, 2)" AtenuarResto="true" ColorDestacado="var(--serie-2)" ColorNegativo="var(--neutro)" Compacta="true"
                  Barras="@(r.Rezago.Select(x => new Barra($"{x.Meses} meses", x.Correlacion, null, x.Meses == mejor.Meses)).ToList())" />
-        <BarList Titulo="Vivienda licenciada en estratos 4-6 (% de los m² del año)" Formatear="v => Pct(v)" Color="var(--serie-2)"
+        <BarList Titulo="¿Se licencia vivienda de estratos altos?" Subtitulo="% de los m² de vivienda licenciados en estratos 4, 5 y 6" Formatear="v => Pct(v)" Color="var(--serie-2)"
                  Barras="@MezclaEstrato()" />
     </div>
 
-    <Hallazgo Id="R1" Titulo="La licencia anticipa la obra, no la venta inmediata">
+    <Hallazgo Id="R1" Titulo="La licencia anticipa la obra, no la venta inmediata" Tono="mercado"
+              Accion="Usar las licencias de estratos altos para planear compras de piedra importada con un año de anticipación.">
         El metraje licenciado se parece más a los despachos de cemento de @mejor.Meses meses después que a los del mismo mes
         (correlación @Num(mejor.Correlacion, 2), moderada). Para la sala, una ola de licencias en estratos altos es una señal
-        para preparar inventario de piedra importada con más de un año de anticipación.
+        de que viene trabajo de acabados en algo más de un año.
     </Hallazgo>
-    <Hallazgo Id="R2" Titulo="El índice está arriba, pero la señal más adelantada se apagó">
+    <Hallazgo Id="R2" Titulo="El índice está arriba, pero la señal más adelantada se apagó" Tono="alerta"
+              Accion="Cuidar el inventario importado para 2027 y buscar obras comerciales y hoteleras que compensen.">
         Entre enero y @Mes(r.Resumen.Hasta)[..3].ToLower() de @a se licenciaron @Num(viv / 1000) mil m² de vivienda en Cartagena,
         @Pct(Math.Abs(viv / vivAnt - 1), 0) @(viv < vivAnt ? "menos" : "más") que en el mismo periodo de @(a - 1); en estratos 4-6 la variación es
         @(alto < altoAnt ? "−" : "+")@Pct(Math.Abs(alto / altoAnt - 1), 0). El índice se sostiene por el cemento y un dólar más barato, que reflejan
@@ -106,6 +125,18 @@ else
     ];
 
     protected override async Task OnInitializedAsync() => r = await Servicio.ObtenerRadarAsync();
+
+    private void Reiniciar() { foreach (var k in escenario.Keys.ToList()) escenario[k] = 0; }
+
+    private static string PctMedidor(double v) =>
+        (Math.Clamp((v - 80) / 40, 0, 1) * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private List<LineChart.Anotacion> Extremos()
+    {
+        var con = r!.Meses.Select((m, i) => (m, i)).Where(x => x.m.Indice is not null).ToList();
+        var mn = con.MinBy(x => x.m.Indice)!; var mx = con.MaxBy(x => x.m.Indice)!;
+        return [new(mn.i, $"Mínimo: {Mes(mn.m.IdMes)}"), new(mx.i, $"Máximo: {Mes(mx.m.IdMes)}")];
+    }
 
     private static string Signo(double v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Num(Math.Abs(v), 1);
 

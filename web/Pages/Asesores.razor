@@ -4,19 +4,25 @@
 <PageTitle>Asesores · LITOS</PageTitle>
 
 <Cargando Datos="Datos" Context="d">
-    <h1>Fuerza de ventas</h1>
-    <p class="bajada">OB3: bajar la dependencia de pocos asesores. Los nombres reales se reemplazaron por códigos ordenados por venta.</p>
+    <Encabezado Etiqueta="OB3 · Fuerza de ventas" Titulo="Fuerza de ventas"
+                Pregunta="¿Qué tanto depende la sala de pocos asesores?">
+        Los nombres reales se reemplazaron por códigos ordenados por venta (Asesor 01 es quien más vende).
+    </Encabezado>
 
     <section class="kpis">
-        <Kpi Titulo="Top 3 asesores" Valor="@Pct(d.Kpis.ConcentracionTop3)" Estado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "alerta" : "ok")" Nota="de la venta neta" />
-        <Kpi Titulo="Asesores con venta" Valor="@d.Asesores.Count(a => a.VentaNeta > 0).ToString()" />
+        <Kpi Titulo="Venta en los 3 primeros" Valor="@Pct(d.Kpis.ConcentracionTop3)" Estado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "alerta" : "ok")"
+             EtiquetaEstado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "Dependencia alta" : "Repartida")" Nota="meta propuesta: menos de 80 %" />
+        <Kpi Titulo="Solo el Asesor 01" Valor="@Pct(d.Asesores[0].Participacion)" Nota="@($"{Num(d.Asesores[0].Documentos)} documentos en el año")" />
+        <Kpi Titulo="Asesores con venta" Valor="@d.Asesores.Count(a => a.VentaNeta > 0).ToString()" Nota="@($"los otros {d.Asesores.Count(a => a.VentaNeta > 0) - 3} suman {Pct(1 - d.Kpis.ConcentracionTop3)}")" />
     </section>
 
-    <BarList Titulo="Venta neta por asesor" Formatear="Millones"
-             Barras="@(d.Asesores.Select((a, i) => new Barra(a.Nombre.Replace("Seller_SIN_COMISION", "Sin comisión"), a.VentaNeta, $"{Pct(a.Participacion)} · {Num(a.Documentos)} documentos", i < 3)).ToList())" />
+    <BarList Titulo="Venta neta por asesor" Subtitulo="Azul = los tres primeros · el resto se agrupa al final"
+             Formatear="Millones" Maximo="7" EtiquetaOtros="Otros asesores" AtenuarResto="true" ColorDestacado="var(--serie-1)"
+             Barras="@(d.Asesores.Select((a, i) => new Barra(a.Nombre.Replace("Asesor SIN_COMISION", "Sin comisión"), a.VentaNeta, $"{Pct(a.Participacion)} · {Num(a.Documentos)} documentos", i < 3)).ToList())" />
 
-    <Hallazgo Id="H3" Titulo="Tres personas sostienen la sala">
+    <Hallazgo Id="H3" Titulo="Tres personas sostienen la sala" Tono="alerta"
+              Accion="Repartir cartera, documentar clientes clave y tener un plan si falta alguno de los tres.">
         Los tres primeros asesores concentran @Pct(d.Kpis.ConcentracionTop3) de la venta. Una ausencia o una renuncia
-        pone en riesgo el mes; conviene repartir cartera y documentar clientes clave.
+        pone en riesgo el mes completo.
     </Hallazgo>
 </Cargando>

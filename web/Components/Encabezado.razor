@@ -1,0 +1,24 @@
+@* Encabezado de página: a qué objetivo responde, el título y la pregunta de negocio. *@
+<header class="encabezado">
+    @if (!string.IsNullOrEmpty(Etiqueta))
+    {
+        <span class="encabezado-etiqueta @(Tono is null ? "" : "tono-" + Tono)">@Etiqueta</span>
+    }
+    <h1>@Titulo</h1>
+    @if (!string.IsNullOrEmpty(Pregunta))
+    {
+        <p class="encabezado-pregunta">@Pregunta</p>
+    }
+    @if (ChildContent is not null)
+    {
+        <p class="bajada">@ChildContent</p>
+    }
+</header>
+
+@code {
+    [Parameter] public string? Etiqueta { get; set; }
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public string? Pregunta { get; set; }
+    [Parameter] public string? Tono { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

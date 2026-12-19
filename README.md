@@ -6,7 +6,7 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 | | |
 |---|---|
-| **Demo web** | Visor en Blazor WebAssembly · `web/` |
+| **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
 | **Tablero** | Power BI (formato `.pbip`, 9 páginas, 30+ medidas DAX) · `powerbi/` |
 | **Pipeline** | Python + pandas orquestado con Apache Airflow 3 · `etl/`, `airflow/` |
 | **Radar en vivo** | 6 fuentes públicas (DANE, datos.gov.co, festivos) en DuckDB, DAGs por fuente conectados con *Assets* · `etl/fuentes/`, `etl/radar.py` |
@@ -60,6 +60,15 @@ Cada componente se suaviza con un promedio de 3 meses y se lleva a puntaje z; si
 En la página **Radar de demanda** del visor, el panel de escenarios deja mover cada componente (por ejemplo, el dólar +10 %) y ver cómo cambia el índice.
 
 ![Radar de demanda](docs/img/web_radar.png)
+
+<details><summary>Más capturas (modo oscuro, clientes, calidad, pipeline)</summary>
+
+![Radar en modo oscuro](docs/img/web_radar_oscuro.png)
+![Clientes](docs/img/web_clientes.png)
+![Calidad del dato](docs/img/web_calidad.png)
+![Salud del pipeline](docs/img/web_pipeline.png)
+
+</details>
 
 ```mermaid
 flowchart LR

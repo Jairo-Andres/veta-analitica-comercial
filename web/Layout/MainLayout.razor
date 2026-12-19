@@ -1,29 +1,46 @@
 @inherits LayoutComponentBase
+@inject NavigationManager Nav
 
-<div class="app">
+<div class="app @(menuAbierto ? "menu-abierto" : "")">
     <header class="barra-superior">
-        <a class="marca" href="">LITOS <span>Tablero comercial 2022</span></a>
-        <span class="aviso-datos">Caso real con datos anonimizados</span>
+        <button class="boton-menu" @onclick="() => menuAbierto = !menuAbierto" aria-label="Abrir menú" aria-expanded="@menuAbierto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <a class="marca" href="">
+            <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="8" class="logo-fondo" />
+                <path d="M9 22 L14 12 L18 18 L21 14 L24 22 Z" class="logo-piedra" />
+            </svg>
+            <span class="marca-texto">LITOS <small>Analítica comercial</small></span>
+        </a>
+        <span class="aviso-datos" title="Los montos están multiplicados por un factor secreto; proporciones y hallazgos son los reales.">
+            <i aria-hidden="true"></i> Caso real · datos anonimizados
+        </span>
     </header>
-    <nav class="menu" aria-label="Secciones">
-        <NavLink href="" Match="NavLinkMatch.All">Resumen</NavLink>
-        <NavLink href="portafolio">Portafolio</NavLink>
-        <NavLink href="asesores">Asesores</NavLink>
-        <NavLink href="clientes">Clientes</NavLink>
-        <NavLink href="mercado">Mercado</NavLink>
-        <NavLink href="precios">Precios reales</NavLink>
-        <NavLink href="calidad">Calidad del dato</NavLink>
+    <nav class="menu" aria-label="Secciones" @onclick="() => menuAbierto = false">
+        <span class="menu-grupo">Tablero 2022</span>
+        <NavLink href="" Match="NavLinkMatch.All"><Icono Nombre="inicio" />Resumen</NavLink>
+        <NavLink href="portafolio"><Icono Nombre="cubos" />Portafolio</NavLink>
+        <NavLink href="asesores"><Icono Nombre="personas" />Asesores</NavLink>
+        <NavLink href="clientes"><Icono Nombre="cliente" />Clientes</NavLink>
+        <NavLink href="mercado"><Icono Nombre="edificio" />Mercado</NavLink>
+        <NavLink href="precios"><Icono Nombre="pesos" />Precios reales</NavLink>
+        <NavLink href="calidad"><Icono Nombre="escudo" />Calidad del dato</NavLink>
         <span class="menu-grupo">En vivo · datos públicos</span>
-        <NavLink href="radar">Radar de demanda</NavLink>
-        <NavLink href="pipeline">Salud del pipeline</NavLink>
-        <NavLink href="proyecto">Cómo se hizo</NavLink>
+        <NavLink href="radar"><Icono Nombre="radar" />Radar de demanda<span class="punto-vivo" aria-label="en vivo"></span></NavLink>
+        <NavLink href="pipeline"><Icono Nombre="flujo" />Salud del pipeline</NavLink>
+        <span class="menu-grupo">Proyecto</span>
+        <NavLink href="proyecto"><Icono Nombre="engranaje" />Cómo se hizo</NavLink>
     </nav>
     <main>
         @Body
     </main>
     <footer>
-        Proyecto de Visualización de Datos (PUJ, 2026-2) · Datos de ventas anonimizados ·
-        Mercado: Properati 2020-2021 · Radar: DANE (ELIC, ECG, ICOCED, IPC) y TRM de datos.gov.co ·
-        <a href="https://github.com/Jairo-Andres" target="_blank" rel="noopener">GitHub</a>
+        <span>Ventas 2022 anonimizadas · Mercado: Properati 2020-2021 · Radar: DANE (ELIC, ECG, ICOCED, IPC) y TRM de datos.gov.co</span>
+        <span>Hecho con Python, Airflow, DuckDB y Blazor · <a href="https://github.com/Jairo-Andres" target="_blank" rel="noopener">GitHub</a></span>
     </footer>
 </div>
+
+@code {
+    private bool menuAbierto;
+}

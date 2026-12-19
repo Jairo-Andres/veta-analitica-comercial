@@ -1,9 +1,20 @@
-<div class="kpi @(Estado is null ? "" : "kpi-" + Estado)">
+@* Tarjeta de indicador: la cifra grande, qué significa y, si aplica, un estado con ícono y texto (nunca solo color). *@
+<div class="kpi @(Estado is null ? "" : "kpi-" + Estado)" title="@Ayuda">
     <span class="kpi-titulo">@Titulo</span>
     <span class="kpi-valor">@Valor</span>
+    @if (Estado is not null && EtiquetaEstado is not null)
+    {
+        <span class="kpi-estado"><b aria-hidden="true">@(Estado == "ok" ? "✓" : "!")</b> @EtiquetaEstado</span>
+    }
     @if (Nota is not null)
     {
-        <span class="kpi-nota">@if (Estado is "alerta") {<b aria-hidden="true">▲ </b>}@Nota</span>
+        <span class="kpi-nota">@Nota</span>
+    }
+    @if (Tendencia is { Count: > 1 })
+    {
+        <svg class="kpi-tendencia" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="@Ruta()" fill="none" stroke="var(--serie-1)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+        </svg>
     }
 </div>
 
@@ -11,6 +22,19 @@
     [Parameter, EditorRequired] public string Titulo { get; set; } = "";
     [Parameter, EditorRequired] public string Valor { get; set; } = "";
     [Parameter] public string? Nota { get; set; }
-    /// <summary>null, "ok" o "alerta". Siempre va con texto, nunca solo color.</summary>
+    /// <summary>null, "ok" o "alerta".</summary>
     [Parameter] public string? Estado { get; set; }
+    /// <summary>Texto corto que acompaña al estado, p. ej. "Sobre la meta".</summary>
+    [Parameter] public string? EtiquetaEstado { get; set; }
+    [Parameter] public string? Ayuda { get; set; }
+    [Parameter] public IReadOnlyList<double>? Tendencia { get; set; }
+
+    private string Ruta()
+    {
+        var t = Tendencia!;
+        double lo = t.Min(), hi = t.Max(), r = hi - lo == 0 ? 1 : hi - lo;
+        var ci = System.Globalization.CultureInfo.InvariantCulture;
+        return string.Join(" ", t.Select((v, i) =>
+            $"{(i == 0 ? "M" : "L")}{(i * 100.0 / (t.Count - 1)).ToString("0.#", ci)},{(22 - (v - lo) / r * 20).ToString("0.#", ci)}"));
+    }
 }

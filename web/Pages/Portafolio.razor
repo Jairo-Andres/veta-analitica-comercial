@@ -4,25 +4,36 @@
 <PageTitle>Portafolio · LITOS</PageTitle>
 
 <Cargando Datos="Datos" Context="d">
-    <h1>Portafolio y materiales</h1>
-    <p class="bajada">OB4: saber qué unidades de negocio y materiales sostienen la venta, y a qué precio por m².</p>
+    <Encabezado Etiqueta="OB4 · Portafolio" Titulo="Portafolio y materiales"
+                Pregunta="¿Qué unidades de negocio y qué obras sostienen la venta?">
+        La sala vende piedra por m² (catálogo) y también ejecuta obras completas: enchapes, mesones y zócalos.
+    </Encabezado>
 
     <section class="kpis">
         <Kpi Titulo="Piedra natural + sintética" Valor="@Pct(d.Uen.Where(u => u.Codigo is "PNAT" or "PART").Sum(u => u.Participacion))" Nota="de la venta neta" />
-        <Kpi Titulo="Precio promedio por m²" Valor="@Pesos(d.Kpis.PrecioM2)" Nota="líneas vendidas en m²" />
-        <Kpi Titulo="No operacional" Valor="@Pct(d.Kpis.PctNoOperacional)" Nota="ventas de activos y ajustes" />
+        <Kpi Titulo="Precio promedio por m²" Valor="@Pesos(d.Kpis.PrecioM2)" Nota="en las líneas que se venden por m²" />
+        <Kpi Titulo="Obras en el top 10" Valor="@($"{d.Materiales.Count(EsObra)} de {d.Materiales.Count}")" Nota="renglones que son proyectos, no catálogo" />
+        <Kpi Titulo="Venta no operacional" Valor="@Pct(d.Kpis.PctNoOperacional)" Nota="activos vendidos y ajustes" />
     </section>
 
-    <div class="dos-columnas">
-        <BarList Titulo="Venta neta por unidad de negocio" Formatear="Millones"
-                 Barras="@(d.Uen.Select(u => new Barra(u.Nombre, u.VentaNeta, Pct(u.Participacion), u.Tipo == "No operacional")).ToList())"
+    <div>
+        <BarList Titulo="¿Qué unidad de negocio vende más?" Subtitulo="Venta neta 2022 por unidad · gris = no operacional"
+                 Formatear="Millones" Maximo="7" EtiquetaOtros="Otras unidades"
+                 Barras="@(d.Uen.Select(u => new Barra(u.Nombre, u.VentaNeta, Pct(u.Participacion) + " del total", u.Tipo == "No operacional")).ToList())"
                  ColorDestacado="var(--neutro)" />
-        <BarList Titulo="Top 10 materiales y obras" Formatear="Millones"
-                 Barras="@(d.Materiales.Select(m => new Barra(m.Nombre, m.VentaNeta, m.M2 > 0 ? $"{Num(m.M2)} m²" : null)).ToList())" />
+        <BarList Titulo="Los 10 renglones que más venden" Subtitulo="Azul = proyecto de obra · gris = producto de catálogo"
+                 Formatear="Millones" AtenuarResto="true"
+                 Barras="@(d.Materiales.Select(m => new Barra(m.Nombre, m.VentaNeta, m.M2 > 0 ? $"{Num(m.M2)} m²" : "sin m²", EsObra(m))).ToList())"
+                 ColorDestacado="var(--serie-1)" />
     </div>
 
-    <Hallazgo Id="H2" Titulo="Las obras pesan tanto como el catálogo">
-        Cinco de los diez primeros renglones son proyectos de obra (enchapes, mesones, zócalos), no productos de catálogo.
-        La venta de proyectos merece su propio seguimiento.
+    <Hallazgo Id="H2" Titulo="Las obras pesan tanto como el catálogo"
+              Accion="Seguir los proyectos de obra como una línea propia, con su margen y su cartera.">
+        Cinco de los diez renglones que más venden son proyectos de obra, no productos de catálogo. Hoy se registran
+        igual que una venta de piedra por m², así que su rentabilidad no se ve.
     </Hallazgo>
 </Cargando>
+
+@code {
+    private static bool EsObra(Material m) => m.Nombre.StartsWith("Obra", StringComparison.OrdinalIgnoreCase);
+}

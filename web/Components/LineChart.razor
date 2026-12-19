@@ -1,17 +1,26 @@
-@* Gráfico de líneas en SVG puro: un solo eje Y, cruz y tooltip al pasar el mouse,
-   etiqueta directa al final de cada serie y tabla de datos como alternativa accesible. *@
+@* Gráfico de líneas en SVG puro.
+   - Un solo eje Y (nunca doble eje), cuadrícula tenue y ticks "redondos".
+   - Etiqueta directa al final de cada serie con su último valor; leyenda solo si hay 2 o más series.
+   - Área suave opcional para una sola serie, anotaciones de puntos clave y línea de referencia (meta, promedio).
+   - Cruz + tooltip al pasar el mouse y tabla "Ver datos" como alternativa accesible. *@
 
 <figure class="grafico">
     @if (!string.IsNullOrEmpty(Titulo))
     {
         <figcaption>
-            <span class="grafico-titulo">@Titulo</span>
+            <div>
+                <span class="grafico-titulo">@Titulo</span>
+                @if (!string.IsNullOrEmpty(Subtitulo))
+                {
+                    <span class="grafico-sub">@Subtitulo</span>
+                }
+            </div>
             @if (Series.Count > 1)
             {
                 <span class="leyenda">
                     @foreach (var s in Series)
                     {
-                        <span class="leyenda-item"><i style="background:@s.Color" class="@(s.Punteada ? "punteada" : "")"></i>@s.Nombre</span>
+                        <span class="leyenda-item"><i style="--c:@s.Color" class="@(s.Punteada ? "punteada" : "")"></i>@s.Nombre</span>
                     }
                 </span>
             }
@@ -19,47 +28,83 @@
     }
     <div class="lienzo" @onmouseleave="() => hover = null">
         <svg viewBox="0 0 @W @H" role="img" aria-label="@Titulo">
+            <defs>
+                @for (var j = 0; j < Series.Count; j++)
+                {
+                    <linearGradient id="@($"{id}-g{j}")" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stop-color="@Series[j].Color" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="@Series[j].Color" stop-opacity="0" />
+                    </linearGradient>
+                }
+            </defs>
             @foreach (var t in Ticks)
             {
                 <g>
-                    <line class="grid" x1="@P.L" x2="@(W - P.R)" y1="@Y(t)" y2="@Y(t)" />
-                    <text class="eje" x="@(P.L - 8)" y="@(Y(t) + 4)" text-anchor="end">@FormatoEje(t)</text>
+                    <line class="@(t == 0 && min == 0 ? "base" : "grid")" x1="@P.L" x2="@(W - P.R)" y1="@F(Y(t))" y2="@F(Y(t))" />
+                    <text class="eje" x="@(P.L - 10)" y="@F(Y(t) + 4)" text-anchor="end">@FormatoEje(t)</text>
                 </g>
             }
             @for (var i = 0; i < Etiquetas.Count; i++)
             {
-                if (i % SaltoEtiqueta == 0 || i == Etiquetas.Count - 1)
+                if (MostrarEtiquetaX(i))
                 {
-                    <g><text class="eje" x="@X(i)" y="@(H - 8)" text-anchor="middle">@Etiquetas[i]</text></g>
+                    <g><text class="eje" x="@F(X(i))" y="@(H - 6)" text-anchor="middle">@Etiquetas[i]</text></g>
                 }
             }
             @if (Referencia is double r)
             {
                 <g>
-                    <line class="referencia" x1="@P.L" x2="@(W - P.R)" y1="@Y(r)" y2="@Y(r)" />
-                    <text class="eje" x="@(P.L + 6)" y="@(Y(r) - 6)" text-anchor="start">@EtiquetaReferencia</text>
+                    <line class="referencia" x1="@P.L" x2="@(W - P.R)" y1="@F(Y(r))" y2="@F(Y(r))" />
+                    @{ var izq = ReferenciaALaIzquierda(r); }
+                    <text class="referencia-texto" x="@(izq ? P.L + 6 : W - P.R)" y="@F(Y(r) - 7)" text-anchor="@(izq ? "start" : "end")">@EtiquetaReferencia</text>
                 </g>
+            }
+            @if (Area && Series.Count == 1)
+            {
+                <path d="@RutaArea(Series[0])" fill="url(#@($"{id}-g0"))" stroke="none" />
             }
             @foreach (var s in Series)
             {
-                <path d="@Ruta(s)" fill="none" stroke="@s.Color" stroke-width="2"
-                      stroke-dasharray="@(s.Punteada ? "6 4" : null)" stroke-linejoin="round" stroke-linecap="round" />
+                <path d="@Ruta(s)" fill="none" stroke="@s.Color" stroke-width="@(s.Punteada ? 1.75 : 2.25)"
+                      stroke-dasharray="@(s.Punteada ? "5 4" : null)" stroke-linejoin="round" stroke-linecap="round" />
+            }
+            @if (Anotaciones is not null)
+            {
+                foreach (var a in Anotaciones)
+                {
+                    if (a.Indice < 0 || a.Indice >= Etiquetas.Count || Series.Count == 0 || Series[0].Valores[a.Indice] is not double va) continue;
+                    var arriba = Y(va) - P.T > 34;
+                    <g class="anotacion">
+                        <circle cx="@F(X(a.Indice))" cy="@F(Y(va))" r="4.5" fill="@Series[0].Color" class="marca" />
+                        <text x="@F(Math.Clamp(X(a.Indice), P.L + 40, W - P.R - 40))" y="@F(arriba ? Y(va) - 12 : Y(va) + 22)" text-anchor="middle">@a.Texto</text>
+                    </g>
+                }
+            }
+            @if (EtiquetaFinal)
+            {
+                foreach (var (s, y) in PosicionesFinales())
+                {
+                    <g>
+                        <circle cx="@F(X(Ultimo(s)))" cy="@F(Y(s.Valores[Ultimo(s)]!.Value))" r="3.5" fill="@s.Color" class="marca" />
+                        <text class="etiqueta-final" x="@F(X(Ultimo(s)) + 10)" y="@F(y + 4)">@Formatear(s.Valores[Ultimo(s)]!.Value)</text>
+                    </g>
+                }
             }
             @if (hover is int h)
             {
-                <line class="cruz" x1="@X(h)" x2="@X(h)" y1="@P.T" y2="@(H - P.B)" />
+                <line class="cruz" x1="@F(X(h))" x2="@F(X(h))" y1="@P.T" y2="@(H - P.B)" />
                 @foreach (var s in Series)
                 {
                     if (s.Valores[h] is double v)
                     {
-                        <circle cx="@X(h)" cy="@Y(v)" r="4.5" fill="@s.Color" class="marca" />
+                        <circle cx="@F(X(h))" cy="@F(Y(v))" r="5" fill="@s.Color" class="marca" />
                     }
                 }
             }
             @for (var i = 0; i < Etiquetas.Count; i++)
             {
                 var idx = i;
-                <rect x="@(X(i) - Paso / 2)" y="@P.T" width="@Paso" height="@(H - P.T - P.B)"
+                <rect x="@F(X(i) - Paso / 2)" y="@P.T" width="@F(Math.Max(Paso, 1))" height="@(H - P.T - P.B)"
                       fill="transparent" @onmouseover="() => hover = idx" />
             }
         </svg>
@@ -69,71 +114,123 @@
                 <strong>@Etiquetas[k]</strong>
                 @foreach (var s in Series)
                 {
-                    <div><i style="background:@s.Color"></i>@s.Nombre: <b>@(s.Valores[k] is double v ? Formatear(v) : "sin dato")</b></div>
+                    <div><i style="background:@s.Color"></i>@s.Nombre <b>@(s.Valores[k] is double v ? Formatear(v) : "sin dato")</b></div>
                 }
             </div>
         }
     </div>
+    @if (!string.IsNullOrEmpty(Fuente))
+    {
+        <p class="grafico-fuente">@Fuente</p>
+    }
     <details class="tabla-datos">
         <summary>Ver datos</summary>
-        <table>
-            <thead><tr><th></th>@foreach (var s in Series) { <th>@s.Nombre</th> }</tr></thead>
-            <tbody>
-                @for (var i = 0; i < Etiquetas.Count; i++)
-                {
-                    var fila = i;
-                    <tr><td>@Etiquetas[fila]</td>@foreach (var s in Series) { <td>@(s.Valores[fila] is double v ? Formatear(v) : "–")</td> }</tr>
-                }
-            </tbody>
-        </table>
+        <div class="tabla-scroll">
+            <table>
+                <thead><tr><th></th>@foreach (var s in Series) { <th>@s.Nombre</th> }</tr></thead>
+                <tbody>
+                    @for (var i = 0; i < Etiquetas.Count; i++)
+                    {
+                        var fila = i;
+                        <tr><td>@Etiquetas[fila]</td>@foreach (var s in Series) { <td>@(s.Valores[fila] is double v ? Formatear(v) : "–")</td> }</tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </details>
 </figure>
 
 @code {
+    public record Anotacion(int Indice, string Texto);
+
     [Parameter, EditorRequired] public IReadOnlyList<string> Etiquetas { get; set; } = [];
     [Parameter, EditorRequired] public List<Serie> Series { get; set; } = [];
     [Parameter] public string? Titulo { get; set; }
+    [Parameter] public string? Subtitulo { get; set; }
+    [Parameter] public string? Fuente { get; set; }
     [Parameter] public Func<double, string> Formatear { get; set; } = v => Num(v);
     [Parameter] public Func<double, string>? FormatoEjeY { get; set; }
     [Parameter] public double? Referencia { get; set; }
     [Parameter] public string? EtiquetaReferencia { get; set; }
     [Parameter] public bool DesdeCero { get; set; } = true;
-    [Parameter] public int Alto { get; set; } = 260;
+    [Parameter] public bool Area { get; set; } = true;
+    [Parameter] public bool EtiquetaFinal { get; set; } = true;
+    [Parameter] public List<Anotacion>? Anotaciones { get; set; }
+    /// <summary>Índices del eje X que llevan etiqueta. Si es null, se reparten unas 7.</summary>
+    [Parameter] public IReadOnlyCollection<int>? IndicesEje { get; set; }
+    [Parameter] public int Alto { get; set; } = 280;
+    /// <summary>Ancho lógico del SVG: ~960 a todo el ancho, ~480 en media columna (así el texto se ve del mismo tamaño).</summary>
+    [Parameter] public int Ancho { get; set; } = 960;
 
-    private const int W = 720;
+    private readonly string id = "lc" + Guid.NewGuid().ToString("N")[..8];
+    private int W => Ancho;
     private int H => Alto;
-    private static readonly (int L, int R, int T, int B) P = (70, 16, 14, 28);
+    private (int L, int R, int T, int B) P => (64, EtiquetaFinal ? 78 : 16, 18, 30);
     private int? hover;
     private double min, max;
     private List<double> Ticks = [];
 
     private double Paso => Etiquetas.Count > 1 ? (W - P.L - P.R) / (double)(Etiquetas.Count - 1) : W - P.L - P.R;
-    private int SaltoEtiqueta => Etiquetas.Count > 14 ? (int)Math.Ceiling(Etiquetas.Count / 6.0) : 1;
     private string FormatoEje(double v) => (FormatoEjeY ?? Formatear)(v);
+
+    private bool MostrarEtiquetaX(int i)
+    {
+        if (IndicesEje is not null) return IndicesEje.Contains(i);
+        var objetivo = Math.Max(2, (W - P.L - P.R) / 60);
+        var salto = Math.Max(1, (int)Math.Ceiling(Etiquetas.Count / (double)objetivo));
+        var ultimo = Etiquetas.Count - 1;
+        return i == ultimo || (i % salto == 0 && ultimo - i >= salto * 0.85);
+    }
 
     protected override void OnParametersSet()
     {
         var valores = Series.SelectMany(s => s.Valores).OfType<double>().ToList();
         if (Referencia is double r) valores.Add(r);
         var hi = valores.DefaultIfEmpty(1).Max();
-        var lo = DesdeCero ? 0 : valores.DefaultIfEmpty(0).Min();
+        var lo = DesdeCero ? Math.Min(0, valores.DefaultIfEmpty(0).Min()) : valores.DefaultIfEmpty(0).Min();
         var paso = PasoBonito((hi - lo) / 4);
-        min = DesdeCero ? 0 : Math.Floor(lo / paso) * paso;
+        min = Math.Floor(lo / paso) * paso;
         max = Math.Ceiling(hi / paso) * paso;
+        if (max == min) max = min + paso;
         Ticks = [];
-        for (var t = min; t <= max + paso / 2; t += paso) Ticks.Add(t);
+        for (var t = min; t <= max + paso / 2; t += paso) Ticks.Add(Math.Round(t, 10));
     }
 
     private static double PasoBonito(double bruto)
     {
         if (bruto <= 0) return 1;
         var exp = Math.Pow(10, Math.Floor(Math.Log10(bruto)));
-        var f = bruto / exp / 1.02;  // tolerancia: 1,0003 no debe saltar al siguiente paso
+        var f = bruto / exp / 1.02;
         return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * exp;
     }
 
     private double X(int i) => Etiquetas.Count > 1 ? P.L + i * Paso : P.L + (W - P.L - P.R) / 2.0;
     private double Y(double v) => P.T + (1 - (v - min) / (max - min)) * (H - P.T - P.B);
+
+    /// <summary>La etiqueta de la referencia va del lado donde las series quedan más lejos de la línea.</summary>
+    private bool ReferenciaALaIzquierda(double r)
+    {
+        var n = Etiquetas.Count;
+        double Tramo(IEnumerable<double?> vals) => vals.OfType<double>().Select(v => Math.Abs(Y(v) - Y(r))).DefaultIfEmpty(999).Min();
+        var a = Series.Select(s => Tramo(s.Valores.Take(Math.Max(2, n / 6)))).DefaultIfEmpty(999).Min();
+        var b = Series.Select(s => Tramo(s.Valores.Skip(n - Math.Max(2, n / 6)))).DefaultIfEmpty(999).Min();
+        return a > b;
+    }
+
+    private static int Ultimo(Serie s)
+    {
+        for (var i = s.Valores.Count - 1; i >= 0; i--) if (s.Valores[i] is not null) return i;
+        return -1;
+    }
+
+    /// <summary>Posición vertical de la etiqueta final de cada serie, separadas al menos 16 px.</summary>
+    private List<(Serie, double)> PosicionesFinales()
+    {
+        var lista = Series.Where(s => Ultimo(s) >= 0).Select(s => (s, y: Y(s.Valores[Ultimo(s)]!.Value))).OrderBy(x => x.y).ToList();
+        for (var i = 1; i < lista.Count; i++)
+            if (lista[i].y - lista[i - 1].y < 16) lista[i] = (lista[i].s, lista[i - 1].y + 16);
+        return lista;
+    }
 
     private string Ruta(Serie s)
     {
@@ -145,6 +242,17 @@
             sb.Append(abierto ? " L" : " M").Append(F(X(i))).Append(',').Append(F(Y(v)));
             abierto = true;
         }
+        return sb.ToString();
+    }
+
+    private string RutaArea(Serie s)
+    {
+        var puntos = s.Valores.Select((v, i) => (v, i)).Where(p => p.v is not null).ToList();
+        if (puntos.Count < 2) return "";
+        var base0 = F(Y(Math.Max(min, 0)));
+        var sb = new System.Text.StringBuilder($"M{F(X(puntos[0].i))},{base0}");
+        foreach (var (v, i) in puntos) sb.Append($" L{F(X(i))},{F(Y(v!.Value))}");
+        sb.Append($" L{F(X(puntos[^1].i))},{base0} Z");
         return sb.ToString();
     }
 

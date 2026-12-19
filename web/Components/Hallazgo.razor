@@ -1,8 +1,13 @@
-<aside class="hallazgo">
+@* Hallazgo: qué encontramos y qué hacer con eso. *@
+<aside class="hallazgo @(Tono is null ? "" : "hallazgo-" + Tono)">
     <span class="hallazgo-id">@Id</span>
     <div>
         <strong>@Titulo</strong>
         <p>@ChildContent</p>
+        @if (!string.IsNullOrEmpty(Accion))
+        {
+            <p class="hallazgo-accion"><span>Qué hacer</span> @Accion</p>
+        }
     </div>
 </aside>
 
@@ -10,4 +15,7 @@
     [Parameter, EditorRequired] public string Id { get; set; } = "";
     [Parameter, EditorRequired] public string Titulo { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Accion { get; set; }
+    /// <summary>null (azul, ventas), "mercado" (naranja) o "alerta" (rojo).</summary>
+    [Parameter] public string? Tono { get; set; }
 }

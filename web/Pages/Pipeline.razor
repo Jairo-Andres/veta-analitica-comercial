@@ -3,11 +3,10 @@
 
 <PageTitle>Salud del pipeline · LITOS</PageTitle>
 
-<h1>Salud del pipeline</h1>
-<p class="bajada">
-    Cada fuente tiene su propio DAG en Airflow. Un DAG revisa a diario si el DANE publicó un mes nuevo y solo descarga
-    cuando lo hay. Al cargar, marca un <em>Asset</em> y eso dispara el DAG del radar: no hay horarios encadenados a mano.
-</p>
+<Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Pregunta="¿Están al día los datos del radar?">
+    Cada fuente tiene su propio DAG en Airflow. Revisa si el DANE publicó un mes nuevo y solo descarga cuando lo hay.
+    Al cargar, emite un <em>Asset</em> y eso dispara el DAG del radar: no hay horarios encadenados a mano.
+</Encabezado>
 
 @if (r is null)
 {
@@ -18,19 +17,21 @@ else
     <section class="kpis">
         <Kpi Titulo="Fuentes conectadas" Valor="@Num(r.EstadoFuentes.Count)" />
         <Kpi Titulo="Filas en el almacén" Valor="@Num(r.EstadoFuentes.Sum(f => f.Filas))" Nota="DuckDB, con carga incremental (upsert)" />
-        <Kpi Titulo="Última actualización" Valor="@r.EstadoFuentes.Max(f => f.UltimaCarga)" Nota="hora UTC del último DAG exitoso" />
+        <Kpi Titulo="Última actualización" Valor="@r.EstadoFuentes.Max(f => f.UltimaCarga)![..10]" Nota="@($"{r.EstadoFuentes.Max(f => f.UltimaCarga)![11..]} UTC, último DAG exitoso")" />
+        <Kpi Titulo="Fuentes al día" Valor="@($"{r.EstadoFuentes.Count(f => AlDia(f.Periodo))} de {r.EstadoFuentes.Count}")" Estado="@(r.EstadoFuentes.All(f => AlDia(f.Periodo)) ? "ok" : "alerta")" EtiquetaEstado="@(r.EstadoFuentes.All(f => AlDia(f.Periodo)) ? "Sin atrasos" : "Revisar")" />
     </section>
 
-    <figure class="grafico">
-        <figcaption><span class="grafico-titulo">Estado por fuente</span></figcaption>
+    <h2>Estado por fuente</h2>
+    <div class="tabla-marco">
         <table class="tabla">
-            <thead><tr><th>Fuente</th><th>DAG y frecuencia</th><th>Último periodo</th><th class="num">Filas</th><th>Última carga</th></tr></thead>
+            <thead><tr><th>Fuente</th><th>Estado</th><th>DAG y frecuencia</th><th>Último dato</th><th class="num">Filas</th><th>Última carga (UTC)</th></tr></thead>
             <tbody>
                 @foreach (var f in r.EstadoFuentes)
                 {
                     var info = Info.GetValueOrDefault(f.Fuente, (f.Fuente, "–", "–"));
                     <tr>
                         <td><strong>@info.Item1</strong></td>
+                        <td>@if (AlDia(f.Periodo)) { <span class="estado ok">✓ Al día</span> } else { <span class="estado aviso">! Atrasado</span> }</td>
                         <td><code>@info.Item2</code> · @info.Item3</td>
                         <td>@PeriodoLegible(f.Periodo)</td>
                         <td class="num">@Num(f.Filas)</td>
@@ -39,10 +40,11 @@ else
                 }
             </tbody>
         </table>
-    </figure>
+    </div>
+    <p class="nota">«Al día»: el último dato tiene menos de 5 meses, el rezago normal de publicación del DANE.</p>
 
+    <h2>Cómo fluyen los datos</h2>
     <figure class="grafico">
-        <figcaption><span class="grafico-titulo">Cómo fluyen los datos</span></figcaption>
         <ol class="pasos">
             <li><b>Detectar.</b> <code>hay_periodo_nuevo</code> busca el anexo más reciente en el sitio del DANE (petición HEAD) y lo compara con la bitácora. Si no hay nada nuevo, el resto del grupo se salta.</li>
             <li><b>Cargar.</b> Descarga el Excel una sola vez, lo normaliza y hace <em>upsert</em> en DuckDB. Cada carga queda en <code>bitacora_cargas</code>.</li>
@@ -67,6 +69,13 @@ else
     };
 
     protected override async Task OnInitializedAsync() => r = await Servicio.ObtenerRadarAsync();
+
+    private static bool AlDia(string p)
+    {
+        if (p.Length == 6 && int.TryParse(p, out var id))
+            return (DateTime.Today - new DateTime(id / 100, id % 100, 1)).TotalDays < 150;
+        return true;
+    }
 
     private static string PeriodoLegible(string p) =>
         p.Length == 6 && int.TryParse(p, out var id) ? Mes(id) : p;

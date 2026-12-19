@@ -1,49 +1,122 @@
 @page "/"
 @inherits PaginaBase
 
-<PageTitle>Resumen · LITOS</PageTitle>
+<PageTitle>LITOS · Analítica comercial de una sala de piedra</PageTitle>
 
 <Cargando Datos="Datos" Context="d">
-    <h1>Resumen de ventas 2022</h1>
-    <p class="bajada">Sala de ventas de piedra natural y sintética en Cartagena. Objetivo OB1: venta real creciente y estable frente a una meta mensual.</p>
+    <section class="portada">
+        <div>
+            <span class="encabezado-etiqueta">Caso real · Cartagena, Colombia</span>
+            <h1>Qué vende una sala de piedra, a quién y cuándo</h1>
+            <p>
+                Una sala de ventas de mármol, granito y cuarzo tenía 11.192 líneas de facturación de 2022 en un Excel.
+                Las convertimos en un tablero que responde seis preguntas del director comercial, y en un radar que mira
+                hacia adelante con datos públicos del DANE.
+            </p>
+            <div class="chips">
+                <span>Python</span><span>Airflow</span><span>DuckDB</span><span>Power BI</span><span>Blazor</span>
+            </div>
+        </div>
+        <div class="portada-cifras">
+            <div><b>@MilesMillones(d.Kpis.VentaNeta)</b><span>venta neta 2022*</span></div>
+            <div><b>@Num(d.Kpis.Facturas)</b><span>facturas emitidas</span></div>
+            <div><b>@Num(d.Kpis.Clientes)</b><span>clientes que compraron</span></div>
+            <div><b>@Num(d.Kpis.M2Vendidos)</b><span>m² de piedra vendidos</span></div>
+        </div>
+    </section>
 
+    <h2>Lo que encontramos</h2>
+    <div class="tarjetas-hallazgos">
+        <a class="tarjeta-h" href="asesores">
+            <span class="cifra">@Pct(d.Kpis.ConcentracionTop3, 0)</span>
+            <p>de la venta depende de solo 3 asesores. Una renuncia pone en riesgo el mes.</p>
+            <span class="ir">Ver asesores <Icono Nombre="flecha" /></span>
+        </a>
+        <a class="tarjeta-h" href="clientes">
+            <span class="cifra">@d.Pareto.Clientes80 de @Num(d.Pareto.ClientesTotal)</span>
+            <p>clientes explican el 80 % de la venta. Las empresas pesan @Pct(PctEmpresas(d), 0).</p>
+            <span class="ir">Ver clientes <Icono Nombre="flecha" /></span>
+        </a>
+        <a class="tarjeta-h" href="precios">
+            <span class="cifra">@Pct(CrecReal(d), 0) <small style="font-size:.9rem;color:var(--texto-3)">y no @Pct(CrecNominal(d), 0)</small></span>
+            <p>es el crecimiento real del 2.º semestre: la inflación de @Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) % se comía una parte.</p>
+            <span class="ir">Ver precios reales <Icono Nombre="flecha" /></span>
+        </a>
+        <a class="tarjeta-h alerta" href="calidad">
+            <span class="cifra">1 factura</span>
+            <p>mal digitada explica el @Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado, 0) de todo el valor anulado del año.</p>
+            <span class="ir">Ver calidad del dato <Icono Nombre="flecha" /></span>
+        </a>
+        <a class="tarjeta-h mercado" href="mercado">
+            <span class="cifra">1-2 meses</span>
+            <p>antes de que repunte la venta, ya suben los avisos de vivienda en Cartagena.</p>
+            <span class="ir">Ver mercado <Icono Nombre="flecha" /></span>
+        </a>
+        @if (radar is not null)
+        {
+            var (viv, ant) = VariacionLicencias(radar);
+            <a class="tarjeta-h mercado" href="radar">
+                <span class="cifra">@(viv < ant ? "−" : "+")@Pct(Math.Abs(viv / ant - 1), 0)</span>
+                <p>m² de vivienda licenciados en Cartagena en @(radar.Resumen.Hasta / 100) frente a @(radar.Resumen.Hasta / 100 - 1): señal de menos obras para acabados.</p>
+                <span class="ir">Ver radar en vivo <Icono Nombre="flecha" /></span>
+            </a>
+        }
+    </div>
+
+    <h2>¿Cumplimos la meta mes a mes?</h2>
     <section class="kpis">
-        <Kpi Titulo="Venta neta" Valor="@MilesMillones(d.Kpis.VentaNeta)" Nota="sin líneas anuladas" />
-        <Kpi Titulo="Facturas" Valor="@Num(d.Kpis.Facturas)" Nota="@($"ticket promedio {Pesos(d.Kpis.TicketPromedio)}")" />
-        <Kpi Titulo="m² vendidos" Valor="@Num(d.Kpis.M2Vendidos)" Nota="@($"{Pesos(d.Kpis.PrecioM2)} por m²")" />
-        <Kpi Titulo="Clientes activos" Valor="@Num(d.Kpis.Clientes)" Nota="@($"{Pct(d.Kpis.PctClientesRecurrentes)} compran en 2 o más meses")" />
-        <Kpi Titulo="Cumplimiento de meta" Valor="@Pct(Cumplimiento(d))" Estado="@(Cumplimiento(d) >= 1 ? "ok" : "alerta")"
-             Nota="@($"{MesesSobreMeta(d)} de 12 meses sobre la meta")" />
+        <Kpi Titulo="Venta promedio por mes" Valor="@Millones(d.Kpis.VentaPromedioMes)" Tendencia="@(d.VentasMes.Select(m => m.VentaNeta).ToList())" />
+        <Kpi Titulo="Cumplimiento del año" Valor="@Pct(Cumplimiento(d))" Estado="@(Cumplimiento(d) >= 1 ? "ok" : "alerta")"
+             EtiquetaEstado="@(Cumplimiento(d) >= 1 ? "Sobre la meta" : "Bajo la meta")" />
+        <Kpi Titulo="Meses que cumplen" Valor="@($"{MesesSobreMeta(d)} de 12")" Nota="@($"bajo la meta: {string.Join(", ", d.VentasMes.Where(m => m.VentaNeta < meta).Select(m => m.Mes))}")" />
+        <Kpi Titulo="Ticket promedio" Valor="@Pesos(d.Kpis.TicketPromedio)" Nota="por factura" />
     </section>
 
     <div class="control">
-        <label for="meta">Meta mensual: <b>@Millones(meta ?? 0)</b></label>
+        <label for="meta">Mueve la meta mensual: <b>@Millones(meta ?? 0)</b></label>
         <input id="meta" type="range" min="400000000" max="1400000000" step="25000000"
                value="@meta" @oninput="e => meta = double.Parse(e.Value!.ToString()!)" />
-        <small>La meta es un parámetro del director comercial; arranca en el promedio mensual del año.</small>
+        <small>La meta es una decisión del director comercial. Arranca en el promedio del año; el tablero de Power BI tiene el mismo parámetro.</small>
     </div>
 
-    <LineChart Titulo="Venta neta por mes"
+    <LineChart Titulo="Venta neta por mes, 2022" Subtitulo="Millones de pesos, sin facturas anuladas"
                Etiquetas="Meses(d)"
                Series="@([new Serie("Venta neta", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.VentaNeta).ToList())])"
-               Referencia="meta" EtiquetaReferencia="Meta"
-               Formatear="Millones" />
+               Referencia="meta" EtiquetaReferencia="@($"Meta {Millones(meta ?? 0)}")"
+               Anotaciones="@([new LineChart.Anotacion(2, $"Mar {Signo(d.VentasMes[2].VarPct)}"), new LineChart.Anotacion(11, $"Dic {Signo(d.VentasMes[11].VarPct)}")])"
+               Formatear="Millones" Alto="300" />
 
-    <Hallazgo Id="H1" Titulo="El año se mueve a saltos: marzo y diciembre">
+    <Hallazgo Id="H1" Titulo="El año se mueve a saltos: marzo y diciembre"
+              Accion="Preparar inventario y asesores para marzo y diciembre; revisar por qué mayo cae.">
         Diciembre crece @Pct(d.VentasMes[^1].VarPct) frente a noviembre y marzo @Pct(d.VentasMes[2].VarPct) frente a febrero.
-        Con la meta que elijas arriba, quedan por debajo: @string.Join(", ", d.VentasMes.Where(m => m.VentaNeta < meta).Select(m => m.Mes)).
+        Un promedio mensual esconde esos picos: la meta debería ser estacional.
     </Hallazgo>
+
+    <p class="nota">* Montos anonimizados: todos los pesos están multiplicados por un mismo factor secreto. Porcentajes, variaciones y rankings son los reales.</p>
 </Cargando>
 
 @code {
     private double? meta;
+    private Radar? radar;
 
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
         if (Datos is not null) meta = Math.Round(Datos.Kpis.VentaPromedioMes / 25e6) * 25e6;
+        try { radar = await Servicio.ObtenerRadarAsync(); } catch { radar = null; }
     }
 
     private double Cumplimiento(Tablero d) => d.Kpis.VentaNeta / ((meta ?? 1) * d.VentasMes.Count);
     private int MesesSobreMeta(Tablero d) => d.VentasMes.Count(m => m.VentaNeta >= meta);
+    private static double PctEmpresas(Tablero d) => d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion ?? 0;
+    private static double CrecReal(Tablero d) => d.VentasMes.Skip(6).Sum(m => m.VentaReal) / d.VentasMes.Take(6).Sum(m => m.VentaReal) - 1;
+    private static double CrecNominal(Tablero d) => d.VentasMes.Skip(6).Sum(m => m.VentaNeta) / d.VentasMes.Take(6).Sum(m => m.VentaNeta) - 1;
+    private static string Signo(double? v) => v is null ? "" : (v >= 0 ? "+" : "−") + Pct(Math.Abs(v.Value), 0);
+
+    private static (double, double) VariacionLicencias(Radar r)
+    {
+        int a = r.Resumen.Hasta / 100, mes = r.Resumen.Hasta % 100;
+        double Suma(int anio) => r.Meses.Where(m => m.IdMes / 100 == anio && m.IdMes % 100 <= mes).Sum(m => m.M2Vivienda ?? 0);
+        return (Suma(a), Suma(a - 1));
+    }
 }

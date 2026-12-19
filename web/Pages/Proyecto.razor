@@ -2,32 +2,50 @@
 
 <PageTitle>Cómo se hizo · LITOS</PageTitle>
 
-<h1>Cómo se hizo</h1>
-<p class="bajada">Proyecto final de Visualización de Datos: un tablero de Power BI para el director comercial de una sala de ventas de piedra en Cartagena, con un pipeline de datos orquestado en Airflow y este visor web en Blazor.</p>
+<Encabezado Etiqueta="Proyecto" Titulo="Cómo se hizo">
+    Proyecto final de Visualización de Datos (Pontificia Universidad Javeriana, 2026-2): un tablero de Power BI para el director
+    comercial de una sala de ventas de piedra en Cartagena, ampliado con un pipeline en Airflow, un almacén DuckDB con datos
+    públicos y este visor en Blazor.
+</Encabezado>
 
+<h2>Del Excel al tablero</h2>
 <ol class="flujo" aria-label="Flujo de datos">
-    <li><b>Fuentes</b><span>Ventas 2022 (11.192 líneas), Properati Bolívar (11.016 avisos), IPC DANE (36 meses)</span></li>
-    <li><b>Anonimización</b><span>Nombres, documentos, productos y montos, antes de salir del equipo</span></li>
-    <li><b>Airflow</b><span>extraer → transformar ventas e inmuebles → modelo → 19 chequeos de calidad → exportar</span></li>
-    <li><b>Modelo estrella</b><span>3 tablas de hechos y 7 dimensiones con llaves Id_Mes e Id_Municipio</span></li>
-    <li><b>Power BI y web</b><span>9 páginas en Power BI con DAX; este visor replica las medidas principales</span></li>
+    <li><b>Fuentes</b><span>Ventas 2022 (11.192 líneas), Properati Bolívar (11.016 avisos), IPC del DANE y 6 fuentes públicas para el radar</span></li>
+    <li><b>Anonimización</b><span>Nombres, documentos, productos y montos, antes de que los datos salieran de la empresa</span></li>
+    <li><b>Airflow</b><span>5 DAGs: tablero 2022 y una carga por fuente que dispara el radar con Assets</span></li>
+    <li><b>Modelo y almacén</b><span>Constelación de 3 hechos y 7 dimensiones; DuckDB con carga incremental</span></li>
+    <li><b>Power BI y web</b><span>9 páginas en Power BI con DAX; este visor replica las medidas y agrega el radar</span></li>
 </ol>
 
-<h2>Anonimización con lógica</h2>
-<ul class="lista">
-    <li>La empresa real se llama aquí <b>LITOS</b>, un nombre ficticio.</li>
-    <li>Todos los valores en pesos se multiplicaron por un mismo factor secreto. Las proporciones, variaciones, rankings y hallazgos son los reales; los montos absolutos no.</li>
-    <li>Asesores y clientes pasaron a códigos (Asesor 01, Client_001). El segmento empresa / persona se conserva.</li>
-    <li>Facturas renumeradas, productos con códigos nuevos y sin marcas, direcciones, contratos ni nombres de personas.</li>
-    <li>En los avisos públicos de Properati se enmascararon teléfonos, correos y enlaces.</li>
-    <li>Fechas, cantidades, m², IPC y datos de mercado son los originales.</li>
-</ul>
+<div class="dos-columnas">
+    <figure class="grafico">
+        <figcaption><span class="grafico-titulo">Anonimización con lógica</span></figcaption>
+        <ul class="lista">
+            <li>La empresa real se llama aquí <b>LITOS</b>, un nombre ficticio.</li>
+            <li>Todos los pesos se multiplicaron por un mismo factor secreto: proporciones, variaciones, rankings y hallazgos son los reales; los montos absolutos no.</li>
+            <li>Asesores y clientes pasaron a códigos. El segmento empresa / persona se conserva.</li>
+            <li>Facturas renumeradas; productos con códigos nuevos y sin marcas, direcciones ni nombres de personas.</li>
+            <li>En los avisos de Properati se enmascararon teléfonos, correos y enlaces.</li>
+            <li>Fechas, cantidades, m², IPC y datos de mercado son los originales.</li>
+        </ul>
+    </figure>
+    <figure class="grafico">
+        <figcaption><span class="grafico-titulo">Decisiones de diseño</span></figcaption>
+        <ul class="lista">
+            <li>Cada página responde una pregunta de negocio y termina en un hallazgo con una acción.</li>
+            <li>Azul es la sala; naranja, el mercado y los datos externos; rojo y verde solo para estados, siempre con texto.</li>
+            <li>Un solo eje por gráfico. Si dos medidas tienen escalas distintas, van en gráficos separados o en un índice.</li>
+            <li>Gráficos en SVG hechos a mano: sin librerías, con tooltip, modo oscuro y tabla «Ver datos» accesible.</li>
+            <li>Los montos se muestran redondeados en millones para leer de un vistazo.</li>
+        </ul>
+    </figure>
+</div>
 
 <h2>Tecnologías</h2>
 <p class="etiquetas">
-    @foreach (var t in new[] { "Python", "pandas", "Apache Airflow 3", "Docker", "pytest", "Power BI", "DAX", "Power Query", "Blazor WebAssembly", ".NET 10", "C#", "SVG" })
+    @foreach (var t in new[] { "Python", "pandas", "Apache Airflow 3", "DuckDB", "Docker", "pytest", "GitHub Actions", "Power BI", "DAX", "Power Query", "Blazor WebAssembly", ".NET 10", "C#", "SVG" })
     {
         <span>@t</span>
     }
 </p>
-<p>Trabajo en equipo de 3 personas para la Pontificia Universidad Javeriana.</p>
+<p class="nota" style="margin-top:1rem">Trabajo en equipo de 3 personas.</p>
