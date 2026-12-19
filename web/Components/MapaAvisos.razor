@@ -18,6 +18,8 @@
 
     <div class="mapa-cuerpo">
         <svg viewBox="0 0 @Fmt(W) @Fmt(H)" role="img" aria-label="Mapa de puntos de los avisos inmobiliarios de Cartagena por zona" @onmouseleave="() => foco = null">
+            <image class="mapa-fondo mapa-fondo-claro" href="img/mapa/cartagena-claro.webp" x="0" y="0" width="@Fmt(W)" height="@Fmt(H)" preserveAspectRatio="none" />
+            <image class="mapa-fondo mapa-fondo-oscuro" href="img/mapa/cartagena-oscuro.webp" x="0" y="0" width="@Fmt(W)" height="@Fmt(H)" preserveAspectRatio="none" />
             @foreach (var c in Ordenadas)
             {
                 var (x, y) = Proyectar(c[0]!.Value, c[1]!.Value);
@@ -47,11 +49,13 @@
             <div class="mapa-lectura" aria-live="polite">
                 @if (foco is null)
                 {
+                    <span class="mapa-lectura-etiqueta">Detalle del punto</span>
                     <span class="mapa-lectura-titulo">Pasa el cursor por un punto</span>
-                    <span>o elige una zona para resaltarla.</span>
+                    <span>o elige una zona en la lista para resaltarla.</span>
                 }
                 else
                 {
+                    <span class="mapa-lectura-etiqueta">Detalle del punto</span>
                     <span class="mapa-lectura-titulo"><i style="background:@ColorZona((int)foco[3]!.Value)"></i>@M.Zonas[(int)foco[3]!.Value]</span>
                     <dl>
                         <dt>Avisos</dt><dd>@Num(foco[2]!.Value)</dd>
@@ -63,6 +67,7 @@
 
             @if (modo == "zona")
             {
+                <span class="mapa-lado-titulo">Zonas · toca para resaltar</span>
                 <ul class="mapa-leyenda" aria-label="Zonas">
                     @for (var i = 0; i < M.Zonas.Count; i++)
                     {
@@ -98,8 +103,9 @@
             </ul>
         </aside>
     </div>
-    <p class="grafico-fuente">Fuente: Properati (jul-2020 a ago-2021). Sin mapa base: la bahía, la ciénaga y el mar quedan vacíos porque ahí no hay avisos.
-        @Num(M.SinCoordenada) avisos sin coordenadas no aparecen. En el Power BI esta vista usa Azure Maps.</p>
+    <p class="grafico-fuente">Fuente: Properati (jul-2020 a ago-2021); @Num(M.SinCoordenada) avisos sin coordenadas no aparecen.
+        Mapa base dibujado con datos de © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL).
+        En el Power BI esta vista usa Azure Maps.</p>
 </figure>
 
 @code {

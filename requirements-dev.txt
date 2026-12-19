@@ -1,2 +1,5 @@
 -r requirements.txt
 pytest>=8
+# Solo para regenerar el mapa base del visor (scripts/mapa_base.py)
+shapely>=2.0
+matplotlib>=3.8
