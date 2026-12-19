@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Litos.Web;
+namespace Veta.Web;
 
 public static class Formato
 {

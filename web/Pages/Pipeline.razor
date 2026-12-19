@@ -1,7 +1,7 @@
 @page "/pipeline"
 @inject TableroService Servicio
 
-<PageTitle>Salud del pipeline · LITOS</PageTitle>
+<PageTitle>Salud del pipeline · Veta</PageTitle>
 
 <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Pregunta="¿Están al día los datos del radar?">
     Cada fuente tiene su propio DAG en Airflow. Revisa si el DANE publicó un mes nuevo y solo descarga cuando lo hay.
@@ -48,7 +48,7 @@ else
         <ol class="pasos">
             <li><b>Detectar.</b> <code>hay_periodo_nuevo</code> busca el anexo más reciente en el sitio del DANE (petición HEAD) y lo compara con la bitácora. Si no hay nada nuevo, el resto del grupo se salta.</li>
             <li><b>Cargar.</b> Descarga el Excel una sola vez, lo normaliza y hace <em>upsert</em> en DuckDB. Cada carga queda en <code>bitacora_cargas</code>.</li>
-            <li><b>Publicar el evento.</b> La tarea emite un Asset (<code>litos://almacen/licencias</code>, <code>litos://almacen/trm</code>…).</li>
+            <li><b>Publicar el evento.</b> La tarea emite un Asset (<code>veta://almacen/licencias</code>, <code>veta://almacen/trm</code>…).</li>
             <li><b>Recalcular.</b> <code>radar_demanda</code> corre cuando cualquier Asset cambia: construye la tabla mensual, valida (meses sin huecos, rangos plausibles, atraso del DANE) y solo publica si pasa.</li>
             <li><b>Mostrar.</b> El radar se exporta a <code>radar.json</code> y este sitio Blazor lo lee sin servidor.</li>
         </ol>

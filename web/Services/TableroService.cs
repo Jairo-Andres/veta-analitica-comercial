@@ -1,8 +1,8 @@
 using System.Net.Http.Json;
 using System.Text.Json;
-using Litos.Web.Models;
+using Veta.Web.Models;
 
-namespace Litos.Web.Services;
+namespace Veta.Web.Services;
 
 /// <summary>Carga una sola vez el JSON que publica el pipeline y lo comparte entre páginas.</summary>
 public class TableroService(HttpClient http)

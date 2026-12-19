@@ -1,8 +1,8 @@
-using Litos.Web.Models;
-using Litos.Web.Services;
+using Veta.Web.Models;
+using Veta.Web.Services;
 using Microsoft.AspNetCore.Components;
 
-namespace Litos.Web.Components;
+namespace Veta.Web.Components;
 
 public abstract class PaginaBase : ComponentBase
 {

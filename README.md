@@ -1,8 +1,8 @@
-# LITOS · Tablero comercial de una sala de piedra en Cartagena
+# Veta · Analítica de ventas y demanda de acabados en piedra
 
 Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de una empresa de piedra natural y sintética en Cartagena (Colombia). Cruza las ventas de 2022 con la oferta de vivienda de la ciudad y la inflación para responder qué vende, quién lo vende, a quién, cuándo y con qué calidad de registro.
 
-**LITOS es un nombre ficticio.** Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
+**Veta** es el nombre del proyecto: la veta es la línea natural del mármol. La empresa real no se nombra. Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
 
 | | |
 |---|---|
@@ -105,7 +105,7 @@ flowchart LR
     A[Ventas 2022<br/>Excel interno] -->|anonimizar_fuente.py<br/>privado| B[ventas_2022_anonimizado.csv]
     P[Properati Colombia<br/>1 M avisos] -->|preparar_properati.py| Q[properati_bolivar.csv.gz]
     I[IPC DANE] --> J[ipc_dane_mensual.csv]
-    subgraph Airflow [DAG litos_pipeline]
+    subgraph Airflow [DAG veta_pipeline]
         E[extraer] --> TV[transformar_ventas]
         E --> TI[transformar_inmuebles]
         TV --> M[construir_modelo]
@@ -134,7 +134,7 @@ El objetivo era publicar el proyecto sin exponer a la empresa, a sus clientes ni
 
 | Dato | Tratamiento | Qué se conserva |
 |---|---|---|
-| Nombre de la empresa | Nombre ficticio (LITOS) | Sector, ciudad y unidades de negocio |
+| Nombre de la empresa | No se nombra; el proyecto se llama Veta | Sector, ciudad y unidades de negocio |
 | Asesores | `ASESOR 01`…, luego `Seller_01` ordenado por venta | Ranking y concentración |
 | Clientes | `EMPRESA 0001 S.A.S.` o `CLIENTE 0001` | Segmento, recurrencia, Pareto |
 | Montos en pesos | Multiplicados por un factor único y secreto | Proporciones, variaciones, rankings, precios relativos |
@@ -165,7 +165,7 @@ python -c "from etl import radar; t, rez, res = radar.construir(); radar.validar
 cd airflow
 docker compose up --build     # http://localhost:8080
 ```
-Activar `litos_pipeline` (tablero 2022), `calendario_colombia`, `fuente_trm` y `fuentes_dane`. `radar_demanda` no tiene horario: corre solo cuando alguna fuente carga un dato nuevo.
+Activar `veta_pipeline` (tablero 2022), `calendario_colombia`, `fuente_trm` y `fuentes_dane`. `radar_demanda` no tiene horario: corre solo cuando alguna fuente carga un dato nuevo.
 
 **Visor web (.NET 10)**
 ```bash
@@ -173,7 +173,7 @@ cd web
 dotnet run                    # o: dotnet publish -c Release y servir wwwroot
 ```
 
-**Power BI** (cuando esté la copia anonimizada en `powerbi/`). Abrir `powerbi/LITOS.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
+**Power BI** (cuando esté la copia anonimizada en `powerbi/`). Abrir `powerbi/Veta.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
 
 ## Estructura
 

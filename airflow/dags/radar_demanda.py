@@ -7,7 +7,7 @@ from activos import CALENDARIO, CEMENTO, ICOCED, IPC, LICENCIAS, RADAR, TRM
 
 @dag(schedule=(LICENCIAS | CEMENTO | ICOCED | IPC | TRM | CALENDARIO),
      start_date=pendulum.datetime(2026, 1, 1, tz="America/Bogota"), catchup=False,
-     tags=["litos", "radar"], doc_md=__doc__)
+     tags=["veta", "radar"], doc_md=__doc__)
 def radar_demanda():
     @task
     def construir():

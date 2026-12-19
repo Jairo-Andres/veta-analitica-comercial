@@ -1,10 +1,10 @@
 """Activos (assets) de Airflow: cada fuente avisa cuando cambia y el radar se recalcula solo."""
 from airflow.sdk import Asset
 
-TRM = Asset("litos://almacen/trm")
-LICENCIAS = Asset("litos://almacen/licencias")
-CEMENTO = Asset("litos://almacen/cemento")
-ICOCED = Asset("litos://almacen/icoced")
-IPC = Asset("litos://almacen/ipc")
-CALENDARIO = Asset("litos://almacen/calendario")
-RADAR = Asset("litos://web/radar.json")
+TRM = Asset("veta://almacen/trm")
+LICENCIAS = Asset("veta://almacen/licencias")
+CEMENTO = Asset("veta://almacen/cemento")
+ICOCED = Asset("veta://almacen/icoced")
+IPC = Asset("veta://almacen/ipc")
+CALENDARIO = Asset("veta://almacen/calendario")
+RADAR = Asset("veta://web/radar.json")

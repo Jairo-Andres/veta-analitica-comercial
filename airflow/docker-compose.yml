@@ -12,11 +12,11 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"   # solo para demo local
       AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
-      PYTHONPATH: /opt/litos
-      LITOS_DATA: /opt/litos/data
-      LITOS_WEB: /opt/litos/web/wwwroot/data
+      PYTHONPATH: /opt/veta
+      VETA_DATA: /opt/veta/data
+      VETA_WEB: /opt/veta/web/wwwroot/data
     volumes:
       - ./dags:/opt/airflow/dags
-      - ../etl:/opt/litos/etl
-      - ../data:/opt/litos/data
-      - ../web/wwwroot/data:/opt/litos/web/wwwroot/data
+      - ../etl:/opt/veta/etl
+      - ../data:/opt/veta/data
+      - ../web/wwwroot/data:/opt/veta/web/wwwroot/data

@@ -1,4 +1,4 @@
-"""DAG del caso LITOS: orquesta el ETL que alimenta el modelo de Power BI y el visor web.
+"""DAG del caso VETA: orquesta el ETL que alimenta el modelo de Power BI y el visor web.
 
 extraer -> [transformar_ventas, transformar_inmuebles] -> construir_modelo -> validar -> exportar_web
 
@@ -14,16 +14,16 @@ ARGS = {"owner": "datos", "retries": 2, "retry_delay": timedelta(minutes=1)}
 
 
 @dag(
-    dag_id="litos_pipeline",
+    dag_id="veta_pipeline",
     description="Ventas + mercado inmobiliario + IPC -> modelo estrella para Power BI y web",
     schedule="0 6 1 * *",  # el día 1 de cada mes, 6 a. m., cuando llega el corte de ventas
     start_date=pendulum.datetime(2026, 1, 1, tz="America/Bogota"),
     catchup=False,
     default_args=ARGS,
-    tags=["litos", "etl", "power-bi"],
+    tags=["veta", "etl", "power-bi"],
     doc_md=__doc__,
 )
-def litos_pipeline():
+def veta_pipeline():
     @task
     def extraer():
         from etl import pipeline
@@ -63,4 +63,4 @@ def litos_pipeline():
     m >> validar() >> exportar_web()
 
 
-litos_pipeline()
+veta_pipeline()

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Litos.Web.Models;
+namespace Veta.Web.Models;
 
 // Espejo de web/wwwroot/data/radar.json, que publica el DAG radar_demanda.
 public record Radar(

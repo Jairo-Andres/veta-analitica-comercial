@@ -32,7 +32,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios en el radar."
           else
-            git config user.name "litos-bot"
+            git config user.name "veta-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Radar: actualización automática $(date -u +%Y-%m-%d)"
             git push

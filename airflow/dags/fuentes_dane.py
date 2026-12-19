@@ -17,7 +17,7 @@ FUENTES = {"licencias": LICENCIAS, "cemento": CEMENTO, "icoced": ICOCED, "ipc": 
 @dag(schedule="0 9 * * *", start_date=pendulum.datetime(2026, 1, 1, tz="America/Bogota"),
      catchup=False, max_active_runs=1,
      default_args={"retries": 3, "retry_delay": timedelta(minutes=15)},
-     tags=["litos", "fuente", "dane", "mensual"], doc_md=__doc__)
+     tags=["veta", "fuente", "dane", "mensual"], doc_md=__doc__)
 def fuentes_dane():
     for nombre, activo in FUENTES.items():
         @task_group(group_id=nombre)

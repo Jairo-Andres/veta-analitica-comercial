@@ -15,7 +15,7 @@ MES_TEXTO = {**{a: i for i, a in enumerate(ABREV, 1)},
                  ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
                   "septiembre", "octubre", "noviembre", "diciembre"], 1)}}
 SESION = requests.Session()
-SESION.headers["User-Agent"] = "litos-pipeline/1.0 (datos abiertos)"
+SESION.headers["User-Agent"] = "veta-pipeline/1.0 (datos abiertos)"
 
 
 def periodos_hacia_atras(hoy=None, n=6):

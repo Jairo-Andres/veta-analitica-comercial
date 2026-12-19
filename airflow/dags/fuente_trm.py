@@ -10,7 +10,7 @@ from activos import TRM
 @dag(schedule="30 8 * * 1-5",  # días hábiles, 8:30 a. m., después de que se publica la TRM
      start_date=pendulum.datetime(2026, 1, 1, tz="America/Bogota"), catchup=False,
      default_args={"retries": 3, "retry_delay": timedelta(minutes=10)},
-     tags=["litos", "fuente", "diaria"])
+     tags=["veta", "fuente", "diaria"])
 def fuente_trm():
     @task(outlets=[TRM])
     def cargar():

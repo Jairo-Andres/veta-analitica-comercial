@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Litos.Web.Models;
+namespace Veta.Web.Models;
 
 // Espejo de web/wwwroot/data/tablero.json, que genera la tarea exportar_web del pipeline.
 public record Tablero(
