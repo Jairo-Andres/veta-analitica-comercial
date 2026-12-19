@@ -133,6 +133,24 @@ def exportar(t, carpeta):
              .reset_index().sort_values("avisos", ascending=False))
     tipos_json = tipos.to_dict(orient="records")
 
+    # Mapa de puntos: avisos de Cartagena agrupados en celdas de ~165 m (0,0015°), sin servicio
+    # de mapas externo. Cada celda: [lat, lon, avisos, zona dominante, % proyectos nuevos, precio m² real].
+    caja = {"lat": [10.35, 10.495], "lon": [-75.565, -75.45]}
+    paso = 0.0015
+    geo = ctg[ctg["Latitud"].between(*caja["lat"]) & ctg["Longitud"].between(*caja["lon"])].copy()
+    geo["ci"] = (geo["Latitud"] / paso).round().astype(int)
+    geo["cj"] = (geo["Longitud"] / paso).round().astype(int)
+    cat_zona = sorted(z for z in geo["Zona"].unique() if z != "Sin identificar") + ["Sin identificar"]
+    celdas = []
+    for (ci, cj), c in geo.groupby(["ci", "cj"]):
+        zv = c.loc[c["Zona"] != "Sin identificar", "Zona"]
+        zona = (zv if len(zv) else c["Zona"]).mode().iloc[0]
+        pv = c.loc[c["Operacion"] == "Venta", "Precio_m2_2022"].median()
+        celdas.append([round(ci * paso, 4), round(cj * paso, 4), int(len(c)), cat_zona.index(zona),
+                       _r(c["Es_Proyecto_Nuevo"].mean(), 2), _r(pv, -3)])
+    mapa = {"caja": caja, "paso": paso, "zonas": cat_zona, "avisos": int(len(geo)),
+            "sin_coordenada": int(ctg["Latitud"].isna().sum()), "celdas": celdas}
+
     # --- OV7: calidad del registro
     anul = (fact[fact["Linea_Anulada"]].groupby(["NumeroDocumento", "Fecha_Dcto"])
             .agg(valor=("Total_Prod", "sum"), lineas=("Id_Linea", "size"))
@@ -169,7 +187,7 @@ def exportar(t, carpeta):
     datos = {"kpis": kpis, "cubo": cubo, "ventas_mes": serie, "uen": uen_json, "materiales": materiales,
              "asesores": asesores, "segmentos": segmentos, "pareto": pareto,
              "mercado_mes": mercado_mes, "estacionalidad": estacionalidad, "zonas": zona_json,
-             "tipos_inmueble": tipos_json, "anuladas_top": anuladas,
+             "tipos_inmueble": tipos_json, "mapa": mapa, "anuladas_top": anuladas,
              "tipos_documento": tipos_doc.to_dict(orient="records")}
     calidad = config.MODELO / "_calidad.json"
     if calidad.exists():

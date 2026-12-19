@@ -16,7 +16,8 @@ public record Tablero(
     List<Zona> Zonas,
     List<Anulada> AnuladasTop,
     Calidad? Calidad,
-    Cubo? Cubo);
+    Cubo? Cubo,
+    Mapa? Mapa);
 
 public record Kpis(
     double VentaNeta, double VentaBruta, int Facturas, double TicketPromedio,
@@ -43,3 +44,8 @@ public record Chequeo([property: JsonPropertyName("chequeo")] string Nombre, boo
 /// <summary>Cubo compacto para los filtros del visor. Cada fila:
 /// [mes 0-11, uen, asesor, cliente, documento, venta_neta, m2, venta tipo factura, factura válida 0/1, cliente activo 0/1].</summary>
 public record Cubo(List<string> Uen, List<string> Asesores, List<int> Empresa, List<double[]> Filas);
+
+/// <summary>Avisos de Cartagena agrupados en celdas. Cada celda:
+/// [lat, lon, avisos, zona (índice), % proyectos nuevos, precio m² real o null].</summary>
+public record Mapa(CajaMapa Caja, double Paso, List<string> Zonas, int Avisos, int SinCoordenada, List<double?[]> Celdas);
+public record CajaMapa(double[] Lat, double[] Lon);

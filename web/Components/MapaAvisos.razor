@@ -1,0 +1,187 @@
+@* Mapa de puntos de la oferta inmobiliaria, en SVG propio y sin servicio de mapas: cada círculo es una celda
+   de ~165 m y su tamaño, el número de avisos. La forma de la ciudad la dibujan los propios avisos. *@
+@using System.Globalization
+
+<figure class="grafico mapa-avisos">
+    <figcaption>
+        <div>
+            <span class="grafico-titulo">¿Dónde está la oferta?</span>
+            <span class="grafico-sub">@Num(M.Avisos) avisos con coordenadas en el casco urbano de Cartagena · cada punto agrupa ~165 m</span>
+        </div>
+        <div class="segmentado" role="group" aria-label="Color de los puntos">
+            @foreach (var (clave, nombre) in Modos)
+            {
+                <button class="@(modo == clave ? "activo" : "")" aria-pressed="@(modo == clave ? "true" : "false")" @onclick="() => modo = clave">@nombre</button>
+            }
+        </div>
+    </figcaption>
+
+    <div class="mapa-cuerpo">
+        <svg viewBox="0 0 @Fmt(W) @Fmt(H)" role="img" aria-label="Mapa de puntos de los avisos inmobiliarios de Cartagena por zona" @onmouseleave="() => foco = null">
+            @foreach (var c in Ordenadas)
+            {
+                var (x, y) = Proyectar(c[0]!.Value, c[1]!.Value);
+                var z = (int)c[3]!.Value;
+                var apagado = modo == "zona" && zona is not null && zona != z;
+                var celda = c;
+                <circle cx="@Fmt(x)" cy="@Fmt(y)" r="@Fmt(Radio(c[2]!.Value))" fill="@Color(c)"
+                        class="@((apagado ? "apagado" : "") + (ReferenceEquals(foco, c) ? " foco" : ""))"
+                        @onmouseenter="() => foco = celda" @onclick="() => foco = celda" />
+            }
+            @foreach (var (nombre, x, y) in Etiquetas)
+            {
+                <g><text x="@Fmt(x)" y="@Fmt(y)" class="mapa-etiqueta" text-anchor="middle">@nombre</text></g>
+            }
+            <g class="mapa-escala" transform="translate(@Fmt(W - 130) @Fmt(H - 34))">
+                <line x1="0" y1="0" x2="@Fmt(UnKm)" y2="0" />
+                <line x1="0" y1="-5" x2="0" y2="5" /><line x1="@Fmt(UnKm)" y1="-5" x2="@Fmt(UnKm)" y2="5" />
+                <g><text x="@Fmt(UnKm / 2)" y="-9" text-anchor="middle">1 km</text></g>
+            </g>
+            <g class="mapa-norte" transform="translate(@Fmt(W - 36) 40)">
+                <path d="M0 -18 L8 6 L0 1 L-8 6 Z" />
+                <g><text x="0" y="24" text-anchor="middle">N</text></g>
+            </g>
+        </svg>
+
+        <aside class="mapa-lado">
+            <div class="mapa-lectura" aria-live="polite">
+                @if (foco is null)
+                {
+                    <span class="mapa-lectura-titulo">Pasa el cursor por un punto</span>
+                    <span>o elige una zona para resaltarla.</span>
+                }
+                else
+                {
+                    <span class="mapa-lectura-titulo"><i style="background:@ColorZona((int)foco[3]!.Value)"></i>@M.Zonas[(int)foco[3]!.Value]</span>
+                    <dl>
+                        <dt>Avisos</dt><dd>@Num(foco[2]!.Value)</dd>
+                        <dt>Proyectos nuevos</dt><dd>@Pct(foco[4] ?? 0)</dd>
+                        <dt>Precio m² (venta)</dt><dd>@(foco[5] is double p ? MillonesDec(p) : "sin avisos de venta")</dd>
+                    </dl>
+                }
+            </div>
+
+            @if (modo == "zona")
+            {
+                <ul class="mapa-leyenda" aria-label="Zonas">
+                    @for (var i = 0; i < M.Zonas.Count; i++)
+                    {
+                        var k = i;
+                        <li>
+                            <button class="@(zona == k ? "activo" : zona is not null ? "apagado" : "")" aria-pressed="@(zona == k ? "true" : "false")"
+                                    @onclick="() => zona = zona == k ? null : k">
+                                <i style="background:@ColorZona(k)"></i>
+                                <span>@M.Zonas[k]</span>
+                                <b>@Num(AvisosZona[k])</b>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="mapa-rampa">
+                    <span>@(modo == "precio" ? "Precio mediano del m² (pesos dic-2022)" : "% de avisos de proyectos nuevos")</span>
+                    <div class="mapa-rampa-barra" style="background:linear-gradient(90deg, @Rampa(0), @Rampa(.5), @Rampa(1))"></div>
+                    <div class="mapa-rampa-ejes">
+                        <span>@(modo == "precio" ? MillonesDec(PMin) : "0 %")</span>
+                        <span>@(modo == "precio" ? MillonesDec(PMax) + " o más" : "50 % o más")</span>
+                    </div>
+                    <p class="grafico-fuente">Gris: celdas sin avisos de venta.</p>
+                </div>
+            }
+            <ul class="mapa-datos">
+                @foreach (var (titulo, valor, nota) in Datos)
+                {
+                    <li><span>@titulo</span><b>@valor</b><small>@nota</small></li>
+                }
+            </ul>
+        </aside>
+    </div>
+    <p class="grafico-fuente">Fuente: Properati (jul-2020 a ago-2021). Sin mapa base: la bahía, la ciénaga y el mar quedan vacíos porque ahí no hay avisos.
+        @Num(M.SinCoordenada) avisos sin coordenadas no aparecen. En el Power BI esta vista usa Azure Maps.</p>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public Mapa M { get; set; } = default!;
+
+    private static readonly (string, string)[] Modos = [("zona", "Zona"), ("precio", "Precio m²"), ("nuevos", "Proyectos nuevos")];
+    // Un color por zona; "Sin identificar" (la última) en gris
+    private static readonly string[] Paleta = ["#00b894", "#e0a100", "#8e5cc9", "#6bb8ff", "#d6457a", "#f47230", "#2b7de9"];
+
+    private const double W = 760;
+    private double H, PMin, PMax, UnKm;
+    private string modo = "zona";
+    private int? zona;
+    private double?[]? foco;
+    private List<double?[]> Ordenadas = [];
+    private int[] AvisosZona = [];
+    private List<(string, double, double)> Etiquetas = [];
+    private List<(string, string, string)> Datos = [];
+
+    protected override void OnParametersSet()
+    {
+        var kx = Math.Cos(10.42 * Math.PI / 180);
+        H = W * (M.Caja.Lat[1] - M.Caja.Lat[0]) / ((M.Caja.Lon[1] - M.Caja.Lon[0]) * kx);
+        UnKm = W * (1 / 111.32) / ((M.Caja.Lon[1] - M.Caja.Lon[0]) * kx);
+        // Las celdas grandes debajo, para que las pequeñas se puedan señalar
+        Ordenadas = M.Celdas.OrderByDescending(c => c[2]).ToList();
+        AvisosZona = Enumerable.Range(0, M.Zonas.Count).Select(z => (int)M.Celdas.Where(c => (int)c[3]!.Value == z).Sum(c => c[2]!.Value)).ToArray();
+        var precios = M.Celdas.Where(c => c[5] is not null).Select(c => c[5]!.Value).Order().ToList();
+        PMin = precios[(int)(precios.Count * .05)];
+        PMax = precios[(int)(precios.Count * .95)];
+        // Etiqueta de cada zona con muchos avisos, en su centro ponderado
+        Etiquetas = Enumerable.Range(0, M.Zonas.Count - 1)
+            .Where(z => AvisosZona[z] >= 300)
+            .Select(z =>
+            {
+                var cs = M.Celdas.Where(c => (int)c[3]!.Value == z).ToList();
+                var n = cs.Sum(c => c[2]!.Value);
+                var (x, y) = Proyectar(cs.Sum(c => c[0]!.Value * c[2]!.Value) / n, cs.Sum(c => c[1]!.Value * c[2]!.Value) / n);
+                return (M.Zonas[z].Split(" - ")[0], x, y);
+            }).OrderBy(e => e.y).ToList();
+        // Separa etiquetas que se pisan (misma altura y cerca en x)
+        for (var i = 1; i < Etiquetas.Count; i++)
+            for (var k = 0; k < i; k++)
+                if (Math.Abs(Etiquetas[i].Item3 - Etiquetas[k].Item3) < 20 && Math.Abs(Etiquetas[i].Item2 - Etiquetas[k].Item2) < 140)
+                    Etiquetas[i] = (Etiquetas[i].Item1, Etiquetas[i].Item2, Etiquetas[k].Item3 + 20);
+
+        // Tres datos que resume el mapa (zonas identificadas)
+        var zonasId = Enumerable.Range(0, M.Zonas.Count - 1).Where(z => AvisosZona[z] >= 300).ToList();
+        var masAvisos = zonasId.MaxBy(z => AvisosZona[z]);
+        double Nuevos(int z) => M.Celdas.Where(c => (int)c[3]!.Value == z).Sum(c => (c[4] ?? 0) * c[2]!.Value) / AvisosZona[z];
+        var masNuevos = zonasId.MaxBy(Nuevos);
+        var total = AvisosZona.Sum();
+        var top3 = zonasId.OrderByDescending(z => AvisosZona[z]).Take(3).Sum(z => AvisosZona[z]);
+        Datos =
+        [
+            ("Zona con más avisos", M.Zonas[masAvisos], $"{Num(AvisosZona[masAvisos])} avisos, {Pct((double)AvisosZona[masAvisos] / total)} del mapa"),
+            ("Más proyectos nuevos", M.Zonas[masNuevos], $"{Pct(Nuevos(masNuevos))} de sus avisos son para estrenar o sobre planos"),
+            ("Concentración", Pct((double)top3 / total), "de los avisos está en las 3 zonas con más oferta"),
+        ];
+    }
+
+    private (double, double) Proyectar(double lat, double lon) =>
+        (W * (lon - M.Caja.Lon[0]) / (M.Caja.Lon[1] - M.Caja.Lon[0]), H * (M.Caja.Lat[1] - lat) / (M.Caja.Lat[1] - M.Caja.Lat[0]));
+
+    private static double Radio(double n) => Math.Min(9, 2.2 + 1.3 * Math.Sqrt(n));
+
+    private string ColorZona(int z) => z < Paleta.Length && z < M.Zonas.Count - 1 ? Paleta[z] : "#9aa0a6";
+
+    private string Color(double?[] c) => modo switch
+    {
+        "precio" => c[5] is double p ? Rampa(Math.Clamp((p - PMin) / (PMax - PMin), 0, 1)) : "#9aa0a6",
+        "nuevos" => Rampa(Math.Clamp((c[4] ?? 0) / .5, 0, 1)),
+        _ => ColorZona((int)c[3]!.Value),
+    };
+
+    // Rampa secuencial de un solo tono (naranja del mercado): claro → oscuro
+    private static string Rampa(double t)
+    {
+        (double r, double g, double b) a = (253, 214, 182), z = (154, 52, 18);
+        int Mix(double x, double y) => (int)Math.Round(x + (y - x) * t);
+        return $"rgb({Mix(a.r, z.r)},{Mix(a.g, z.g)},{Mix(a.b, z.b)})";
+    }
+
+    private static string Fmt(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
+}

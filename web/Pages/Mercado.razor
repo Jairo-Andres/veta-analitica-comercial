@@ -20,6 +20,11 @@
         <Kpi Titulo="Proyectos nuevos" Valor="@Pct(d.MercadoMes.Average(m => m.PctProyectoNuevo))" Nota="avisos «para estrenar» o sobre planos" />
     </section>
 
+    @if (d.Mapa is not null)
+    {
+        <MapaAvisos M="d.Mapa" />
+    }
+
     <LineChart Titulo="Los avisos suben antes que la venta" Subtitulo="Índice de estacionalidad (promedio del año = 100)"
                Etiquetas="@(d.Estacionalidad.Select(e => e.Mes).ToList())" Area="false"
                Formatear="v => Num(v)" Referencia="100" EtiquetaReferencia="Promedio" DesdeCero="false"

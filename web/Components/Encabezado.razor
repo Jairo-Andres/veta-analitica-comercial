@@ -20,7 +20,7 @@
     </div>
     @if (ChildContent is not null || Lateral is not null)
     {
-        <div class="encabezado-cuerpo @(Lateral is null ? "" : "con-lateral")">
+        <div class="encabezado-cuerpo">
             @if (ChildContent is not null)
             {
                 <p class="bajada">@ChildContent</p>
@@ -40,6 +40,6 @@
     /// <summary>null (azul, ventas) o "mercado" (naranja, datos externos).</summary>
     [Parameter] public string? Tono { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
-    /// <summary>Contenido a la derecha de la bajada (p. ej. el pictograma "Cómo se calcula").</summary>
+    /// <summary>Contenido debajo de la bajada (p. ej. el pictograma "Cómo se calcula").</summary>
     [Parameter] public RenderFragment? Lateral { get; set; }
 }

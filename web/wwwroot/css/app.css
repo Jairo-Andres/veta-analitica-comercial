@@ -434,15 +434,15 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
 }
 
 /* ---------- Cómo se calcula (pictograma interactivo) ---------- */
-.encabezado-cuerpo.con-lateral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1rem 1.5rem; align-items: start; }
-.encabezado-cuerpo.con-lateral .bajada { max-width: none; }
-.receta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: .9rem 1.1rem 1rem; }
-.receta-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; margin-bottom: .7rem; }
+.encabezado-cuerpo { display: flex; flex-direction: column; gap: .9rem; }
+.receta { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: center;
+    background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: .9rem 1.2rem; }
+.receta-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; margin-bottom: .8rem; }
 .receta-ayuda { font-size: .74rem; color: var(--texto-3); }
 .receta-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 .receta-pasos li { position: relative; }
 .receta-pasos li + li::before { content: ""; position: absolute; top: 22px; right: calc(50% + 24px); left: calc(-50% + 24px); height: 2px;
-    background: var(--borde); border-radius: 2px; }
+    background: var(--borde); border-radius: 2px; transition: background .3s; }
 .receta-pasos li.hecho::before, .receta-pasos li.activo::before { background: var(--serie-1); }
 .receta-pasos button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .35rem;
     text-align: center; padding: 0 .15rem .2rem; border-radius: 10px; }
@@ -455,19 +455,65 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
     box-shadow: 0 0 0 5px var(--serie-1-suave); }
 .receta-nombre { font-size: .76rem; line-height: 1.2; color: var(--texto-2); }
 .receta-pasos li.activo .receta-nombre { color: var(--texto); font-weight: 600; }
-.receta-detalle { margin-top: .8rem; background: var(--fondo); border-radius: 10px; padding: .7rem .85rem; animation: receta-entra .3s ease-out; }
+.receta-paneles { display: grid; align-self: stretch; }
+.receta-detalle { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s, visibility .3s;
+    background: var(--fondo); border-radius: 10px; padding: .75rem .9rem; display: flex; flex-direction: column; justify-content: center; }
+.receta-detalle.visible { visibility: visible; opacity: 1; transform: none; }
+.receta-paso-n { font-size: .7rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--texto-3); margin-bottom: .25rem; }
 .receta-detalle p { margin: 0 0 .55rem; font-size: .86rem; color: var(--texto); line-height: 1.45; }
 .receta-tec { display: flex; flex-wrap: wrap; gap: .35rem; }
 .chip-tec { font-size: .72rem; font-weight: 600; color: var(--serie-1-fuerte); background: var(--serie-1-suave); border-radius: 99px; padding: .15rem .6rem; }
 .receta-barras { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .3rem; }
 .receta-barras li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 3.2rem; gap: .5rem; align-items: center; font-size: .76rem; color: var(--texto-2); }
 .receta-barra-pista { height: 8px; background: var(--borde); border-radius: 4px; overflow: hidden; }
-.receta-barra { display: block; height: 100%; background: var(--serie-1); border-radius: 4px; animation: receta-barra .6s ease-out; }
+.receta-barra { display: block; height: 100%; background: var(--serie-1); border-radius: 4px; }
+.receta-detalle.visible .receta-barra { animation: receta-barra .6s ease-out; }
 .receta-barra.resta { background: var(--serie-2); }
 .receta-barra-valor { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--texto); }
-@keyframes receta-entra { from { opacity: 0; transform: translateY(4px); } }
 @keyframes receta-barra { from { width: 0; } }
-@media (prefers-reduced-motion: reduce) { .receta-detalle, .receta-barra { animation: none; } .receta-icono { transition: none; } }
-@media (max-width: 1000px) { .encabezado-cuerpo.con-lateral { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 520px) { .receta-nombre { font-size: .68rem; } .receta-icono { width: 38px; height: 38px; }
+@media (prefers-reduced-motion: reduce) { .receta-detalle, .receta-icono { transition: none; } .receta-detalle.visible .receta-barra { animation: none; } }
+@media (max-width: 1000px) { .receta { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .receta { padding: .8rem; } .receta-nombre { font-size: .68rem; } .receta-icono { width: 38px; height: 38px; }
     .receta-pasos li + li::before { top: 19px; right: calc(50% + 21px); left: calc(-50% + 21px); } }
+
+/* ---------- Mapa de avisos (Mercado) ---------- */
+.mapa-avisos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; align-items: flex-start; }
+.segmentado { display: inline-flex; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.segmentado button { font: inherit; font-size: .8rem; border: 0; background: var(--superficie); color: var(--texto-2); padding: .35rem .75rem; cursor: pointer; }
+.segmentado button + button { border-left: 1px solid var(--borde); }
+.segmentado button.activo { background: var(--serie-2); color: #fff; font-weight: 600; }
+.mapa-cuerpo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 1.2rem; align-items: start; margin-top: .6rem; }
+.mapa-cuerpo svg { width: 100%; height: auto; max-height: 720px; display: block; background: var(--fondo); border-radius: 10px; }
+.mapa-cuerpo circle { fill-opacity: .82; stroke: var(--superficie); stroke-width: .8; cursor: pointer; transition: fill-opacity .2s, fill .3s; }
+.mapa-cuerpo circle.apagado { fill-opacity: .1; }
+.mapa-cuerpo circle.foco { stroke: var(--texto); stroke-width: 2.2; fill-opacity: 1; }
+.mapa-etiqueta { font-size: 15px; font-weight: 700; fill: var(--texto); paint-order: stroke; stroke: var(--fondo); stroke-width: 4px; pointer-events: none; }
+.mapa-escala line { stroke: var(--texto-2); stroke-width: 2; }
+.mapa-escala text, .mapa-norte text { font-size: 13px; fill: var(--texto-2); }
+.mapa-norte path { fill: var(--texto-2); }
+.mapa-lado { display: flex; flex-direction: column; gap: 1rem; }
+.mapa-lectura { background: var(--fondo); border-radius: 10px; padding: .8rem .95rem; min-height: 7.2rem; display: flex; flex-direction: column; gap: .2rem;
+    font-size: .84rem; color: var(--texto-2); }
+.mapa-lectura-titulo { font-weight: 700; color: var(--texto); display: flex; align-items: center; gap: .45rem; font-size: .92rem; }
+.mapa-lectura dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .8rem; margin: .4rem 0 0; }
+.mapa-lectura dt { color: var(--texto-3); }
+.mapa-lectura dd { margin: 0; text-align: right; font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
+.mapa-lectura i, .mapa-leyenda i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+.mapa-leyenda { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.mapa-leyenda button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: .55rem; padding: .35rem .5rem;
+    border-radius: 8px; font-size: .84rem; color: var(--texto-2); }
+.mapa-leyenda button:hover { background: var(--fondo); }
+.mapa-leyenda button:focus-visible { outline: 2px solid var(--serie-2); }
+.mapa-leyenda button.activo { background: var(--serie-2-suave); color: var(--texto); font-weight: 600; }
+.mapa-leyenda button.apagado { opacity: .45; }
+.mapa-leyenda span { flex: 1; }
+.mapa-leyenda b { font-variant-numeric: tabular-nums; color: var(--texto); }
+.mapa-rampa { font-size: .82rem; color: var(--texto-2); display: grid; gap: .4rem; }
+.mapa-rampa-barra { height: 12px; border-radius: 6px; }
+.mapa-rampa-ejes { display: flex; justify-content: space-between; font-size: .76rem; }
+@media (max-width: 900px) { .mapa-cuerpo { grid-template-columns: minmax(0, 1fr); } }
+.mapa-datos { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.mapa-datos li { display: grid; gap: .05rem; border-left: 3px solid var(--serie-2); padding: .2rem 0 .2rem .7rem; }
+.mapa-datos span { font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: var(--texto-3); font-weight: 600; }
+.mapa-datos b { font-size: 1.02rem; color: var(--texto); }
+.mapa-datos small { font-size: .78rem; color: var(--texto-2); }

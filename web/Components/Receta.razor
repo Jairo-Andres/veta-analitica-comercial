@@ -3,46 +3,56 @@
 @implements IDisposable
 
 <section class="receta" aria-label="@Titulo">
-    <div class="receta-cabeza">
-        <span class="grafico-titulo">@Titulo</span>
-        <span class="receta-ayuda">Toca o pasa el cursor por cada paso</span>
+    <div class="receta-izq">
+        <div class="receta-cabeza">
+            <span class="grafico-titulo">@Titulo</span>
+            <span class="receta-ayuda">Toca o pasa el cursor por cada paso</span>
+        </div>
+        <ol class="receta-pasos" role="tablist" style="--n:@Pasos.Count">
+            @for (var i = 0; i < Pasos.Count; i++)
+            {
+                var j = i;
+                var p = Pasos[i];
+                <li class="@(i < activo ? "hecho" : i == activo ? "activo" : "")">
+                    <button role="tab" aria-selected="@(i == activo ? "true" : "false")" id="@($"{id}-t{i}")" aria-controls="@($"{id}-p{i}")"
+                            @onclick="() => Elegir(j)" @onmouseenter="() => Elegir(j)" @onfocus="() => Elegir(j)">
+                        <span class="receta-icono" aria-hidden="true">@((MarkupString)Icono(p.Icono))</span>
+                        <span class="receta-nombre">@p.Titulo</span>
+                    </button>
+                </li>
+            }
+        </ol>
     </div>
-    <ol class="receta-pasos" role="tablist" style="--n:@Pasos.Count">
+    @* Todos los paneles ocupan la misma celda: la tarjeta toma la altura del más alto y no salta al avanzar. *@
+    <div class="receta-paneles">
         @for (var i = 0; i < Pasos.Count; i++)
         {
-            var j = i;
-            var p = Pasos[i];
-            <li class="@(i < activo ? "hecho" : i == activo ? "activo" : "")">
-                <button role="tab" aria-selected="@(i == activo ? "true" : "false")" id="@($"{id}-t{i}")" aria-controls="@($"{id}-p")"
-                        @onclick="() => Elegir(j)" @onmouseenter="() => Elegir(j)" @onfocus="() => Elegir(j)">
-                    <span class="receta-icono" aria-hidden="true">@((MarkupString)Icono(p.Icono))</span>
-                    <span class="receta-nombre">@p.Titulo</span>
-                </button>
-            </li>
-        }
-    </ol>
-    @{ var a = Pasos[activo]; }
-    <div class="receta-detalle" role="tabpanel" id="@($"{id}-p")" aria-labelledby="@($"{id}-t{activo}")" @key="activo">
-        <p>@a.Detalle</p>
-        @if (a.Barras is { Count: > 0 })
-        {
-            <ul class="receta-barras" aria-label="Peso de cada componente">
-                @foreach (var b in a.Barras)
+            var a = Pasos[i];
+            <div class="receta-detalle @(i == activo ? "visible" : "")" role="tabpanel" id="@($"{id}-p{i}")"
+                 aria-labelledby="@($"{id}-t{i}")" aria-hidden="@(i == activo ? "false" : "true")">
+                <span class="receta-paso-n">Paso @(i + 1) de @Pasos.Count · @a.Titulo</span>
+                <p>@a.Detalle</p>
+                @if (a.Barras is { Count: > 0 })
                 {
-                    <li>
-                        <span class="receta-barra-nombre">@b.Nombre</span>
-                        <span class="receta-barra-pista"><span class="receta-barra @(b.Resta ? "resta" : "")" style="width:@((b.Valor * 100 / a.Barras.Max(x => x.Valor)).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></span></span>
-                        <span class="receta-barra-valor">@(b.Resta ? "−" : "+")@b.Valor %</span>
-                    </li>
+                    <ul class="receta-barras" aria-label="Peso de cada componente">
+                        @foreach (var b in a.Barras)
+                        {
+                            <li>
+                                <span class="receta-barra-nombre">@b.Nombre</span>
+                                <span class="receta-barra-pista"><span class="receta-barra @(b.Resta ? "resta" : "")" style="width:@((b.Valor * 100 / a.Barras.Max(x => x.Valor)).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></span></span>
+                                <span class="receta-barra-valor">@(b.Resta ? "−" : "+")@b.Valor %</span>
+                            </li>
+                        }
+                    </ul>
                 }
-            </ul>
+                <div class="receta-tec">
+                    @foreach (var tec in a.Tecnologias)
+                    {
+                        <span class="chip-tec">@tec</span>
+                    }
+                </div>
+            </div>
         }
-        <div class="receta-tec">
-            @foreach (var t in a.Tecnologias)
-            {
-                <span class="chip-tec">@t</span>
-            }
-        </div>
     </div>
 </section>
 
