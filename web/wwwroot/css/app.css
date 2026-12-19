@@ -25,10 +25,12 @@
     --acento: #1b64be;
     --sombra: 0 1px 2px rgb(16 24 40 / .04), 0 1px 3px rgb(16 24 40 / .06);
     --radio: 14px;
+    --banda: #1757ac;          /* la misma banda del encabezado del Power BI */
+    --banda-meta: #ffd54f;
 }
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
+/* Tema oscuro: lo elige el usuario con el botón sol/luna (o el sistema, si no ha elegido). */
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
         --fondo: #0f1012;
         --superficie: #18191c;
         --superficie-2: #1e2024;
@@ -50,7 +52,8 @@
         --alerta-suave: #2d1818;
         --acento: #84b9f3;
         --sombra: 0 1px 2px rgb(0 0 0 / .4);
-    }
+        --banda: #13325e;
+        --banda-meta: #f2c94c;
 }
 
 * { box-sizing: border-box; }
@@ -92,19 +95,38 @@ h1:focus { outline: none; }
     text-decoration: none; font-size: .93rem; transition: background .15s, color .15s; }
 .menu a:hover { background: var(--superficie-2); color: var(--texto); }
 .menu a.active { background: var(--serie-1-suave); color: var(--serie-1-fuerte); font-weight: 600; }
-@media (prefers-color-scheme: dark) { .menu a.active { color: var(--serie-1-fuerte); } }
+[data-tema="oscuro"] .menu a.active { color: var(--serie-1-fuerte); }
 .icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .punto-vivo { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--serie-2);
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--serie-2) 60%, transparent); animation: pulso 2s infinite; }
 @keyframes pulso { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .punto-vivo { animation: none; } }
 
-main { padding: 1.75rem 2.25rem 3.5rem; width: 100%; max-width: 1180px; min-width: 0; }
+main { padding: 1.75rem 2.25rem 3.5rem; width: 100%; max-width: 1560px; min-width: 0; justify-self: center; }
 footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
     padding: 1.1rem 1.5rem; font-size: .8rem; color: var(--texto-3); border-top: 1px solid var(--borde); background: var(--superficie); }
 
-/* ---------- Encabezado de página ---------- */
-.encabezado { margin-bottom: 1.5rem; }
+/* ---------- Encabezado de página (banda como en el Power BI) ---------- */
+.encabezado { margin-bottom: 1.25rem; }
+.banda { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem;
+    background: var(--banda); color: #fff; border-radius: var(--radio); padding: 1.1rem 1.4rem; margin-bottom: .8rem;
+    background-image: linear-gradient(120deg, rgb(255 255 255 / .08), transparent 60%); }
+.banda-mercado { background-color: #b9531f; }
+.banda h1 { margin: .1rem 0 .15rem; font-size: 1.6rem; color: #fff; }
+.banda .encabezado-pregunta { color: rgb(255 255 255 / .88); margin: 0; font-size: 1.02rem; }
+.banda-etiqueta { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgb(255 255 255 / .75); }
+.banda-meta { margin: 0; color: var(--banda-meta); font-weight: 600; font-size: .92rem; max-width: 62ch; text-align: right; }
+.banda-meta b { font-weight: 800; }
+.portada + h2, .tarjetas-hallazgos + .encabezado { margin-top: 2rem; }
+
+/* ---------- Filtros (segmentadores) ---------- */
+.filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 1rem; background: var(--superficie); border: 1px solid var(--borde);
+    border-radius: var(--radio); box-shadow: var(--sombra); padding: .7rem 1rem; margin-bottom: 1rem; }
+.filtros label { display: flex; flex-direction: column; gap: .15rem; font-size: .72rem; font-weight: 600; color: var(--texto-2); text-transform: uppercase; letter-spacing: .05em; }
+.filtros select { font: inherit; font-size: .88rem; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--texto); min-width: 150px;
+    background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; cursor: pointer; }
+.filtros select:focus-visible { outline: 2px solid var(--serie-1); outline-offset: 1px; }
+.filtros small { flex-basis: 100%; color: var(--texto-3); font-size: .78rem; }
 .encabezado-etiqueta { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--serie-1-fuerte);
     background: var(--serie-1-suave); border-radius: 99px; padding: .2rem .7rem; }
 .encabezado-etiqueta.tono-mercado { color: var(--serie-2); background: var(--serie-2-suave); }
@@ -127,6 +149,27 @@ footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: s
 .kpi-alerta .kpi-estado { background: var(--alerta-suave); color: var(--alerta); }
 .kpi-alerta .kpi-estado b { background: var(--alerta); }
 .kpi-tendencia { width: 100%; height: 26px; margin-top: .4rem; }
+.kpi-fijo { position: absolute; top: .7rem; right: .8rem; font-size: .66rem; font-weight: 600; color: var(--texto-3);
+    border: 1px dashed var(--borde); border-radius: 99px; padding: 0 .45rem; }
+.kpis-resumen { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.medidor-kpi { align-items: center; text-align: center; }
+.medidor-kpi .kpi-titulo, .medidor-kpi .kpi-estado { align-self: center; }
+.medidor-svg { width: 100%; max-width: 190px; height: auto; margin: -.1rem 0 -.2rem; }
+.medidor-pista { fill: none; stroke: var(--grid); stroke-width: 16; }
+.medidor-valor { fill: none; stroke-width: 16; stroke: var(--alerta); }
+.kpi-ok .medidor-valor { stroke: var(--bueno); }
+.medidor-meta { stroke: var(--texto); stroke-width: 2.5; }
+.medidor-cifra { fill: var(--texto); font-size: 25px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.valor-columna { fill: var(--texto-2); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.columna { transition: fill .2s; }
+
+/* Botón de tema */
+.boton-tema { background: none; border: 1px solid var(--borde); border-radius: 10px; padding: .35rem; color: var(--texto-2); cursor: pointer; display: grid; place-items: center; }
+.boton-tema:hover { color: var(--texto); border-color: var(--texto-3); }
+.boton-tema svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.boton-tema .luna { display: none; }
+[data-tema="oscuro"] .boton-tema .sol { display: none; }
+[data-tema="oscuro"] .boton-tema .luna { display: block; }
 
 /* ---------- Controles ---------- */
 .control { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
@@ -220,7 +263,7 @@ input[type=range] { accent-color: var(--serie-1); height: 22px; cursor: pointer;
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .chips span { font-size: .75rem; font-weight: 500; border: 1px solid var(--borde); border-radius: 99px; padding: .15rem .65rem; background: var(--superficie-2); color: var(--texto-2); }
 
-.tarjetas-hallazgos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .85rem; margin: 0 0 1.5rem; }
+.tarjetas-hallazgos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 0 0 1.5rem; }
 .tarjeta-h { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; color: var(--texto); background: var(--superficie);
     border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1rem 1.1rem; transition: transform .15s, border-color .15s; }
 .tarjeta-h:hover { transform: translateY(-2px); border-color: var(--serie-1); }
@@ -292,6 +335,7 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
     .portada { grid-template-columns: 1fr; }
     .flujo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tres-columnas { grid-template-columns: 1fr; }
+    .tarjetas-hallazgos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
     .app { grid-template-columns: minmax(0, 1fr); }
@@ -300,8 +344,11 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
         border-right: 0; border-bottom: 1px solid var(--borde); box-shadow: 0 12px 30px rgb(0 0 0 / .15); }
     .menu-abierto .menu { display: flex; }
     main { padding: 1.1rem 1rem 2.5rem; }
-    .dos-columnas, .chequeos { grid-template-columns: minmax(0, 1fr); }
+    .dos-columnas, .chequeos, .tarjetas-hallazgos { grid-template-columns: minmax(0, 1fr); }
     .aviso-datos { display: none; }
+    .boton-tema { margin-left: auto; }
+    .banda-meta { text-align: left; }
+    .filtros label, .filtros select { flex: 1; min-width: 120px; }
     .marca-texto small { display: none; }
     h1, .portada h1 { font-size: 1.55rem; }
     .portada { padding: 1.25rem; }

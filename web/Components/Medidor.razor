@@ -1,0 +1,38 @@
+@* Medidor semicircular de cumplimiento, como el del Power BI: aguja en el valor y marca en la meta (100 %). *@
+<div class="kpi medidor-kpi @(Valor >= 1 ? "kpi-ok" : "kpi-alerta")">
+    <span class="kpi-titulo">@Titulo</span>
+    <svg viewBox="0 0 200 112" class="medidor-svg" role="img" aria-label="@($"{Titulo}: {Pct(Valor)}")">
+        <path d="@Arco(0, 1)" class="medidor-pista" />
+        <path d="@Arco(0, Math.Clamp(Valor / Maximo, 0, 1))" class="medidor-valor" />
+        @{ var (mx, my) = Punto(1 / Maximo, 58); var (nx, ny) = Punto(1 / Maximo, 92); }
+        <line x1="@F(mx)" y1="@F(my)" x2="@F(nx)" y2="@F(ny)" class="medidor-meta" />
+        <g><text x="100" y="98" text-anchor="middle" class="medidor-cifra">@Pct(Valor)</text></g>
+    </svg>
+    <span class="kpi-estado"><b aria-hidden="true">@(Valor >= 1 ? "✓" : "!")</b> @(Valor >= 1 ? "Sobre la meta" : "Bajo la meta")</span>
+    @if (Nota is not null)
+    {
+        <span class="kpi-nota">@Nota</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public double Valor { get; set; }
+    [Parameter] public double Maximo { get; set; } = 1.3;
+    [Parameter] public string? Nota { get; set; }
+
+    private static (double, double) Punto(double f, double r)
+    {
+        var ang = Math.PI * (1 - f);
+        return (100 + r * Math.Cos(ang), 100 - r * Math.Sin(ang));
+    }
+
+    private static string Arco(double desde, double hasta)
+    {
+        var (x0, y0) = Punto(desde, 75);
+        var (x1, y1) = Punto(Math.Max(hasta, desde + 0.0001), 75);
+        return $"M{F(x0)},{F(y0)} A75,75 0 0 1 {F(x1)},{F(y1)}";
+    }
+
+    private static string F(double d) => d.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+}

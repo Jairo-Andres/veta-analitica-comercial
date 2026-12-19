@@ -159,8 +159,8 @@
     /// <summary>Índices del eje X que llevan etiqueta. Si es null, se reparten unas 7.</summary>
     [Parameter] public IReadOnlyCollection<int>? IndicesEje { get; set; }
     [Parameter] public int Alto { get; set; } = 280;
-    /// <summary>Ancho lógico del SVG: ~960 a todo el ancho, ~480 en media columna (así el texto se ve del mismo tamaño).</summary>
-    [Parameter] public int Ancho { get; set; } = 960;
+    /// <summary>Ancho lógico del SVG: ~1200 a todo el ancho, ~480 en media columna (así el texto se ve del mismo tamaño).</summary>
+    [Parameter] public int Ancho { get; set; } = 1200;
 
     private readonly string id = "lc" + Guid.NewGuid().ToString("N")[..8];
     private int W => Ancho;

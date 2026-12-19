@@ -1,0 +1,65 @@
+@* Segmentadores del tablero: los mismos cuatro filtros del Power BI. Se comparten entre páginas. *@
+@implements IDisposable
+@inject FiltroService F
+
+<section class="filtros" aria-label="Filtros">
+    <label>
+        <span>Trimestre</span>
+        <select value="@(F.Trimestre?.ToString() ?? "")" @onchange="e => F.PonerTrimestre(Entero(e))">
+            <option value="">Todos</option>
+            @for (var t = 1; t <= 4; t++)
+            {
+                <option value="@t">T@(t)</option>
+            }
+        </select>
+    </label>
+    <label>
+        <span>Mes</span>
+        <select value="@(F.Mes?.ToString() ?? "")" @onchange="e => F.PonerMes(Entero(e))">
+            <option value="">Todos</option>
+            @foreach (var m in MesesDisponibles)
+            {
+                <option value="@m">@FiltroService.NombresMes[m]</option>
+            }
+        </select>
+    </label>
+    <label>
+        <span>UEN</span>
+        <select value="@(F.Uen ?? "")" @onchange="e => F.PonerUen(Texto(e))">
+            <option value="">Todas</option>
+            @foreach (var u in Datos.Uen)
+            {
+                <option value="@u.Codigo">@u.Nombre</option>
+            }
+        </select>
+    </label>
+    <label>
+        <span>Asesor</span>
+        <select value="@(F.Asesor ?? "")" @onchange="e => F.PonerAsesor(Texto(e))">
+            <option value="">Todos</option>
+            @foreach (var a in Datos.Asesores)
+            {
+                <option value="@a.Nombre">@a.Nombre.Replace("Asesor SIN_COMISION", "Sin comisión")</option>
+            }
+        </select>
+    </label>
+    @if (F.Activo)
+    {
+        <button class="boton-sec" @onclick="F.Limpiar">Quitar filtros</button>
+        <small>Los hallazgos de texto siempre usan el año completo.</small>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Tablero Datos { get; set; } = default!;
+
+    private IEnumerable<int> MesesDisponibles =>
+        F.Trimestre is int t ? Enumerable.Range((t - 1) * 3, 3) : Enumerable.Range(0, 12);
+
+    private static int? Entero(ChangeEventArgs e) => int.TryParse(e.Value?.ToString(), out var v) ? v : null;
+    private static string? Texto(ChangeEventArgs e) => string.IsNullOrEmpty(e.Value?.ToString()) ? null : e.Value!.ToString();
+
+    protected override void OnInitialized() => F.Cambio += Refrescar;
+    private void Refrescar() => InvokeAsync(StateHasChanged);
+    public void Dispose() => F.Cambio -= Refrescar;
+}

@@ -141,14 +141,40 @@ def exportar(t, carpeta):
                  "valor": _r(r.valor, 0), "lineas": int(r.lineas)} for r in anul.itertuples()]
     tipos_doc = fv.groupby("Tipo_Documento").size().rename("lineas").reset_index()
 
-    datos = {"kpis": kpis, "ventas_mes": serie, "uen": uen_json, "materiales": materiales,
+    # --- Cubo para los filtros del visor (Mes, Trimestre, UEN, Asesor).
+    # Grano documento × UEN × asesor × cliente; compacto en listas con índices a catálogos.
+    # Cada fila: [mes 0-11, uen, asesor, cliente, documento, venta_neta, m2,
+    #             venta de líneas tipo factura, factura válida 0/1, cliente activo 0/1]
+    fv2 = fv.assign(vf=fv["Venta_Neta"].where(fv["Tipo_Documento"] == "Factura", 0.0),
+                    fok=(fv["Tipo_Documento"] == "Factura") & ~fv["Linea_Anulada"],
+                    cok=~fv["Linea_Anulada"])
+    g = (fv2.groupby(["Id_Mes", "Codigo_UEN", "Id_Vendedor", "Id_Cliente", "NumeroDocumento"])
+         .agg(v=("Venta_Neta", "sum"), m2=("M2_Vendidos", "sum"), vf=("vf", "sum"),
+              f=("fok", "max"), c=("cok", "max")).reset_index())
+    cat_uen = [u["codigo"] for u in uen_json]
+    cat_ase = [a["asesor"] for a in asesores]
+    cat_cli = sorted(g["Id_Cliente"].unique())
+    cat_doc = {d: i for i, d in enumerate(sorted(g["NumeroDocumento"].unique()))}
+    seg_cli = cli.set_index("Id_Cliente")["Segmento_Cliente"].str.startswith("Empresa")
+    cubo = {
+        "uen": cat_uen, "asesores": cat_ase,
+        "empresa": [int(bool(seg_cli.get(c, False))) for c in cat_cli],
+        "filas": [[int(r.Id_Mes) % 100 - 1, cat_uen.index(r.Codigo_UEN),
+                   cat_ase.index(r.Id_Vendedor.replace("Seller_", "Asesor ")),
+                   cat_cli.index(r.Id_Cliente), cat_doc[r.NumeroDocumento],
+                   _r(r.v, 0), _r(r.m2, 2), _r(r.vf, 0), int(r.f), int(r.c)]
+                  for r in g.itertuples()],
+    }
+
+    datos = {"kpis": kpis, "cubo": cubo, "ventas_mes": serie, "uen": uen_json, "materiales": materiales,
              "asesores": asesores, "segmentos": segmentos, "pareto": pareto,
              "mercado_mes": mercado_mes, "estacionalidad": estacionalidad, "zonas": zona_json,
              "tipos_inmueble": tipos_json, "anuladas_top": anuladas,
              "tipos_documento": tipos_doc.to_dict(orient="records")}
     calidad = config.MODELO / "_calidad.json"
     if calidad.exists():
-        datos["calidad"] = json.loads(calidad.read_text())
-    (carpeta / "tablero.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1,
-                                                     default=str))
+        datos["calidad"] = json.loads(calidad.read_text(encoding="utf-8"))
+    (carpeta / "tablero.json").write_text(
+        json.dumps(datos, ensure_ascii=False, separators=(",", ":"), default=str),
+        encoding="utf-8")
     return {"archivo": str(carpeta / "tablero.json"), "secciones": len(datos)}

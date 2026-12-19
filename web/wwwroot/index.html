@@ -10,6 +10,19 @@
     <link rel="preload" id="webassembly" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/app.css" />
+    <script>
+        // Tema antes de pintar (sin parpadeo): lo guardado por el usuario o, si no hay, el del sistema.
+        window.vetaTema = {
+            poner(t) { document.documentElement.dataset.tema = t; },
+            alternar() {
+                const t = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
+                localStorage.setItem("veta-tema", t); this.poner(t);
+            }
+        };
+        const sistema = matchMedia("(prefers-color-scheme: dark)");
+        vetaTema.poner(localStorage.getItem("veta-tema") || (sistema.matches ? "oscuro" : "claro"));
+        sistema.addEventListener("change", e => { if (!localStorage.getItem("veta-tema")) vetaTema.poner(e.matches ? "oscuro" : "claro"); });
+    </script>
     <script type="importmap"></script>
 </head>
 

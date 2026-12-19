@@ -15,7 +15,8 @@ public record Tablero(
     List<Estacionalidad> Estacionalidad,
     List<Zona> Zonas,
     List<Anulada> AnuladasTop,
-    Calidad? Calidad);
+    Calidad? Calidad,
+    Cubo? Cubo);
 
 public record Kpis(
     double VentaNeta, double VentaBruta, int Facturas, double TicketPromedio,
@@ -38,3 +39,7 @@ public record Zona([property: JsonPropertyName("zona")] string Nombre, int Aviso
 public record Anulada(string Documento, string Fecha, double Valor, int Lineas);
 public record Calidad(int Total, int Errores, List<Chequeo> Resultados);
 public record Chequeo([property: JsonPropertyName("chequeo")] string Nombre, bool Ok, string Nivel, string Detalle);
+
+/// <summary>Cubo compacto para los filtros del visor. Cada fila:
+/// [mes 0-11, uen, asesor, cliente, documento, venta_neta, m2, venta tipo factura, factura válida 0/1, cliente activo 0/1].</summary>
+public record Cubo(List<string> Uen, List<string> Asesores, List<int> Empresa, List<double[]> Filas);

@@ -1,0 +1,89 @@
+@* Columnas por mes con línea de meta, como el gráfico de ventas del Power BI.
+   Verde = cumple la meta, rojo = no la cumple (con el valor siempre escrito encima). *@
+<figure class="grafico">
+    <figcaption>
+        <div>
+            <span class="grafico-titulo">@Titulo</span>
+            @if (!string.IsNullOrEmpty(Subtitulo))
+            {
+                <span class="grafico-sub">@Subtitulo</span>
+            }
+        </div>
+        @if (Meta is not null)
+        {
+            <span class="leyenda">
+                <span class="leyenda-item"><i style="--c:var(--bueno);height:10px;width:10px;border-radius:3px"></i>Cumple la meta</span>
+                <span class="leyenda-item"><i style="--c:var(--alerta);height:10px;width:10px;border-radius:3px"></i>Bajo la meta</span>
+                <span class="leyenda-item"><i class="punteada" style="--c:var(--texto-2)"></i>@EtiquetaMeta</span>
+            </span>
+        }
+    </figcaption>
+    <div class="lienzo">
+        <svg viewBox="0 0 @W @H" role="img" aria-label="@Titulo">
+            @foreach (var t in ticks)
+            {
+                <g>
+                    <line class="@(t == 0 ? "base" : "grid")" x1="@L" x2="@(W - R)" y1="@F(Y(t))" y2="@F(Y(t))" />
+                    <text class="eje" x="@(L - 10)" y="@F(Y(t) + 4)" text-anchor="end">@Formatear(t)</text>
+                </g>
+            }
+            @for (var i = 0; i < Valores.Count; i++)
+            {
+                var x = L + i * Banda + Banda * 0.18;
+                var ancho = Banda * 0.64;
+                <g><text class="eje" x="@F(L + i * Banda + Banda / 2)" y="@(H - 6)" text-anchor="middle">@Etiquetas[i]</text></g>
+                if (Valores[i] is double v)
+                {
+                    <g>
+                        <rect x="@F(x)" y="@F(Math.Min(Y(v), Y(0)))" width="@F(ancho)" height="@F(Math.Abs(Y(0) - Y(v)))" rx="4"
+                              class="columna" style="fill:@Color(v)"><title>@($"{Etiquetas[i]}: {Formatear(v)}")</title></rect>
+                        <text class="valor-columna" x="@F(x + ancho / 2)" y="@F(Y(v) - 6)" text-anchor="middle">@FormatoCorto(v)</text>
+                    </g>
+                }
+            }
+            @if (Meta is double m)
+            {
+                <g>
+                    <line class="referencia" x1="@L" x2="@(W - R)" y1="@F(Y(m))" y2="@F(Y(m))" />
+                </g>
+            }
+        </svg>
+    </div>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public string? Subtitulo { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<string> Etiquetas { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<double?> Valores { get; set; } = [];
+    [Parameter] public double? Meta { get; set; }
+    [Parameter] public string? EtiquetaMeta { get; set; }
+    [Parameter] public Func<double, string> Formatear { get; set; } = v => Num(v);
+    [Parameter] public Func<double, string>? FormatoValor { get; set; }
+    [Parameter] public int Ancho { get; set; } = 1200;
+    [Parameter] public int Alto { get; set; } = 280;
+
+    private int W => Ancho;
+    private int H => Alto;
+    private const int L = 72, R = 16, T = 24, B = 30;
+    private double max;
+    private List<double> ticks = [];
+    private double Banda => (W - L - R) / (double)Math.Max(1, Valores.Count);
+    private string FormatoCorto(double v) => (FormatoValor ?? Formatear)(v);
+    private string Color(double v) => Meta is double m ? (v >= m ? "var(--bueno)" : "var(--alerta)") : "var(--serie-1)";
+
+    protected override void OnParametersSet()
+    {
+        var hi = Valores.OfType<double>().Append(Meta ?? 0).DefaultIfEmpty(1).Max();
+        if (hi <= 0) hi = 1;
+        var exp = Math.Pow(10, Math.Floor(Math.Log10(hi / 4)));
+        var f = hi / 4 / exp;
+        var paso = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * exp;
+        max = Math.Ceiling(hi * 1.08 / paso) * paso;
+        ticks = [];
+        for (var t = 0.0; t <= max + paso / 2; t += paso) ticks.Add(t);
+    }
+
+    private double Y(double v) => T + (1 - v / max) * (H - T - B);
+    private static string F(double d) => d.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+}

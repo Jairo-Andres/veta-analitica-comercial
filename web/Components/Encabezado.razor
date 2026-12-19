@@ -1,14 +1,23 @@
-@* Encabezado de página: a qué objetivo responde, el título y la pregunta de negocio. *@
+@* Encabezado de página, igual al del Power BI: banda azul con la sección, la pregunta de negocio
+   y, en amarillo, el objetivo con su meta 2023. Debajo, una bajada opcional. *@
 <header class="encabezado">
-    @if (!string.IsNullOrEmpty(Etiqueta))
-    {
-        <span class="encabezado-etiqueta @(Tono is null ? "" : "tono-" + Tono)">@Etiqueta</span>
-    }
-    <h1>@Titulo</h1>
-    @if (!string.IsNullOrEmpty(Pregunta))
-    {
-        <p class="encabezado-pregunta">@Pregunta</p>
-    }
+    <div class="banda @(Tono is null ? "" : "banda-" + Tono)">
+        <div class="banda-texto">
+            @if (!string.IsNullOrEmpty(Etiqueta))
+            {
+                <span class="banda-etiqueta">@Etiqueta</span>
+            }
+            <h1>@Titulo</h1>
+            @if (!string.IsNullOrEmpty(Pregunta))
+            {
+                <p class="encabezado-pregunta">@Pregunta</p>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(Objetivo))
+        {
+            <p class="banda-meta"><b>@Objetivo</b> · Meta 2023: @Meta</p>
+        }
+    </div>
     @if (ChildContent is not null)
     {
         <p class="bajada">@ChildContent</p>
@@ -19,6 +28,10 @@
     [Parameter] public string? Etiqueta { get; set; }
     [Parameter, EditorRequired] public string Titulo { get; set; } = "";
     [Parameter] public string? Pregunta { get; set; }
+    /// <summary>Código del objetivo de negocio (OB1…OB7), como en el Power BI.</summary>
+    [Parameter] public string? Objetivo { get; set; }
+    [Parameter] public string? Meta { get; set; }
+    /// <summary>null (azul, ventas) o "mercado" (naranja, datos externos).</summary>
     [Parameter] public string? Tono { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
 }

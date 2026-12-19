@@ -4,21 +4,25 @@
 <PageTitle>Asesores · Veta</PageTitle>
 
 <Cargando Datos="Datos" Context="d">
-    <Encabezado Etiqueta="OB3 · Fuerza de ventas" Titulo="Fuerza de ventas"
-                Pregunta="¿Qué tanto depende la sala de pocos asesores?">
+    <Encabezado Titulo="Fuerza de ventas" Pregunta="¿Cómo rinde cada asesor y qué tan concentrada está la venta?"
+                Objetivo="OB3" Meta="los 3 mayores asesores con 85 % o menos de la venta">
         Los nombres reales se reemplazaron por códigos ordenados por venta (Asesor 01 es quien más vende).
     </Encabezado>
 
+    <BarraFiltros Datos="d" />
+
+    @{ var va = V!.VentaAsesor(); var tot = V.VentaNeta; var top3 = V.ConcentracionTop3; var con = va.Count(a => a.Venta > 0); }
     <section class="kpis">
-        <Kpi Titulo="Venta en los 3 primeros" Valor="@Pct(d.Kpis.ConcentracionTop3)" Estado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "alerta" : "ok")"
-             EtiquetaEstado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "Dependencia alta" : "Repartida")" Nota="meta propuesta: menos de 80 %" />
-        <Kpi Titulo="Solo el Asesor 01" Valor="@Pct(d.Asesores[0].Participacion)" Nota="@($"{Num(d.Asesores[0].Documentos)} documentos en el año")" />
-        <Kpi Titulo="Asesores con venta" Valor="@d.Asesores.Count(a => a.VentaNeta > 0).ToString()" Nota="@($"los otros {d.Asesores.Count(a => a.VentaNeta > 0) - 3} suman {Pct(1 - d.Kpis.ConcentracionTop3)}")" />
+        <Kpi Titulo="Venta neta" Valor="@Millones(tot)" Nota="@($"{Num(V.Facturas)} facturas")" />
+        <Kpi Titulo="Venta en los 3 primeros" Valor="@Pct(top3)" Estado="@(top3 > 0.85 ? "alerta" : "ok")"
+             EtiquetaEstado="@(top3 > 0.85 ? "Dependencia alta" : "Dentro de la meta")" Nota="meta 2023: 85 % o menos" />
+        <Kpi Titulo="@($"Solo el {(va.Count > 0 ? va[0].Nombre : "primero")}")" Valor="@Pct(va.Count > 0 && tot != 0 ? va[0].Venta / tot : 0)" Nota="@($"{Num(va.Count > 0 ? va[0].Documentos : 0)} documentos")" />
+        <Kpi Titulo="Asesores con venta" Valor="@con.ToString()" Nota="@(con > 3 ? $"los otros {con - 3} suman {Pct(1 - top3)}" : "en el periodo")" />
     </section>
 
     <BarList Titulo="Venta neta por asesor" Subtitulo="Azul = los tres primeros · el resto se agrupa al final"
              Formatear="Millones" Maximo="7" EtiquetaOtros="Otros asesores" AtenuarResto="true" ColorDestacado="var(--serie-1)"
-             Barras="@(d.Asesores.Select((a, i) => new Barra(a.Nombre.Replace("Asesor SIN_COMISION", "Sin comisión"), a.VentaNeta, $"{Pct(a.Participacion)} · {Num(a.Documentos)} documentos", i < 3)).ToList())" />
+             Barras="@(va.Select((a, i) => new Barra(a.Nombre.Replace("Asesor SIN_COMISION", "Sin comisión"), a.Venta, $"{Pct(tot == 0 ? 0 : a.Venta / tot)} · {Num(a.Documentos)} documentos", i < 3)).ToList())" />
 
     <Hallazgo Id="H3" Titulo="Tres personas sostienen la sala" Tono="alerta"
               Accion="Repartir cartera, documentar clientes clave y tener un plan si falta alguno de los tres.">

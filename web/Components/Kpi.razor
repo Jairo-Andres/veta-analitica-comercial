@@ -1,6 +1,10 @@
 @* Tarjeta de indicador: la cifra grande, qué significa y, si aplica, un estado con ícono y texto (nunca solo color). *@
 <div class="kpi @(Estado is null ? "" : "kpi-" + Estado)" title="@Ayuda">
     <span class="kpi-titulo">@Titulo</span>
+    @if (AnioCompleto)
+    {
+        <span class="kpi-fijo" title="Este indicador no cambia con los filtros">año completo</span>
+    }
     <span class="kpi-valor">@Valor</span>
     @if (Estado is not null && EtiquetaEstado is not null)
     {
@@ -28,6 +32,8 @@
     [Parameter] public string? EtiquetaEstado { get; set; }
     [Parameter] public string? Ayuda { get; set; }
     [Parameter] public IReadOnlyList<double>? Tendencia { get; set; }
+    /// <summary>Marca el indicador como "año completo" cuando hay filtros que no lo afectan.</summary>
+    [Parameter] public bool AnioCompleto { get; set; }
 
     private string Ruta()
     {

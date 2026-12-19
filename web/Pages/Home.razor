@@ -63,13 +63,22 @@
         }
     </div>
 
-    <h2>¿Cumplimos la meta mes a mes?</h2>
-    <section class="kpis">
-        <Kpi Titulo="Venta promedio por mes" Valor="@Millones(d.Kpis.VentaPromedioMes)" Tendencia="@(d.VentasMes.Select(m => m.VentaNeta).ToList())" />
-        <Kpi Titulo="Cumplimiento del año" Valor="@Pct(Cumplimiento(d))" Estado="@(Cumplimiento(d) >= 1 ? "ok" : "alerta")"
-             EtiquetaEstado="@(Cumplimiento(d) >= 1 ? "Sobre la meta" : "Bajo la meta")" />
-        <Kpi Titulo="Meses que cumplen" Valor="@($"{MesesSobreMeta(d)} de 12")" Nota="@($"bajo la meta: {string.Join(", ", d.VentasMes.Where(m => m.VentaNeta < meta).Select(m => m.Mes))}")" />
-        <Kpi Titulo="Ticket promedio" Valor="@Pesos(d.Kpis.TicketPromedio)" Nota="por factura" />
+    <Encabezado Titulo="Ventas" Pregunta="¿Cómo se comportan las ventas mes a mes y frente a la meta?"
+                Objetivo="OB1" Meta="meta mensual cumplida en 10 de 12 meses" />
+
+    <BarraFiltros Datos="d" />
+
+    @{ var vm = V!.VentaMes(); var n = V.Meses.Count; var bajo = V.Meses.Where(m => vm[m] < meta).Select(m => FiltroService.NombresMes[m]).ToList(); }
+    <section class="kpis kpis-resumen">
+        <Kpi Titulo="Venta neta" Valor="@Millones(V.VentaNeta)" Nota="@($"{Millones(V.VentaNeta / Math.Max(1, n))} por mes")"
+             Tendencia="@(vm.OfType<double>().ToList())" />
+        <Medidor Titulo="Cumplimiento de la meta" Valor="@(V.VentaNeta / ((meta ?? 1) * Math.Max(1, n)))" Nota="@($"meta {Millones(meta ?? 0)} por mes")" />
+        <Kpi Titulo="Meses que cumplen" Valor="@($"{n - bajo.Count} de {n}")" Estado="@(n - bajo.Count >= Math.Ceiling(n * 10 / 12.0) ? "ok" : "alerta")"
+             EtiquetaEstado="@(n - bajo.Count >= Math.Ceiling(n * 10 / 12.0) ? "Cumple OB1" : "No cumple OB1")"
+             Nota="@(bajo.Count == 0 ? "todos sobre la meta" : $"bajo la meta: {string.Join(", ", bajo)}")" />
+        <Kpi Titulo="Ticket promedio" Valor="@Pesos(V.Ticket)" Nota="@($"{Num(V.Facturas)} facturas")" />
+        <Kpi Titulo="Clientes activos" Valor="@Num(V.ClientesActivos)" Nota="compraron en el periodo" />
+        <Kpi Titulo="m² vendidos" Valor="@Num(V.M2)" Nota="piedra por metro cuadrado" />
     </section>
 
     <div class="control">
@@ -79,12 +88,9 @@
         <small>La meta es una decisión del director comercial. Arranca en el promedio del año; el tablero de Power BI tiene el mismo parámetro.</small>
     </div>
 
-    <LineChart Titulo="Venta neta por mes, 2022" Subtitulo="Millones de pesos, sin facturas anuladas"
-               Etiquetas="Meses(d)"
-               Series="@([new Serie("Venta neta", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.VentaNeta).ToList())])"
-               Referencia="meta" EtiquetaReferencia="@($"Meta {Millones(meta ?? 0)}")"
-               Anotaciones="@([new LineChart.Anotacion(2, $"Mar {Signo(d.VentasMes[2].VarPct)}"), new LineChart.Anotacion(11, $"Dic {Signo(d.VentasMes[11].VarPct)}")])"
-               Formatear="Millones" Alto="300" />
+    <Columnas Titulo="Venta neta por mes frente a la meta, 2022" Subtitulo="Millones de pesos, sin facturas anuladas"
+              Etiquetas="Meses(d)" Valores="vm" Meta="meta" EtiquetaMeta="@($"Meta {Millones(meta ?? 0)}")"
+              Formatear="Millones" FormatoValor="@(v => Num(v / 1e6))" />
 
     <Hallazgo Id="H1" Titulo="El año se mueve a saltos: marzo y diciembre"
               Accion="Preparar inventario y asesores para marzo y diciembre; revisar por qué mayo cae.">
@@ -106,12 +112,9 @@
         try { radar = await Servicio.ObtenerRadarAsync(); } catch { radar = null; }
     }
 
-    private double Cumplimiento(Tablero d) => d.Kpis.VentaNeta / ((meta ?? 1) * d.VentasMes.Count);
-    private int MesesSobreMeta(Tablero d) => d.VentasMes.Count(m => m.VentaNeta >= meta);
     private static double PctEmpresas(Tablero d) => d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion ?? 0;
     private static double CrecReal(Tablero d) => d.VentasMes.Skip(6).Sum(m => m.VentaReal) / d.VentasMes.Take(6).Sum(m => m.VentaReal) - 1;
     private static double CrecNominal(Tablero d) => d.VentasMes.Skip(6).Sum(m => m.VentaNeta) / d.VentasMes.Take(6).Sum(m => m.VentaNeta) - 1;
-    private static string Signo(double? v) => v is null ? "" : (v >= 0 ? "+" : "−") + Pct(Math.Abs(v.Value), 0);
 
     private static (double, double) VariacionLicencias(Radar r)
     {
