@@ -1,0 +1,32 @@
+@page "/mercado"
+@inherits PaginaBase
+
+<PageTitle>Mercado · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Mercado inmobiliario de Cartagena</h1>
+    <p class="bajada">OB5: anticipar la demanda de acabados con la oferta de vivienda. Fuente pública: Properati, julio de 2020 a agosto de 2021.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Avisos en Cartagena" Valor="@Num(d.Kpis.AvisosCartagena)" />
+        <Kpi Titulo="Zona más cara" Valor="@d.Zonas[0].Nombre" Nota="@($"{MillonesDec(d.Zonas[0].PrecioM2Real)} por m² (pesos dic-2022)")" />
+        <Kpi Titulo="Proyectos nuevos" Valor="@Pct(d.MercadoMes.Average(m => m.PctProyectoNuevo))" Nota="avisos 'para estrenar' o sobre planos" />
+    </section>
+
+    <LineChart Titulo="Estacionalidad: avisos y ventas (índice, promedio = 100)" Etiquetas="@(d.Estacionalidad.Select(e => e.Mes).ToList())"
+               Formatear="v => Num(v)" Referencia="100" EtiquetaReferencia="Promedio" DesdeCero="false"
+               Series="@([new Serie("Ventas 2022", "var(--serie-1)", d.Estacionalidad.Select(e => e.IndiceVentas).ToList()),
+                          new Serie("Avisos 2020-21", "var(--serie-2)", d.Estacionalidad.Select(e => e.IndiceAvisos).ToList())])" />
+
+    <div class="dos-columnas">
+        <BarList Titulo="Precio mediano del m² por zona (venta, pesos dic-2022)" Formatear="MillonesDec" Color="var(--serie-2)"
+                 Barras="@(d.Zonas.Select(z => new Barra(z.Nombre, z.PrecioM2Real, $"{Num(z.Avisos)} avisos")).ToList())" />
+        <BarList Titulo="Avisos que mencionan mármol, granito o cuarzo" Formatear="v => Pct(v)" Color="var(--serie-2)"
+                 Barras="@(d.Zonas.OrderByDescending(z => z.PctMencionaPiedra).Select(z => new Barra(z.Nombre, z.PctMencionaPiedra)).ToList())" />
+    </div>
+
+    <Hallazgo Id="H5" Titulo="La oferta sube antes que la venta">
+        Los avisos se disparan en enero y febrero, mientras la venta de la sala repunta en marzo.
+        Ese desfase de uno a dos meses sirve para preparar inventario y campañas en las zonas con más proyectos nuevos.
+    </Hallazgo>
+</Cargando>

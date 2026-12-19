@@ -1,0 +1,28 @@
+@page "/portafolio"
+@inherits PaginaBase
+
+<PageTitle>Portafolio · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Portafolio y materiales</h1>
+    <p class="bajada">OB4: saber qué unidades de negocio y materiales sostienen la venta, y a qué precio por m².</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Piedra natural + sintética" Valor="@Pct(d.Uen.Where(u => u.Codigo is "PNAT" or "PART").Sum(u => u.Participacion))" Nota="de la venta neta" />
+        <Kpi Titulo="Precio promedio por m²" Valor="@Pesos(d.Kpis.PrecioM2)" Nota="líneas vendidas en m²" />
+        <Kpi Titulo="No operacional" Valor="@Pct(d.Kpis.PctNoOperacional)" Nota="ventas de activos y ajustes" />
+    </section>
+
+    <div class="dos-columnas">
+        <BarList Titulo="Venta neta por unidad de negocio" Formatear="Millones"
+                 Barras="@(d.Uen.Select(u => new Barra(u.Nombre, u.VentaNeta, Pct(u.Participacion), u.Tipo == "No operacional")).ToList())"
+                 ColorDestacado="var(--neutro)" />
+        <BarList Titulo="Top 10 materiales y obras" Formatear="Millones"
+                 Barras="@(d.Materiales.Select(m => new Barra(m.Nombre, m.VentaNeta, m.M2 > 0 ? $"{Num(m.M2)} m²" : null)).ToList())" />
+    </div>
+
+    <Hallazgo Id="H2" Titulo="Las obras pesan tanto como el catálogo">
+        Cinco de los diez primeros renglones son proyectos de obra (enchapes, mesones, zócalos), no productos de catálogo.
+        La venta de proyectos merece su propio seguimiento.
+    </Hallazgo>
+</Cargando>

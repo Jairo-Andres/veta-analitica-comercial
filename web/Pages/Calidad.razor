@@ -1,0 +1,43 @@
+@page "/calidad"
+@inherits PaginaBase
+
+<PageTitle>Calidad del dato · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Calidad del registro</h1>
+    <p class="bajada">OB6: reducir los errores de facturación. Una línea anulada es una factura reversada por una nota crédito idéntica.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Líneas anuladas" Valor="@Pct(d.Kpis.TasaAnulacionLineas)" Nota="de las líneas facturadas" />
+        <Kpi Titulo="Valor anulado" Valor="@Pct(d.Kpis.TasaAnulacionValor)" Estado="alerta" Nota="del valor facturado" />
+        <Kpi Titulo="Devoluciones" Valor="@Pct(d.Kpis.TasaDevolucion)" Nota="de la venta bruta" />
+    </section>
+
+    <Hallazgo Id="H7" Titulo="Una sola factura explica casi todo lo anulado">
+        La factura @d.AnuladasTop[0].Documento del @d.AnuladasTop[0].Fecha se registró con un precio unitario de miles de millones,
+        un error de digitación que luego se reversó. Pesa @Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado) del valor anulado del año.
+        Por número de líneas, la tasa es solo @Pct(d.Kpis.TasaAnulacionLineas).
+    </Hallazgo>
+
+    <h2>Facturas anuladas de mayor valor</h2>
+    <table class="tabla">
+        <thead><tr><th>Documento</th><th>Fecha</th><th>Líneas</th><th class="num">Valor</th></tr></thead>
+        <tbody>
+            @foreach (var a in d.AnuladasTop)
+            {
+                <tr><td>@a.Documento</td><td>@a.Fecha</td><td>@a.Lineas</td><td class="num">@Millones(a.Valor)</td></tr>
+            }
+        </tbody>
+    </table>
+
+    @if (d.Calidad is { } c)
+    {
+        <h2>Chequeos automáticos del pipeline (@(c.Total - c.Errores) de @c.Total correctos)</h2>
+        <ul class="chequeos">
+            @foreach (var x in c.Resultados)
+            {
+                <li class="@(x.Ok ? "ok" : "falla")"><span aria-hidden="true">@(x.Ok ? "✓" : "✗")</span> @x.Nombre <small>@x.Detalle</small></li>
+            }
+        </ul>
+    }
+</Cargando>

@@ -1,0 +1,22 @@
+# Airflow en modo standalone (una sola máquina, SQLite) para correr el pipeline en local.
+# Uso:  cd airflow && docker compose up --build   ->  http://localhost:8080
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"   # solo para demo local
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      PYTHONPATH: /opt/litos
+      LITOS_DATA: /opt/litos/data
+      LITOS_WEB: /opt/litos/web/wwwroot/data
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../etl:/opt/litos/etl
+      - ../data:/opt/litos/data
+      - ../web/wwwroot/data:/opt/litos/web/wwwroot/data

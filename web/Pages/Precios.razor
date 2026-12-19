@@ -1,0 +1,33 @@
+@page "/precios"
+@inherits PaginaBase
+
+<PageTitle>Precios reales · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Ventas en pesos reales</h1>
+    <p class="bajada">OB1 y OB4: separar el crecimiento real de la inflación. Las ventas se llevan a pesos de diciembre de 2022 con el IPC del DANE.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Inflación anual a dic-2022" Valor="@($"{Num(d.VentasMes[^1].IpcVarAnual ?? 0, 2)} %")" Estado="alerta" />
+        <Kpi Titulo="Crecimiento nominal" Valor="@Pct(Crec(d, m => m.VentaNeta))" Nota="2.º semestre frente al 1.º" />
+        <Kpi Titulo="Crecimiento real" Valor="@Pct(Crec(d, m => m.VentaReal))" Nota="descontando el IPC" />
+    </section>
+
+    <LineChart Titulo="Venta nominal y venta real por mes" Etiquetas="Meses(d)" Formatear="Millones"
+               Series="@([new Serie("Venta real (pesos dic-2022)", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.VentaReal).ToList()),
+                          new Serie("Venta nominal", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.VentaNeta).ToList(), Punteada: true)])" />
+
+    <LineChart Titulo="Precio mediano del m² de vivienda en venta, Cartagena (pesos dic-2022)" Alto="220"
+               Etiquetas="@(d.MercadoMes.Select(m => Mes(m.IdMes)).ToList())" Formatear="MillonesDec" DesdeCero="false"
+               Series="@([new Serie("Precio m² real", "var(--serie-2)", d.MercadoMes.Select(m => m.PrecioM2Real).ToList())])" />
+
+    <Hallazgo Id="H6" Titulo="Parte del crecimiento es inflación">
+        Con una inflación de @Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) % al cierre del año, el crecimiento real del segundo semestre
+        es @Pct(Crec(d, m => m.VentaReal)) y no @Pct(Crec(d, m => m.VentaNeta)). La meta debería fijarse en pesos reales.
+    </Hallazgo>
+</Cargando>
+
+@code {
+    private static double Crec(Tablero d, Func<VentaMes, double> f) =>
+        d.VentasMes.Skip(6).Sum(f) / d.VentasMes.Take(6).Sum(f) - 1;
+}

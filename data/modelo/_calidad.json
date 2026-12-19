@@ -1,0 +1,120 @@
+{
+  "total": 19,
+  "errores": 0,
+  "resultados": [
+    {
+      "chequeo": "Id_Linea es única",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "11192 líneas"
+    },
+    {
+      "chequeo": "Id_Aviso es único",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "10990 avisos"
+    },
+    {
+      "chequeo": "Llave Id_Mes existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Vendedor existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Cliente existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Producto existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Codigo_UEN existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Municipio existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Mes existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Municipio existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Zona_Barrio existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "Llave Id_Mes existe en su dimensión",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "100 % cubierto"
+    },
+    {
+      "chequeo": "IPC completo (36 meses)",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "36 meses"
+    },
+    {
+      "chequeo": "Líneas anuladas vienen en pares (factura + nota crédito)",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "622 líneas"
+    },
+    {
+      "chequeo": "Venta neta = suma de Total_Prod sin anuladas",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "10.946.000.505"
+    },
+    {
+      "chequeo": "Precio por m² solo con precio válido",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "ok"
+    },
+    {
+      "chequeo": "Sin columnas de nombres reales",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "el modelo usa solo llaves sustitutas"
+    },
+    {
+      "chequeo": "Sin teléfonos ni correos en el modelo",
+      "ok": true,
+      "nivel": "error",
+      "detalle": "0 coincidencias"
+    },
+    {
+      "chequeo": "Avisos con barrio identificado (Cartagena)",
+      "ok": true,
+      "nivel": "info",
+      "detalle": "81.9%"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+@* Gráfico de líneas en SVG puro: un solo eje Y, cruz y tooltip al pasar el mouse,
+   etiqueta directa al final de cada serie y tabla de datos como alternativa accesible. *@
+
+<figure class="grafico">
+    @if (!string.IsNullOrEmpty(Titulo))
+    {
+        <figcaption>
+            <span class="grafico-titulo">@Titulo</span>
+            @if (Series.Count > 1)
+            {
+                <span class="leyenda">
+                    @foreach (var s in Series)
+                    {
+                        <span class="leyenda-item"><i style="background:@s.Color" class="@(s.Punteada ? "punteada" : "")"></i>@s.Nombre</span>
+                    }
+                </span>
+            }
+        </figcaption>
+    }
+    <div class="lienzo" @onmouseleave="() => hover = null">
+        <svg viewBox="0 0 @W @H" role="img" aria-label="@Titulo">
+            @foreach (var t in Ticks)
+            {
+                <g>
+                    <line class="grid" x1="@P.L" x2="@(W - P.R)" y1="@Y(t)" y2="@Y(t)" />
+                    <text class="eje" x="@(P.L - 8)" y="@(Y(t) + 4)" text-anchor="end">@FormatoEje(t)</text>
+                </g>
+            }
+            @for (var i = 0; i < Etiquetas.Count; i++)
+            {
+                if (i % SaltoEtiqueta == 0 || i == Etiquetas.Count - 1)
+                {
+                    <g><text class="eje" x="@X(i)" y="@(H - 8)" text-anchor="middle">@Etiquetas[i]</text></g>
+                }
+            }
+            @if (Referencia is double r)
+            {
+                <g>
+                    <line class="referencia" x1="@P.L" x2="@(W - P.R)" y1="@Y(r)" y2="@Y(r)" />
+                    <text class="eje" x="@(P.L + 6)" y="@(Y(r) - 6)" text-anchor="start">@EtiquetaReferencia</text>
+                </g>
+            }
+            @foreach (var s in Series)
+            {
+                <path d="@Ruta(s)" fill="none" stroke="@s.Color" stroke-width="2"
+                      stroke-dasharray="@(s.Punteada ? "6 4" : null)" stroke-linejoin="round" stroke-linecap="round" />
+            }
+            @if (hover is int h)
+            {
+                <line class="cruz" x1="@X(h)" x2="@X(h)" y1="@P.T" y2="@(H - P.B)" />
+                @foreach (var s in Series)
+                {
+                    if (s.Valores[h] is double v)
+                    {
+                        <circle cx="@X(h)" cy="@Y(v)" r="4.5" fill="@s.Color" class="marca" />
+                    }
+                }
+            }
+            @for (var i = 0; i < Etiquetas.Count; i++)
+            {
+                var idx = i;
+                <rect x="@(X(i) - Paso / 2)" y="@P.T" width="@Paso" height="@(H - P.T - P.B)"
+                      fill="transparent" @onmouseover="() => hover = idx" />
+            }
+        </svg>
+        @if (hover is int k)
+        {
+            <div class="tooltip" style="left:@(Pct(X(k) / W));">
+                <strong>@Etiquetas[k]</strong>
+                @foreach (var s in Series)
+                {
+                    <div><i style="background:@s.Color"></i>@s.Nombre: <b>@(s.Valores[k] is double v ? Formatear(v) : "sin dato")</b></div>
+                }
+            </div>
+        }
+    </div>
+    <details class="tabla-datos">
+        <summary>Ver datos</summary>
+        <table>
+            <thead><tr><th></th>@foreach (var s in Series) { <th>@s.Nombre</th> }</tr></thead>
+            <tbody>
+                @for (var i = 0; i < Etiquetas.Count; i++)
+                {
+                    var fila = i;
+                    <tr><td>@Etiquetas[fila]</td>@foreach (var s in Series) { <td>@(s.Valores[fila] is double v ? Formatear(v) : "–")</td> }</tr>
+                }
+            </tbody>
+        </table>
+    </details>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Etiquetas { get; set; } = [];
+    [Parameter, EditorRequired] public List<Serie> Series { get; set; } = [];
+    [Parameter] public string? Titulo { get; set; }
+    [Parameter] public Func<double, string> Formatear { get; set; } = v => Num(v);
+    [Parameter] public Func<double, string>? FormatoEjeY { get; set; }
+    [Parameter] public double? Referencia { get; set; }
+    [Parameter] public string? EtiquetaReferencia { get; set; }
+    [Parameter] public bool DesdeCero { get; set; } = true;
+    [Parameter] public int Alto { get; set; } = 260;
+
+    private const int W = 720;
+    private int H => Alto;
+    private static readonly (int L, int R, int T, int B) P = (70, 16, 14, 28);
+    private int? hover;
+    private double min, max;
+    private List<double> Ticks = [];
+
+    private double Paso => Etiquetas.Count > 1 ? (W - P.L - P.R) / (double)(Etiquetas.Count - 1) : W - P.L - P.R;
+    private int SaltoEtiqueta => Etiquetas.Count > 14 ? (int)Math.Ceiling(Etiquetas.Count / 6.0) : 1;
+    private string FormatoEje(double v) => (FormatoEjeY ?? Formatear)(v);
+
+    protected override void OnParametersSet()
+    {
+        var valores = Series.SelectMany(s => s.Valores).OfType<double>().ToList();
+        if (Referencia is double r) valores.Add(r);
+        var hi = valores.DefaultIfEmpty(1).Max();
+        var lo = DesdeCero ? 0 : valores.DefaultIfEmpty(0).Min();
+        var paso = PasoBonito((hi - lo) / 4);
+        min = DesdeCero ? 0 : Math.Floor(lo / paso) * paso;
+        max = Math.Ceiling(hi / paso) * paso;
+        Ticks = [];
+        for (var t = min; t <= max + paso / 2; t += paso) Ticks.Add(t);
+    }
+
+    private static double PasoBonito(double bruto)
+    {
+        if (bruto <= 0) return 1;
+        var exp = Math.Pow(10, Math.Floor(Math.Log10(bruto)));
+        var f = bruto / exp / 1.02;  // tolerancia: 1,0003 no debe saltar al siguiente paso
+        return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * exp;
+    }
+
+    private double X(int i) => Etiquetas.Count > 1 ? P.L + i * Paso : P.L + (W - P.L - P.R) / 2.0;
+    private double Y(double v) => P.T + (1 - (v - min) / (max - min)) * (H - P.T - P.B);
+
+    private string Ruta(Serie s)
+    {
+        var sb = new System.Text.StringBuilder();
+        var abierto = false;
+        for (var i = 0; i < s.Valores.Count; i++)
+        {
+            if (s.Valores[i] is not double v) { abierto = false; continue; }
+            sb.Append(abierto ? " L" : " M").Append(F(X(i))).Append(',').Append(F(Y(v)));
+            abierto = true;
+        }
+        return sb.ToString();
+    }
+
+    private static string F(double d) => d.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+    private static string Pct(double f) => (f * 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
+}

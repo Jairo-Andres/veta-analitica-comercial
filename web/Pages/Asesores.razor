@@ -1,0 +1,22 @@
+@page "/asesores"
+@inherits PaginaBase
+
+<PageTitle>Asesores · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Fuerza de ventas</h1>
+    <p class="bajada">OB3: bajar la dependencia de pocos asesores. Los nombres reales se reemplazaron por códigos ordenados por venta.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Top 3 asesores" Valor="@Pct(d.Kpis.ConcentracionTop3)" Estado="@(d.Kpis.ConcentracionTop3 > 0.8 ? "alerta" : "ok")" Nota="de la venta neta" />
+        <Kpi Titulo="Asesores con venta" Valor="@d.Asesores.Count(a => a.VentaNeta > 0).ToString()" />
+    </section>
+
+    <BarList Titulo="Venta neta por asesor" Formatear="Millones"
+             Barras="@(d.Asesores.Select((a, i) => new Barra(a.Nombre.Replace("Seller_SIN_COMISION", "Sin comisión"), a.VentaNeta, $"{Pct(a.Participacion)} · {Num(a.Documentos)} documentos", i < 3)).ToList())" />
+
+    <Hallazgo Id="H3" Titulo="Tres personas sostienen la sala">
+        Los tres primeros asesores concentran @Pct(d.Kpis.ConcentracionTop3) de la venta. Una ausencia o una renuncia
+        pone en riesgo el mes; conviene repartir cartera y documentar clientes clave.
+    </Hallazgo>
+</Cargando>

@@ -1,0 +1,161 @@
+@page "/radar"
+@inject TableroService Servicio
+
+<PageTitle>Radar de demanda · LITOS</PageTitle>
+
+@if (r is null)
+{
+    <p class="cargando">Cargando radar…</p>
+}
+else
+{
+    var ultimo = r.Meses[^1];
+    var hace3 = r.Meses[^4];
+    var etiquetas = r.Meses.Select(m => Mes(m.IdMes)).ToList();
+    var mejor = r.Rezago.MaxBy(x => x.Correlacion)!;
+    var (viv, vivAnt) = Acumulado(m => m.M2Vivienda);
+    var (alto, altoAnt) = Acumulado(m => m.M2Estrato46);
+    var a = r.Resumen.Hasta / 100;
+
+    <h1>Radar de demanda de acabados · Cartagena</h1>
+    <p class="bajada">
+        Una sala de piedra vende cuando las obras llegan a acabados. Este índice combina datos públicos que se mueven antes:
+        licencias de construcción y despachos de cemento (DANE), dólar (Banco de la República vía datos.gov.co) y costos de
+        construcción (ICOCED). Lo actualiza Airflow cada vez que una fuente publica un mes nuevo.
+    </p>
+
+    <section class="kpis">
+        <Kpi Titulo="@($"Índice de demanda · {Mes(ultimo.IdMes)}")" Valor="@Num(ultimo.Indice ?? 0, 1)"
+             Nota="@(ultimo.Indice >= 100 ? "por encima del promedio 2019-hoy (100)" : "por debajo del promedio 2019-hoy (100)")"
+             Estado="@(ultimo.Indice >= 100 ? "ok" : "alerta")" />
+        <Kpi Titulo="Cambio en 3 meses" Valor="@Signo((ultimo.Indice ?? 0) - (hace3.Indice ?? 0))" Nota="@($"desde {Mes(hace3.IdMes)}")" />
+        <Kpi Titulo="Licencias → cemento" Valor="@($"{mejor.Meses} meses")" Nota="@($"rezago con mayor correlación (r = {Num(mejor.Correlacion, 2)})")" />
+        <Kpi Titulo="Meses analizados" Valor="@Num(r.Resumen.Meses)" Nota="@($"{Mes(r.Resumen.Desde)} a {Mes(r.Resumen.Hasta)}")" />
+    </section>
+
+    <LineChart Titulo="Índice adelantado de demanda (promedio = 100)" Etiquetas="etiquetas" DesdeCero="false"
+               Formatear="v => Num(v, 1)" FormatoEjeY="v => Num(v)" Referencia="100" EtiquetaReferencia="Promedio"
+               Series="@([new Serie("Índice", "var(--serie-1)", r.Meses.Select(m => m.Indice).ToList())])" />
+
+    <div class="dos-columnas">
+        <BarList Titulo="@($"Qué mueve el índice en {Mes(ultimo.IdMes)} (puntos sobre 100)")" Formatear="Signo"
+                 ColorDestacado="var(--alerta)" Barras="@Aportes(ultimo)" />
+        <figure class="grafico escenario">
+            <figcaption><span class="grafico-titulo">Escenario: ¿y si los próximos 3 meses…?</span></figcaption>
+            @foreach (var c in Componentes)
+            {
+                <label>
+                    <span>@c.Nombre</span>
+                    <input type="range" min="-30" max="30" step="5" value="@escenario[c.Clave]"
+                           @oninput="e => escenario[c.Clave] = int.Parse(e.Value!.ToString()!)" aria-label="@c.Nombre" />
+                    <b>@(escenario[c.Clave] > 0 ? "+" : "")@escenario[c.Clave] %</b>
+                </label>
+            }
+            @{ var nuevo = (ultimo.Indice ?? 0) + DeltaEscenario(); }
+            <p class="escenario-resultado">
+                Índice estimado: <strong>@Num(nuevo, 1)</strong>
+                <span>(@Signo(nuevo - (ultimo.Indice ?? 0)) frente a hoy)</span>
+            </p>
+            <p class="nota">Aproximación lineal: mueve el promedio de 3 meses de cada componente y recalcula su puntaje z con la historia.</p>
+        </figure>
+    </div>
+
+    <LineChart Titulo="m² de vivienda estrato 4-6 licenciados (promedio 3 meses)" Etiquetas="etiquetas" Alto="220"
+                   Formatear="v => Num(v)" Series="@([new Serie("m² licenciados", "var(--serie-2)", Media3(r.Meses.Select(m => m.M2Estrato46)))])" />
+        <LineChart Titulo="Despachos de cemento gris a Bolívar, toneladas (promedio 3 meses)" Etiquetas="etiquetas" Alto="220"
+                   Formatear="v => Num(v)" Series="@([new Serie("Toneladas", "var(--serie-2)", Media3(r.Meses.Select(m => m.Cemento)))])" />
+
+    <div class="dos-columnas">
+        <BarList Titulo="Correlación: m² licenciados hace k meses vs. cemento hoy" Formatear="v => Num(v, 2)" Color="var(--neutro)"
+                 Barras="@(r.Rezago.Select(x => new Barra($"{x.Meses} meses", x.Correlacion, null, x.Meses == mejor.Meses)).ToList())" />
+        <BarList Titulo="Vivienda licenciada en estratos 4-6 (% de los m² del año)" Formatear="v => Pct(v)" Color="var(--serie-2)"
+                 Barras="@MezclaEstrato()" />
+    </div>
+
+    <Hallazgo Id="R1" Titulo="La licencia anticipa la obra, no la venta inmediata">
+        El metraje licenciado se parece más a los despachos de cemento de @mejor.Meses meses después que a los del mismo mes
+        (correlación @Num(mejor.Correlacion, 2), moderada). Para la sala, una ola de licencias en estratos altos es una señal
+        para preparar inventario de piedra importada con más de un año de anticipación.
+    </Hallazgo>
+    <Hallazgo Id="R2" Titulo="El índice está arriba, pero la señal más adelantada se apagó">
+        Entre enero y @Mes(r.Resumen.Hasta)[..3].ToLower() de @a se licenciaron @Num(viv / 1000) mil m² de vivienda en Cartagena,
+        @Pct(Math.Abs(viv / vivAnt - 1), 0) @(viv < vivAnt ? "menos" : "más") que en el mismo periodo de @(a - 1); en estratos 4-6 la variación es
+        @(alto < altoAnt ? "−" : "+")@Pct(Math.Abs(alto / altoAnt - 1), 0). El índice se sostiene por el cemento y un dólar más barato, que reflejan
+        obras ya en curso. Con el rezago de @mejor.Meses meses, la caída de licencias anticipa menos obras para acabados hacia @(a + 1)-@(a + 2).
+    </Hallazgo>
+    <p class="nota">Pesos del índice: @string.Join(" · ", Componentes.Select(c => $"{c.Nombre} {Pct(r.Pesos[c.Clave].Valor, 0)}{(r.Pesos[c.Clave].Signo < 0 ? " (resta)" : "")}")).</p>
+}
+
+@code {
+    private Radar? r;
+    private readonly Dictionary<string, int> escenario = new()
+    {
+        ["m2_vivienda_estrato_4_6"] = 0, ["m2_no_habitacional"] = 0, ["cemento_bolivar_t"] = 0,
+        ["trm_promedio"] = 0, ["icoced_real"] = 0,
+    };
+
+    private record Componente(string Clave, string Nombre, Func<RadarMes, double?> Valor, Func<RadarMes, double?> Z);
+
+    private static readonly Componente[] Componentes =
+    [
+        new("m2_vivienda_estrato_4_6", "Vivienda estrato 4-6", m => m.M2Estrato46, m => m.ZEstrato46),
+        new("m2_no_habitacional", "Comercio, hoteles, oficinas", m => m.M2NoHabitacional, m => m.ZNoHabitacional),
+        new("cemento_bolivar_t", "Cemento a Bolívar", m => m.Cemento, m => m.ZCemento),
+        new("trm_promedio", "Dólar (TRM)", m => m.Trm, m => m.ZTrm),
+        new("icoced_real", "Costo construcción real", m => m.IcocedReal, m => m.ZIcocedReal),
+    ];
+
+    protected override async Task OnInitializedAsync() => r = await Servicio.ObtenerRadarAsync();
+
+    private static string Signo(double v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Num(Math.Abs(v), 1);
+
+    private double PesoDisponible(RadarMes m) => Componentes.Where(c => c.Z(m) is not null).Sum(c => r!.Pesos[c.Clave].Valor);
+
+    private List<Barra> Aportes(RadarMes m)
+    {
+        var total = PesoDisponible(m);
+        return Componentes.Where(c => c.Z(m) is not null)
+            .Select(c => new Barra(c.Nombre, 10 * r!.Pesos[c.Clave].Valor * c.Z(m)!.Value / total, null, c.Z(m) < 0))
+            .OrderByDescending(b => b.Valor).ToList();
+    }
+
+    private double DeltaEscenario()
+    {
+        var ultimo = r!.Meses[^1];
+        var total = PesoDisponible(ultimo);
+        double delta = 0;
+        foreach (var c in Componentes)
+        {
+            if (escenario[c.Clave] == 0 || c.Z(ultimo) is null) continue;
+            var s = Media3(r.Meses.Select(c.Valor)).OfType<double>().ToList();
+            var media = s.Average();
+            var de = Math.Sqrt(s.Sum(v => (v - media) * (v - media)) / (s.Count - 1));
+            var p = r.Pesos[c.Clave];
+            delta += 10 * p.Valor * p.Signo * (escenario[c.Clave] / 100.0) * s[^1] / de / total;
+        }
+        return delta;
+    }
+
+    private static List<double?> Media3(IEnumerable<double?> valores)
+    {
+        var v = valores.ToList();
+        return v.Select((_, i) =>
+        {
+            var ventana = v.Skip(Math.Max(0, i - 2)).Take(Math.Min(3, i + 1)).OfType<double>().ToList();
+            return ventana.Count == 0 ? (double?)null : ventana.Average();
+        }).ToList();
+    }
+
+    /// <summary>Suma del año en curso hasta el último mes publicado y del mismo periodo del año anterior.</summary>
+    private (double Actual, double Anterior) Acumulado(Func<RadarMes, double?> valor)
+    {
+        int a = r!.Resumen.Hasta / 100, mes = r.Resumen.Hasta % 100;
+        double Suma(int anio) => r.Meses.Where(m => m.IdMes / 100 == anio && m.IdMes % 100 <= mes).Sum(m => valor(m) ?? 0);
+        return (Suma(a), Suma(a - 1));
+    }
+
+    private List<Barra> MezclaEstrato() => r!.Estrato.GroupBy(e => e.Anio).OrderBy(g => g.Key)
+        .Select(g => new Barra(g.Key == r.Resumen.Hasta / 100 && r.Resumen.Hasta % 100 < 12 ? $"{g.Key} (a {Mes(r.Resumen.Hasta)[..3].ToLower()})" : g.Key.ToString(), g.Where(e => e.Estrato >= 4).Sum(e => e.M2) / g.Sum(e => e.M2),
+                               $"{Num(g.Sum(e => e.M2) / 1000)} mil m²"))
+        .ToList();
+}

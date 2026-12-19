@@ -1,0 +1,29 @@
+@inherits LayoutComponentBase
+
+<div class="app">
+    <header class="barra-superior">
+        <a class="marca" href="">LITOS <span>Tablero comercial 2022</span></a>
+        <span class="aviso-datos">Caso real con datos anonimizados</span>
+    </header>
+    <nav class="menu" aria-label="Secciones">
+        <NavLink href="" Match="NavLinkMatch.All">Resumen</NavLink>
+        <NavLink href="portafolio">Portafolio</NavLink>
+        <NavLink href="asesores">Asesores</NavLink>
+        <NavLink href="clientes">Clientes</NavLink>
+        <NavLink href="mercado">Mercado</NavLink>
+        <NavLink href="precios">Precios reales</NavLink>
+        <NavLink href="calidad">Calidad del dato</NavLink>
+        <span class="menu-grupo">En vivo · datos públicos</span>
+        <NavLink href="radar">Radar de demanda</NavLink>
+        <NavLink href="pipeline">Salud del pipeline</NavLink>
+        <NavLink href="proyecto">Cómo se hizo</NavLink>
+    </nav>
+    <main>
+        @Body
+    </main>
+    <footer>
+        Proyecto de Visualización de Datos (PUJ, 2026-2) · Datos de ventas anonimizados ·
+        Mercado: Properati 2020-2021 · Radar: DANE (ELIC, ECG, ICOCED, IPC) y TRM de datos.gov.co ·
+        <a href="https://github.com/Jairo-Andres" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+</div>

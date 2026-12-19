@@ -1,0 +1,34 @@
+@* Barras horizontales en HTML: etiqueta, barra y valor siempre visibles (sin depender del tooltip). *@
+<figure class="grafico">
+    @if (!string.IsNullOrEmpty(Titulo))
+    {
+        <figcaption><span class="grafico-titulo">@Titulo</span></figcaption>
+    }
+    <ul class="barras">
+        @foreach (var b in Barras)
+        {
+            <li title="@($"{b.Etiqueta}: {Formatear(b.Valor)}{(b.Detalle is null ? "" : " · " + b.Detalle)}")">
+                <span class="barra-etiqueta">@b.Etiqueta</span>
+                <span class="barra-pista">
+                    <span class="barra-relleno" style="width:@Ancho(b.Valor);background:@(b.Destacada ? ColorDestacado : Color)"></span>
+                </span>
+                <span class="barra-valor">@Formatear(b.Valor)@if (b.Detalle is not null) {<small>@b.Detalle</small>}</span>
+            </li>
+        }
+    </ul>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public List<Barra> Barras { get; set; } = [];
+    [Parameter] public string? Titulo { get; set; }
+    [Parameter] public string Color { get; set; } = "var(--serie-1)";
+    [Parameter] public string ColorDestacado { get; set; } = "var(--serie-1-fuerte)";
+    [Parameter] public Func<double, string> Formatear { get; set; } = v => Num(v);
+
+    private string Ancho(double v)
+    {
+        var max = Barras.Count == 0 ? 1 : Barras.Max(x => Math.Abs(x.Valor));
+        var p = max == 0 ? 0 : Math.Abs(v) / max * 100;
+        return p.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "%";
+    }
+}

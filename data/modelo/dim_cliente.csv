@@ -1,0 +1,812 @@
+﻿Id_Cliente,Segmento_Cliente,Primera_Compra,Ultima_Compra,Documentos
+Client_001,Empresa / Persona jurídica,2022-01-04,2022-12-13,16
+Client_002,Empresa / Persona jurídica,2022-03-09,2022-12-19,17
+Client_003,Empresa / Persona jurídica,2022-01-24,2022-12-21,32
+Client_004,Empresa / Persona jurídica,2022-06-17,2022-12-22,34
+Client_005,Empresa / Persona jurídica,2022-01-03,2022-12-29,215
+Client_006,Persona natural,2022-01-05,2022-12-23,186
+Client_007,Empresa / Persona jurídica,2022-01-05,2022-12-30,179
+Client_008,Empresa / Persona jurídica,2022-01-19,2022-12-28,68
+Client_009,Empresa / Persona jurídica,2022-01-24,2022-12-28,35
+Client_010,Empresa / Persona jurídica,2022-01-27,2022-12-28,71
+Client_011,Persona natural,2022-12-29,2022-12-29,1
+Client_012,Persona natural,2022-12-29,2022-12-29,1
+Client_013,Empresa / Persona jurídica,2022-03-01,2022-12-22,16
+Client_014,Persona natural,2022-01-03,2022-12-29,165
+Client_015,Empresa / Persona jurídica,2022-02-23,2022-12-26,10
+Client_016,Empresa / Persona jurídica,2022-01-04,2022-12-23,30
+Client_017,Empresa / Persona jurídica,2022-01-08,2022-12-29,114
+Client_018,Empresa / Persona jurídica,2022-03-30,2022-12-15,21
+Client_019,Empresa / Persona jurídica,2022-03-17,2022-06-10,6
+Client_020,Empresa / Persona jurídica,2022-02-28,2022-11-30,22
+Client_021,Empresa / Persona jurídica,2022-03-30,2022-09-19,10
+Client_022,Empresa / Persona jurídica,2022-03-08,2022-07-08,5
+Client_023,Empresa / Persona jurídica,2022-04-08,2022-12-07,17
+Client_024,Persona natural,2022-08-02,2022-12-05,6
+Client_025,Empresa / Persona jurídica,2022-05-26,2022-12-05,15
+Client_026,Empresa / Persona jurídica,2022-01-14,2022-12-29,76
+Client_027,Empresa / Persona jurídica,2022-01-12,2022-12-28,88
+Client_028,Persona natural,2022-01-21,2022-12-07,19
+Client_029,Persona natural,2022-01-04,2022-12-16,70
+Client_030,Empresa / Persona jurídica,2022-01-14,2022-12-28,72
+Client_031,Empresa / Persona jurídica,2022-01-20,2022-10-24,29
+Client_032,Empresa / Persona jurídica,2022-03-16,2022-07-19,23
+Client_033,Empresa / Persona jurídica,2022-01-13,2022-12-29,65
+Client_034,Empresa / Persona jurídica,2022-02-05,2022-12-21,7
+Client_035,Persona natural,2022-04-26,2022-09-06,2
+Client_036,Persona natural,2022-01-15,2022-12-13,20
+Client_037,Persona natural,2022-01-24,2022-12-27,10
+Client_038,Persona natural,2022-01-19,2022-12-28,55
+Client_039,Empresa / Persona jurídica,2022-07-28,2022-11-28,6
+Client_040,Empresa / Persona jurídica,2022-08-23,2022-12-26,12
+Client_041,Persona natural,2022-01-04,2022-12-23,47
+Client_042,Persona natural,2022-01-03,2022-12-30,56
+Client_043,Empresa / Persona jurídica,2022-11-04,2022-11-04,2
+Client_044,Persona natural,2022-01-03,2022-12-15,64
+Client_045,Persona natural,2022-01-27,2022-12-26,18
+Client_046,Persona natural,2022-04-18,2022-08-17,3
+Client_047,Empresa / Persona jurídica,2022-03-09,2022-07-05,3
+Client_048,Persona natural,2022-01-04,2022-12-29,71
+Client_049,Empresa / Persona jurídica,2022-05-05,2022-07-11,4
+Client_050,Persona natural,2022-01-12,2022-12-26,96
+Client_051,Empresa / Persona jurídica,2022-01-21,2022-12-30,71
+Client_052,Persona natural,2022-01-12,2022-10-11,21
+Client_053,Empresa / Persona jurídica,2022-03-12,2022-11-01,13
+Client_054,Empresa / Persona jurídica,2022-02-04,2022-12-23,33
+Client_055,Empresa / Persona jurídica,2022-05-11,2022-12-21,21
+Client_056,Persona natural,2022-01-27,2022-08-03,9
+Client_057,Empresa / Persona jurídica,2022-01-19,2022-12-29,14
+Client_058,Persona natural,2022-12-13,2022-12-13,1
+Client_059,Persona natural,2022-01-07,2022-12-22,45
+Client_060,Persona natural,2022-01-14,2022-11-29,32
+Client_061,Persona natural,2022-01-06,2022-11-11,14
+Client_062,Empresa / Persona jurídica,2022-01-07,2022-10-21,3
+Client_063,Empresa / Persona jurídica,2022-03-09,2022-10-07,4
+Client_064,Empresa / Persona jurídica,2022-12-09,2022-12-12,4
+Client_065,Empresa / Persona jurídica,2022-03-28,2022-12-28,9
+Client_066,Persona natural,2022-06-13,2022-07-15,7
+Client_067,Persona natural,2022-05-05,2022-09-30,11
+Client_068,Empresa / Persona jurídica,2022-01-05,2022-12-13,48
+Client_069,Persona natural,2022-01-24,2022-11-01,12
+Client_070,Empresa / Persona jurídica,2022-02-10,2022-12-16,9
+Client_071,Empresa / Persona jurídica,2022-03-25,2022-09-20,21
+Client_072,Persona natural,2022-02-09,2022-02-18,2
+Client_073,Empresa / Persona jurídica,2022-01-21,2022-11-28,18
+Client_074,Persona natural,2022-01-05,2022-12-30,28
+Client_075,Empresa / Persona jurídica,2022-08-16,2022-08-16,1
+Client_076,Empresa / Persona jurídica,2022-06-16,2022-12-28,11
+Client_077,Persona natural,2022-01-17,2022-12-22,28
+Client_078,Empresa / Persona jurídica,2022-04-08,2022-12-13,10
+Client_079,Empresa / Persona jurídica,2022-10-20,2022-12-05,6
+Client_080,Empresa / Persona jurídica,2022-01-06,2022-12-22,48
+Client_081,Empresa / Persona jurídica,2022-01-28,2022-12-20,6
+Client_082,Persona natural,2022-01-06,2022-12-26,28
+Client_083,Empresa / Persona jurídica,2022-04-26,2022-05-26,5
+Client_084,Persona natural,2022-01-08,2022-12-02,40
+Client_085,Empresa / Persona jurídica,2022-08-30,2022-12-16,8
+Client_086,Persona natural,2022-02-25,2022-12-26,27
+Client_087,Empresa / Persona jurídica,2022-02-10,2022-12-20,13
+Client_088,Empresa / Persona jurídica,2022-07-25,2022-09-06,7
+Client_089,Empresa / Persona jurídica,2022-01-11,2022-12-22,35
+Client_090,Empresa / Persona jurídica,2022-12-29,2022-12-29,1
+Client_091,Persona natural,2022-01-12,2022-12-15,30
+Client_092,Empresa / Persona jurídica,2022-01-12,2022-10-12,11
+Client_093,Empresa / Persona jurídica,2022-01-08,2022-12-17,22
+Client_094,Persona natural,2022-02-10,2022-11-25,11
+Client_095,Empresa / Persona jurídica,2022-10-19,2022-11-24,7
+Client_096,Persona natural,2022-01-04,2022-11-30,18
+Client_097,Empresa / Persona jurídica,2022-03-03,2022-12-15,11
+Client_098,Persona natural,2022-06-04,2022-11-04,6
+Client_099,Persona natural,2022-02-10,2022-12-07,16
+Client_100,Persona natural,2022-01-14,2022-11-09,23
+Client_101,Empresa / Persona jurídica,2022-06-14,2022-07-25,5
+Client_102,Persona natural,2022-04-28,2022-04-28,1
+Client_103,Persona natural,2022-02-16,2022-12-01,13
+Client_104,Persona natural,2022-03-14,2022-09-29,4
+Client_105,Empresa / Persona jurídica,2022-08-03,2022-09-15,6
+Client_106,Persona natural,2022-06-28,2022-06-28,1
+Client_107,Empresa / Persona jurídica,2022-07-09,2022-11-04,9
+Client_108,Persona natural,2022-01-05,2022-12-21,37
+Client_109,Persona natural,2022-06-24,2022-06-24,1
+Client_110,Empresa / Persona jurídica,2022-01-27,2022-11-30,10
+Client_111,Persona natural,2022-07-01,2022-08-13,4
+Client_112,Persona natural,2022-12-29,2022-12-29,2
+Client_113,Persona natural,2022-11-09,2022-11-24,7
+Client_114,Empresa / Persona jurídica,2022-02-05,2022-10-21,10
+Client_115,Empresa / Persona jurídica,2022-10-20,2022-12-27,3
+Client_116,Persona natural,2022-01-20,2022-11-18,15
+Client_117,Empresa / Persona jurídica,2022-02-28,2022-12-02,3
+Client_118,Empresa / Persona jurídica,2022-11-24,2022-11-24,1
+Client_119,Persona natural,2022-06-11,2022-11-15,4
+Client_120,Empresa / Persona jurídica,2022-02-09,2022-04-12,2
+Client_121,Empresa / Persona jurídica,2022-04-06,2022-04-25,2
+Client_122,Empresa / Persona jurídica,2022-03-29,2022-03-29,1
+Client_123,Empresa / Persona jurídica,2022-02-03,2022-06-07,3
+Client_124,Persona natural,2022-10-27,2022-12-23,7
+Client_125,Persona natural,2022-01-04,2022-11-29,17
+Client_126,Empresa / Persona jurídica,2022-02-05,2022-12-09,3
+Client_127,Persona natural,2022-01-04,2022-11-29,17
+Client_128,Persona natural,2022-01-19,2022-11-02,14
+Client_129,Persona natural,2022-01-11,2022-08-04,12
+Client_130,Persona natural,2022-01-26,2022-06-09,6
+Client_131,Persona natural,2022-05-13,2022-12-21,8
+Client_132,Persona natural,2022-01-07,2022-10-08,11
+Client_133,Persona natural,2022-02-10,2022-12-14,19
+Client_134,Empresa / Persona jurídica,2022-11-24,2022-11-24,1
+Client_135,Empresa / Persona jurídica,2022-01-06,2022-11-23,8
+Client_136,Empresa / Persona jurídica,2022-06-25,2022-12-10,4
+Client_137,Persona natural,2022-01-12,2022-10-27,11
+Client_138,Persona natural,2022-01-04,2022-10-12,13
+Client_139,Persona natural,2022-05-07,2022-12-30,28
+Client_140,Persona natural,2022-01-05,2022-11-02,6
+Client_141,Empresa / Persona jurídica,2022-12-12,2022-12-17,3
+Client_142,Empresa / Persona jurídica,2022-10-08,2022-12-13,6
+Client_143,Persona natural,2022-04-27,2022-11-22,11
+Client_144,Empresa / Persona jurídica,2022-01-18,2022-11-26,9
+Client_145,Empresa / Persona jurídica,2022-03-14,2022-06-09,8
+Client_146,Empresa / Persona jurídica,2022-03-30,2022-12-22,9
+Client_147,Persona natural,2022-07-12,2022-12-28,4
+Client_148,Persona natural,2022-06-10,2022-12-05,3
+Client_149,Empresa / Persona jurídica,2022-01-14,2022-12-13,17
+Client_150,Persona natural,2022-01-03,2022-12-22,37
+Client_151,Persona natural,2022-01-13,2022-12-13,9
+Client_152,Empresa / Persona jurídica,2022-02-19,2022-07-01,12
+Client_153,Empresa / Persona jurídica,2022-02-22,2022-02-22,1
+Client_154,Empresa / Persona jurídica,2022-05-31,2022-06-29,2
+Client_155,Empresa / Persona jurídica,2022-05-09,2022-05-09,1
+Client_156,Empresa / Persona jurídica,2022-03-25,2022-03-25,1
+Client_157,Persona natural,2022-10-05,2022-10-12,2
+Client_158,Empresa / Persona jurídica,2022-12-03,2022-12-22,4
+Client_159,Persona natural,2022-09-29,2022-10-28,2
+Client_160,Empresa / Persona jurídica,2022-01-11,2022-11-19,2
+Client_161,Empresa / Persona jurídica,2022-09-14,2022-12-26,15
+Client_162,Persona natural,2022-02-05,2022-02-05,1
+Client_163,Empresa / Persona jurídica,2022-12-15,2022-12-26,2
+Client_164,Empresa / Persona jurídica,2022-01-21,2022-12-26,22
+Client_165,Persona natural,2022-03-01,2022-10-25,6
+Client_166,Persona natural,2022-07-01,2022-07-01,1
+Client_167,Empresa / Persona jurídica,2022-01-22,2022-09-02,6
+Client_168,Empresa / Persona jurídica,2022-02-07,2022-10-19,2
+Client_169,Persona natural,2022-04-12,2022-04-20,2
+Client_170,Persona natural,2022-04-06,2022-05-10,4
+Client_171,Empresa / Persona jurídica,2022-12-21,2022-12-21,2
+Client_172,Empresa / Persona jurídica,2022-03-03,2022-05-02,2
+Client_173,Persona natural,2022-02-11,2022-12-03,4
+Client_174,Empresa / Persona jurídica,2022-04-26,2022-12-02,5
+Client_175,Persona natural,2022-07-06,2022-11-11,6
+Client_176,Empresa / Persona jurídica,2022-06-02,2022-10-28,4
+Client_177,Persona natural,2022-01-07,2022-12-07,20
+Client_178,Persona natural,2022-06-02,2022-12-27,8
+Client_179,Persona natural,2022-01-14,2022-11-22,9
+Client_180,Empresa / Persona jurídica,2022-06-22,2022-10-25,5
+Client_181,Empresa / Persona jurídica,2022-05-17,2022-07-14,10
+Client_182,Persona natural,2022-05-12,2022-09-17,2
+Client_183,Persona natural,2022-11-02,2022-11-02,1
+Client_184,Empresa / Persona jurídica,2022-03-28,2022-04-19,3
+Client_185,Persona natural,2022-01-24,2022-01-24,1
+Client_186,Empresa / Persona jurídica,2022-11-09,2022-12-07,3
+Client_187,Empresa / Persona jurídica,2022-10-13,2022-10-13,1
+Client_188,Empresa / Persona jurídica,2022-08-10,2022-08-10,1
+Client_189,Empresa / Persona jurídica,2022-04-20,2022-08-10,7
+Client_190,Empresa / Persona jurídica,2022-03-04,2022-12-15,4
+Client_191,Empresa / Persona jurídica,2022-02-24,2022-05-23,5
+Client_192,Persona natural,2022-01-11,2022-08-24,12
+Client_193,Persona natural,2022-04-29,2022-09-14,6
+Client_194,Empresa / Persona jurídica,2022-01-03,2022-06-17,10
+Client_195,Empresa / Persona jurídica,2022-01-04,2022-12-19,4
+Client_196,Persona natural,2022-09-29,2022-11-23,3
+Client_197,Empresa / Persona jurídica,2022-03-23,2022-03-23,1
+Client_198,Persona natural,2022-03-22,2022-08-26,6
+Client_199,Empresa / Persona jurídica,2022-04-05,2022-05-13,3
+Client_200,Empresa / Persona jurídica,2022-05-06,2022-12-16,13
+Client_201,Persona natural,2022-01-06,2022-03-29,5
+Client_202,Empresa / Persona jurídica,2022-10-10,2022-10-25,2
+Client_203,Empresa / Persona jurídica,2022-11-04,2022-11-04,1
+Client_204,Persona natural,2022-01-06,2022-11-01,4
+Client_205,Empresa / Persona jurídica,2022-03-15,2022-03-15,1
+Client_206,Empresa / Persona jurídica,2022-08-31,2022-08-31,1
+Client_207,Persona natural,2022-01-27,2022-04-21,2
+Client_208,Persona natural,2022-12-06,2022-12-12,2
+Client_209,Empresa / Persona jurídica,2022-04-02,2022-12-26,3
+Client_210,Persona natural,2022-02-11,2022-11-28,11
+Client_211,Persona natural,2022-01-19,2022-10-31,11
+Client_212,Persona natural,2022-03-26,2022-09-07,3
+Client_213,Empresa / Persona jurídica,2022-06-03,2022-06-03,1
+Client_214,Empresa / Persona jurídica,2022-10-15,2022-10-15,1
+Client_215,Empresa / Persona jurídica,2022-02-17,2022-05-21,5
+Client_216,Persona natural,2022-03-03,2022-03-03,1
+Client_217,Persona natural,2022-11-21,2022-12-12,2
+Client_218,Persona natural,2022-04-09,2022-07-01,5
+Client_219,Persona natural,2022-01-19,2022-04-01,3
+Client_220,Persona natural,2022-01-17,2022-12-12,20
+Client_221,Persona natural,2022-01-24,2022-12-26,11
+Client_222,Persona natural,2022-12-09,2022-12-26,2
+Client_223,Empresa / Persona jurídica,2022-07-19,2022-09-21,5
+Client_224,Persona natural,2022-12-02,2022-12-21,2
+Client_225,Empresa / Persona jurídica,2022-02-08,2022-02-19,3
+Client_226,Empresa / Persona jurídica,2022-02-11,2022-12-12,6
+Client_227,Persona natural,2022-09-29,2022-12-16,3
+Client_228,Persona natural,2022-01-27,2022-02-02,2
+Client_229,Persona natural,2022-01-26,2022-08-08,4
+Client_230,Persona natural,2022-04-11,2022-12-06,3
+Client_231,Empresa / Persona jurídica,2022-12-23,2022-12-23,1
+Client_232,Persona natural,2022-01-06,2022-11-28,14
+Client_233,Persona natural,2022-03-12,2022-03-12,1
+Client_234,Persona natural,2022-06-17,2022-07-11,3
+Client_235,Empresa / Persona jurídica,2022-08-18,2022-09-05,8
+Client_236,Persona natural,2022-10-05,2022-10-05,1
+Client_237,Persona natural,2022-05-17,2022-11-18,3
+Client_238,Persona natural,2022-08-13,2022-08-13,1
+Client_239,Empresa / Persona jurídica,2022-11-24,2022-11-24,1
+Client_240,Persona natural,2022-10-31,2022-12-22,2
+Client_241,Empresa / Persona jurídica,2022-08-19,2022-08-19,1
+Client_242,Persona natural,2022-06-23,2022-06-24,3
+Client_243,Empresa / Persona jurídica,2022-11-19,2022-11-19,1
+Client_244,Persona natural,2022-03-31,2022-10-10,8
+Client_245,Persona natural,2022-10-28,2022-12-12,2
+Client_246,Persona natural,2022-07-26,2022-07-26,1
+Client_247,Persona natural,2022-02-28,2022-03-11,2
+Client_248,Empresa / Persona jurídica,2022-12-27,2022-12-27,1
+Client_249,Persona natural,2022-02-02,2022-12-13,15
+Client_250,Empresa / Persona jurídica,2022-01-27,2022-09-09,3
+Client_251,Persona natural,2022-03-16,2022-06-14,2
+Client_252,Empresa / Persona jurídica,2022-03-11,2022-11-26,10
+Client_253,Persona natural,2022-03-23,2022-12-12,8
+Client_254,Persona natural,2022-09-13,2022-11-24,15
+Client_255,Persona natural,2022-09-15,2022-09-29,2
+Client_256,Empresa / Persona jurídica,2022-03-26,2022-03-26,1
+Client_257,Persona natural,2022-06-03,2022-06-03,1
+Client_258,Persona natural,2022-03-03,2022-04-26,2
+Client_259,Persona natural,2022-03-03,2022-03-03,1
+Client_260,Persona natural,2022-09-28,2022-11-21,3
+Client_261,Empresa / Persona jurídica,2022-12-27,2022-12-27,1
+Client_262,Empresa / Persona jurídica,2022-01-03,2022-06-18,3
+Client_263,Persona natural,2022-06-30,2022-06-30,1
+Client_264,Persona natural,2022-03-28,2022-11-30,4
+Client_265,Persona natural,2022-10-28,2022-12-05,2
+Client_266,Persona natural,2022-01-27,2022-12-06,15
+Client_267,Empresa / Persona jurídica,2022-08-26,2022-09-29,3
+Client_268,Empresa / Persona jurídica,2022-04-11,2022-12-10,3
+Client_269,Persona natural,2022-01-05,2022-12-21,20
+Client_270,Persona natural,2022-08-24,2022-08-24,1
+Client_271,Persona natural,2022-02-02,2022-09-23,3
+Client_272,Empresa / Persona jurídica,2022-03-03,2022-03-11,2
+Client_273,Empresa / Persona jurídica,2022-06-07,2022-06-07,1
+Client_274,Persona natural,2022-01-17,2022-07-22,3
+Client_275,Persona natural,2022-01-11,2022-05-26,13
+Client_276,Persona natural,2022-02-07,2022-02-07,1
+Client_277,Persona natural,2022-07-06,2022-07-18,2
+Client_278,Empresa / Persona jurídica,2022-12-26,2022-12-26,1
+Client_279,Persona natural,2022-04-22,2022-07-22,2
+Client_280,Persona natural,2022-05-31,2022-07-25,3
+Client_281,Empresa / Persona jurídica,2022-10-24,2022-10-24,1
+Client_282,Persona natural,2022-09-16,2022-09-16,1
+Client_283,Empresa / Persona jurídica,2022-08-11,2022-08-11,1
+Client_284,Persona natural,2022-05-11,2022-10-06,3
+Client_285,Persona natural,2022-10-11,2022-10-11,1
+Client_286,Empresa / Persona jurídica,2022-11-18,2022-11-18,1
+Client_287,Persona natural,2022-06-17,2022-06-17,1
+Client_288,Empresa / Persona jurídica,2022-01-21,2022-01-28,2
+Client_289,Persona natural,2022-05-04,2022-12-05,3
+Client_290,Empresa / Persona jurídica,2022-05-16,2022-05-16,1
+Client_291,Persona natural,2022-02-02,2022-02-02,1
+Client_292,Empresa / Persona jurídica,2022-03-14,2022-04-29,4
+Client_293,Empresa / Persona jurídica,2022-02-01,2022-02-04,2
+Client_294,Persona natural,2022-01-18,2022-01-18,1
+Client_295,Empresa / Persona jurídica,2022-01-14,2022-01-14,1
+Client_296,Persona natural,2022-07-19,2022-08-05,4
+Client_297,Persona natural,2022-03-16,2022-04-09,3
+Client_298,Persona natural,2022-09-17,2022-09-27,2
+Client_299,Persona natural,2022-09-15,2022-09-15,1
+Client_300,Persona natural,2022-01-19,2022-11-28,16
+Client_301,Persona natural,2022-04-11,2022-04-11,1
+Client_302,Persona natural,2022-02-03,2022-02-03,1
+Client_303,Empresa / Persona jurídica,2022-12-16,2022-12-16,1
+Client_304,Empresa / Persona jurídica,2022-05-17,2022-05-17,1
+Client_305,Persona natural,2022-01-06,2022-12-28,7
+Client_306,Persona natural,2022-03-17,2022-05-05,5
+Client_307,Persona natural,2022-09-26,2022-10-12,2
+Client_308,Empresa / Persona jurídica,2022-05-28,2022-06-02,2
+Client_309,Persona natural,2022-02-25,2022-04-21,3
+Client_310,Persona natural,2022-06-16,2022-06-30,2
+Client_311,Persona natural,2022-12-07,2022-12-16,2
+Client_312,Empresa / Persona jurídica,2022-11-25,2022-11-25,1
+Client_313,Persona natural,2022-01-17,2022-02-14,2
+Client_314,Persona natural,2022-11-15,2022-11-15,1
+Client_315,Persona natural,2022-01-12,2022-12-20,13
+Client_316,Empresa / Persona jurídica,2022-10-14,2022-10-14,1
+Client_317,Persona natural,2022-08-11,2022-08-11,1
+Client_318,Empresa / Persona jurídica,2022-01-31,2022-07-19,4
+Client_319,Empresa / Persona jurídica,2022-06-29,2022-09-17,5
+Client_320,Empresa / Persona jurídica,2022-11-26,2022-11-26,1
+Client_321,Persona natural,2022-10-05,2022-10-05,1
+Client_322,Persona natural,2022-01-05,2022-12-28,10
+Client_323,Empresa / Persona jurídica,2022-06-06,2022-06-06,1
+Client_324,Empresa / Persona jurídica,2022-02-08,2022-11-21,3
+Client_325,Persona natural,2022-06-29,2022-09-05,3
+Client_326,Persona natural,2022-11-30,2022-11-30,1
+Client_327,Persona natural,2022-10-15,2022-10-24,2
+Client_328,Empresa / Persona jurídica,2022-09-27,2022-10-15,3
+Client_329,Empresa / Persona jurídica,2022-04-01,2022-06-22,5
+Client_330,Persona natural,2022-07-13,2022-12-12,2
+Client_331,Persona natural,2022-04-21,2022-04-21,1
+Client_332,Empresa / Persona jurídica,2022-07-15,2022-11-22,3
+Client_333,Persona natural,2022-02-28,2022-02-28,1
+Client_334,Persona natural,2022-06-21,2022-07-05,4
+Client_335,Empresa / Persona jurídica,2022-11-28,2022-11-28,1
+Client_336,Persona natural,2022-02-08,2022-04-12,2
+Client_337,Persona natural,2022-03-07,2022-07-21,4
+Client_338,Persona natural,2022-07-08,2022-08-04,2
+Client_339,Empresa / Persona jurídica,2022-04-07,2022-10-22,4
+Client_340,Empresa / Persona jurídica,2022-10-28,2022-10-28,1
+Client_341,Empresa / Persona jurídica,2022-05-20,2022-05-20,1
+Client_342,Empresa / Persona jurídica,2022-11-28,2022-12-20,2
+Client_343,Empresa / Persona jurídica,2022-06-07,2022-08-06,4
+Client_344,Empresa / Persona jurídica,2022-04-21,2022-05-13,2
+Client_345,Empresa / Persona jurídica,2022-03-17,2022-08-05,2
+Client_346,Persona natural,2022-11-03,2022-12-05,2
+Client_347,Persona natural,2022-02-22,2022-02-22,1
+Client_348,Persona natural,2022-08-08,2022-08-08,1
+Client_349,Persona natural,2022-01-21,2022-12-19,11
+Client_350,Persona natural,2022-03-04,2022-09-09,7
+Client_351,Persona natural,2022-07-22,2022-11-30,4
+Client_352,Empresa / Persona jurídica,2022-07-06,2022-07-06,1
+Client_353,Empresa / Persona jurídica,2022-06-17,2022-07-08,3
+Client_354,Persona natural,2022-01-26,2022-07-06,2
+Client_355,Persona natural,2022-05-25,2022-05-25,1
+Client_356,Persona natural,2022-06-06,2022-08-13,5
+Client_357,Persona natural,2022-01-13,2022-10-25,10
+Client_358,Empresa / Persona jurídica,2022-09-02,2022-09-02,1
+Client_359,Persona natural,2022-05-12,2022-05-12,1
+Client_360,Persona natural,2022-02-03,2022-02-03,1
+Client_361,Persona natural,2022-02-15,2022-12-20,8
+Client_362,Empresa / Persona jurídica,2022-06-30,2022-06-30,1
+Client_363,Empresa / Persona jurídica,2022-01-11,2022-08-13,4
+Client_364,Empresa / Persona jurídica,2022-06-17,2022-06-17,1
+Client_365,Empresa / Persona jurídica,2022-07-01,2022-10-22,2
+Client_366,Persona natural,2022-07-07,2022-07-07,1
+Client_367,Empresa / Persona jurídica,2022-11-29,2022-11-29,1
+Client_368,Empresa / Persona jurídica,2022-05-06,2022-05-06,1
+Client_369,Persona natural,2022-08-18,2022-10-24,3
+Client_370,Persona natural,2022-01-12,2022-08-16,4
+Client_371,Empresa / Persona jurídica,2022-05-31,2022-05-31,1
+Client_372,Empresa / Persona jurídica,2022-12-09,2022-12-09,1
+Client_373,Empresa / Persona jurídica,2022-01-18,2022-12-21,13
+Client_374,Persona natural,2022-12-23,2022-12-23,1
+Client_375,Persona natural,2022-11-15,2022-11-15,1
+Client_376,Persona natural,2022-05-31,2022-06-04,2
+Client_377,Empresa / Persona jurídica,2022-04-23,2022-04-23,1
+Client_378,Persona natural,2022-09-30,2022-09-30,1
+Client_379,Persona natural,2022-02-14,2022-12-07,13
+Client_380,Persona natural,2022-03-30,2022-04-12,3
+Client_381,Persona natural,2022-06-09,2022-06-09,1
+Client_382,Persona natural,2022-12-06,2022-12-06,1
+Client_383,Persona natural,2022-01-26,2022-12-21,21
+Client_384,Persona natural,2022-02-16,2022-05-27,3
+Client_385,Persona natural,2022-02-25,2022-10-12,4
+Client_386,Persona natural,2022-03-15,2022-03-16,2
+Client_387,Persona natural,2022-04-06,2022-04-06,1
+Client_388,Empresa / Persona jurídica,2022-01-20,2022-12-27,4
+Client_389,Persona natural,2022-08-03,2022-08-03,1
+Client_390,Persona natural,2022-02-10,2022-02-10,1
+Client_391,Persona natural,2022-03-31,2022-04-27,3
+Client_392,Empresa / Persona jurídica,2022-10-13,2022-10-13,1
+Client_393,Empresa / Persona jurídica,2022-10-01,2022-10-01,1
+Client_394,Persona natural,2022-05-31,2022-11-15,5
+Client_395,Empresa / Persona jurídica,2022-05-10,2022-05-25,2
+Client_396,Persona natural,2022-02-25,2022-11-02,8
+Client_397,Persona natural,2022-07-23,2022-08-08,2
+Client_398,Empresa / Persona jurídica,2022-09-12,2022-09-12,1
+Client_399,Persona natural,2022-11-09,2022-11-09,1
+Client_400,Persona natural,2022-12-07,2022-12-07,1
+Client_401,Persona natural,2022-12-26,2022-12-26,1
+Client_402,Persona natural,2022-03-23,2022-03-23,1
+Client_403,Persona natural,2022-01-15,2022-01-20,2
+Client_404,Persona natural,2022-12-07,2022-12-07,1
+Client_405,Empresa / Persona jurídica,2022-07-12,2022-07-12,1
+Client_406,Empresa / Persona jurídica,2022-06-17,2022-06-17,1
+Client_407,Persona natural,2022-09-08,2022-12-01,6
+Client_408,Persona natural,2022-11-30,2022-11-30,1
+Client_409,Persona natural,2022-10-12,2022-11-16,5
+Client_410,Persona natural,2022-12-26,2022-12-26,1
+Client_411,Persona natural,2022-02-09,2022-02-09,1
+Client_412,Persona natural,2022-05-26,2022-09-30,5
+Client_413,Persona natural,2022-09-27,2022-09-27,1
+Client_414,Persona natural,2022-01-07,2022-01-07,1
+Client_415,Empresa / Persona jurídica,2022-04-07,2022-08-03,4
+Client_416,Persona natural,2022-11-30,2022-11-30,1
+Client_417,Persona natural,2022-06-06,2022-12-22,8
+Client_418,Persona natural,2022-12-19,2022-12-19,1
+Client_419,Persona natural,2022-05-02,2022-05-02,1
+Client_420,Empresa / Persona jurídica,2022-10-08,2022-10-08,1
+Client_421,Persona natural,2022-01-31,2022-01-31,1
+Client_422,Persona natural,2022-11-22,2022-11-22,1
+Client_423,Persona natural,2022-05-23,2022-05-23,1
+Client_424,Persona natural,2022-12-14,2022-12-14,1
+Client_425,Persona natural,2022-12-05,2022-12-05,1
+Client_426,Empresa / Persona jurídica,2022-08-31,2022-10-31,2
+Client_427,Persona natural,2022-02-17,2022-02-18,2
+Client_428,Persona natural,2022-06-04,2022-06-04,1
+Client_429,Empresa / Persona jurídica,2022-03-28,2022-07-02,3
+Client_430,Persona natural,2022-01-06,2022-12-30,8
+Client_431,Persona natural,2022-08-01,2022-09-23,2
+Client_432,Persona natural,2022-01-31,2022-02-08,2
+Client_433,Empresa / Persona jurídica,2022-09-07,2022-09-07,1
+Client_434,Persona natural,2022-11-01,2022-11-01,1
+Client_435,Persona natural,2022-01-27,2022-01-27,1
+Client_436,Persona natural,2022-07-05,2022-07-05,1
+Client_437,Empresa / Persona jurídica,2022-03-25,2022-10-11,2
+Client_438,Empresa / Persona jurídica,2022-04-19,2022-09-24,3
+Client_439,Persona natural,2022-07-08,2022-07-08,1
+Client_440,Persona natural,2022-12-19,2022-12-23,2
+Client_441,Persona natural,2022-02-19,2022-03-23,2
+Client_442,Persona natural,2022-12-10,2022-12-15,2
+Client_443,Persona natural,2022-12-23,2022-12-23,1
+Client_444,Persona natural,2022-03-28,2022-12-30,4
+Client_445,Persona natural,2022-02-07,2022-02-07,1
+Client_446,Persona natural,2022-09-06,2022-09-07,2
+Client_447,Persona natural,2022-05-19,2022-05-19,1
+Client_448,Empresa / Persona jurídica,2022-11-21,2022-11-21,1
+Client_449,Persona natural,2022-12-30,2022-12-30,1
+Client_450,Persona natural,2022-02-24,2022-11-28,3
+Client_451,Persona natural,2022-04-22,2022-10-15,5
+Client_452,Persona natural,2022-07-05,2022-07-05,1
+Client_453,Persona natural,2022-01-13,2022-01-13,1
+Client_454,Empresa / Persona jurídica,2022-03-12,2022-03-12,1
+Client_455,Persona natural,2022-01-13,2022-01-13,1
+Client_456,Empresa / Persona jurídica,2022-03-25,2022-03-25,1
+Client_457,Persona natural,2022-01-20,2022-02-04,3
+Client_458,Persona natural,2022-11-23,2022-11-29,2
+Client_459,Persona natural,2022-06-29,2022-07-01,3
+Client_460,Persona natural,2022-01-14,2022-11-11,10
+Client_461,Empresa / Persona jurídica,2022-05-26,2022-05-26,1
+Client_462,Persona natural,2022-09-28,2022-09-28,1
+Client_463,Persona natural,2022-01-04,2022-08-10,3
+Client_464,Persona natural,2022-10-18,2022-12-06,4
+Client_465,Persona natural,2022-05-19,2022-05-19,1
+Client_466,Persona natural,2022-09-07,2022-11-16,2
+Client_467,Empresa / Persona jurídica,2022-12-12,2022-12-12,1
+Client_468,Persona natural,2022-01-24,2022-01-24,1
+Client_469,Persona natural,2022-01-21,2022-01-21,1
+Client_470,Persona natural,2022-06-02,2022-06-07,2
+Client_471,Empresa / Persona jurídica,2022-12-14,2022-12-14,1
+Client_472,Persona natural,2022-09-02,2022-09-02,1
+Client_473,Persona natural,2022-03-07,2022-12-07,4
+Client_474,Persona natural,2022-12-16,2022-12-20,2
+Client_475,Persona natural,2022-02-12,2022-10-29,3
+Client_476,Empresa / Persona jurídica,2022-09-28,2022-12-16,2
+Client_477,Persona natural,2022-09-15,2022-12-01,5
+Client_478,Persona natural,2022-01-21,2022-12-16,9
+Client_479,Empresa / Persona jurídica,2022-09-16,2022-09-16,1
+Client_480,Persona natural,2022-02-04,2022-07-01,5
+Client_481,Empresa / Persona jurídica,2022-09-02,2022-09-02,1
+Client_482,Empresa / Persona jurídica,2022-08-30,2022-08-30,1
+Client_483,Persona natural,2022-03-31,2022-03-31,1
+Client_484,Empresa / Persona jurídica,2022-01-12,2022-11-03,3
+Client_485,Empresa / Persona jurídica,2022-10-04,2022-10-10,2
+Client_486,Persona natural,2022-06-22,2022-06-22,1
+Client_487,Persona natural,2022-02-02,2022-10-04,7
+Client_488,Persona natural,2022-10-10,2022-10-10,1
+Client_489,Persona natural,2022-09-10,2022-09-10,1
+Client_490,Empresa / Persona jurídica,2022-03-18,2022-08-19,3
+Client_491,Persona natural,2022-05-28,2022-05-28,1
+Client_492,Empresa / Persona jurídica,2022-04-12,2022-12-20,5
+Client_493,Empresa / Persona jurídica,2022-01-18,2022-10-28,2
+Client_494,Persona natural,2022-01-20,2022-01-20,1
+Client_495,Persona natural,2022-02-28,2022-07-07,2
+Client_496,Empresa / Persona jurídica,2022-12-21,2022-12-21,1
+Client_497,Persona natural,2022-06-30,2022-06-30,1
+Client_498,Empresa / Persona jurídica,2022-12-22,2022-12-28,2
+Client_499,Persona natural,2022-11-02,2022-11-02,1
+Client_500,Empresa / Persona jurídica,2022-12-19,2022-12-19,1
+Client_501,Persona natural,2022-07-23,2022-07-29,2
+Client_502,Empresa / Persona jurídica,2022-08-05,2022-08-05,1
+Client_503,Persona natural,2022-07-27,2022-07-27,1
+Client_504,Persona natural,2022-03-30,2022-03-30,1
+Client_505,Persona natural,2022-04-19,2022-04-19,1
+Client_506,Persona natural,2022-02-10,2022-12-16,13
+Client_507,Persona natural,2022-02-03,2022-02-17,2
+Client_508,Persona natural,2022-01-11,2022-01-11,1
+Client_509,Persona natural,2022-09-21,2022-09-21,1
+Client_510,Persona natural,2022-01-26,2022-01-26,1
+Client_511,Persona natural,2022-12-07,2022-12-07,1
+Client_512,Persona natural,2022-01-05,2022-12-15,9
+Client_513,Empresa / Persona jurídica,2022-09-06,2022-09-06,1
+Client_514,Persona natural,2022-02-02,2022-02-02,1
+Client_515,Persona natural,2022-11-29,2022-12-03,2
+Client_516,Persona natural,2022-01-19,2022-04-21,3
+Client_517,Empresa / Persona jurídica,2022-09-08,2022-10-07,2
+Client_518,Persona natural,2022-03-02,2022-11-18,3
+Client_519,Persona natural,2022-04-29,2022-04-29,1
+Client_520,Persona natural,2022-12-12,2022-12-12,1
+Client_521,Persona natural,2022-12-26,2022-12-26,1
+Client_522,Empresa / Persona jurídica,2022-07-06,2022-07-06,1
+Client_523,Empresa / Persona jurídica,2022-03-15,2022-03-15,1
+Client_524,Persona natural,2022-03-08,2022-12-22,12
+Client_525,Empresa / Persona jurídica,2022-12-30,2022-12-30,1
+Client_526,Persona natural,2022-12-05,2022-12-05,1
+Client_527,Persona natural,2022-06-14,2022-06-14,1
+Client_528,Persona natural,2022-02-25,2022-12-22,8
+Client_529,Persona natural,2022-02-18,2022-02-18,1
+Client_530,Persona natural,2022-01-07,2022-03-14,4
+Client_531,Persona natural,2022-02-14,2022-02-14,1
+Client_532,Persona natural,2022-06-29,2022-06-30,3
+Client_533,Persona natural,2022-05-18,2022-10-10,2
+Client_534,Persona natural,2022-06-08,2022-12-16,2
+Client_535,Persona natural,2022-04-05,2022-04-05,1
+Client_536,Persona natural,2022-02-21,2022-02-21,1
+Client_537,Persona natural,2022-07-12,2022-07-12,1
+Client_538,Persona natural,2022-01-17,2022-11-08,4
+Client_539,Persona natural,2022-12-26,2022-12-26,1
+Client_540,Persona natural,2022-12-02,2022-12-02,1
+Client_541,Persona natural,2022-09-30,2022-09-30,1
+Client_542,Persona natural,2022-11-22,2022-11-22,1
+Client_543,Persona natural,2022-03-11,2022-03-11,1
+Client_544,Persona natural,2022-09-08,2022-09-08,1
+Client_545,Persona natural,2022-01-29,2022-04-11,2
+Client_546,Persona natural,2022-03-03,2022-09-13,3
+Client_547,Persona natural,2022-05-19,2022-07-28,3
+Client_548,Empresa / Persona jurídica,2022-01-20,2022-08-12,4
+Client_549,Persona natural,2022-08-27,2022-08-27,1
+Client_550,Persona natural,2022-08-16,2022-08-16,1
+Client_551,Persona natural,2022-06-22,2022-06-22,2
+Client_552,Empresa / Persona jurídica,2022-05-25,2022-05-25,1
+Client_553,Empresa / Persona jurídica,2022-04-23,2022-04-23,1
+Client_554,Persona natural,2022-09-29,2022-10-12,3
+Client_555,Persona natural,2022-05-02,2022-05-02,2
+Client_556,Persona natural,2022-01-19,2022-09-05,3
+Client_557,Persona natural,2022-07-09,2022-07-09,1
+Client_558,Persona natural,2022-03-29,2022-12-12,2
+Client_559,Persona natural,2022-03-23,2022-12-21,4
+Client_560,Persona natural,2022-08-24,2022-08-24,1
+Client_561,Persona natural,2022-04-26,2022-08-24,3
+Client_562,Empresa / Persona jurídica,2022-01-13,2022-01-24,2
+Client_563,Persona natural,2022-01-07,2022-01-07,1
+Client_564,Persona natural,2022-01-28,2022-11-02,5
+Client_565,Empresa / Persona jurídica,2022-03-24,2022-03-24,1
+Client_566,Empresa / Persona jurídica,2022-11-22,2022-11-22,1
+Client_567,Persona natural,2022-05-31,2022-05-31,1
+Client_568,Empresa / Persona jurídica,2022-10-18,2022-10-18,1
+Client_569,Empresa / Persona jurídica,2022-02-25,2022-07-30,2
+Client_570,Persona natural,2022-01-14,2022-12-09,13
+Client_571,Persona natural,2022-08-01,2022-08-01,1
+Client_572,Persona natural,2022-08-01,2022-08-01,1
+Client_573,Empresa / Persona jurídica,2022-09-21,2022-11-18,3
+Client_574,Persona natural,2022-01-22,2022-06-03,3
+Client_575,Persona natural,2022-01-28,2022-11-16,6
+Client_576,Persona natural,2022-11-21,2022-11-21,1
+Client_577,Persona natural,2022-06-22,2022-11-01,2
+Client_578,Persona natural,2022-08-23,2022-10-05,2
+Client_579,Persona natural,2022-04-07,2022-10-07,6
+Client_580,Persona natural,2022-02-23,2022-02-23,1
+Client_581,Persona natural,2022-03-03,2022-03-03,1
+Client_582,Empresa / Persona jurídica,2022-03-30,2022-03-30,1
+Client_583,Persona natural,2022-12-14,2022-12-14,1
+Client_584,Persona natural,2022-01-26,2022-01-26,1
+Client_585,Persona natural,2022-03-18,2022-03-18,1
+Client_586,Persona natural,2022-10-11,2022-10-11,1
+Client_587,Persona natural,2022-09-30,2022-09-30,2
+Client_588,Persona natural,2022-01-24,2022-11-03,3
+Client_589,Persona natural,2022-03-16,2022-03-16,1
+Client_590,Persona natural,2022-05-04,2022-05-04,1
+Client_591,Empresa / Persona jurídica,2022-02-04,2022-02-04,1
+Client_592,Persona natural,2022-05-06,2022-05-06,1
+Client_593,Persona natural,2022-11-26,2022-11-26,1
+Client_594,Persona natural,2022-02-01,2022-02-01,1
+Client_595,Empresa / Persona jurídica,2022-07-15,2022-07-15,1
+Client_596,Persona natural,2022-07-14,2022-07-14,1
+Client_597,Persona natural,2022-01-20,2022-11-25,5
+Client_598,Persona natural,2022-12-20,2022-12-20,1
+Client_599,Persona natural,2022-12-01,2022-12-01,1
+Client_600,Empresa / Persona jurídica,2022-03-09,2022-09-21,2
+Client_601,Persona natural,2022-05-31,2022-05-31,1
+Client_602,Persona natural,2022-03-18,2022-12-06,3
+Client_603,Persona natural,2022-02-05,2022-10-22,2
+Client_604,Persona natural,2022-06-04,2022-06-04,1
+Client_605,Persona natural,2022-12-01,2022-12-01,1
+Client_606,Persona natural,2022-12-20,2022-12-20,1
+Client_607,Persona natural,2022-09-09,2022-09-09,1
+Client_608,Persona natural,2022-03-03,2022-03-03,1
+Client_609,Persona natural,2022-08-19,2022-08-19,1
+Client_610,Persona natural,2022-01-11,2022-11-22,5
+Client_611,Persona natural,2022-07-15,2022-07-15,1
+Client_612,Persona natural,2022-04-07,2022-06-15,2
+Client_613,Persona natural,2022-06-23,2022-06-23,1
+Client_614,Persona natural,2022-06-17,2022-06-17,1
+Client_615,Persona natural,2022-12-02,2022-12-14,3
+Client_616,Empresa / Persona jurídica,2022-06-22,2022-06-22,1
+Client_617,Persona natural,2022-03-11,2022-03-11,1
+Client_618,Persona natural,2022-02-19,2022-02-19,1
+Client_619,Persona natural,2022-08-05,2022-08-05,1
+Client_620,Persona natural,2022-03-31,2022-12-22,3
+Client_621,Persona natural,2022-02-18,2022-11-22,4
+Client_622,Persona natural,2022-01-26,2022-06-14,2
+Client_623,Empresa / Persona jurídica,2022-11-10,2022-11-10,1
+Client_624,Empresa / Persona jurídica,2022-03-12,2022-03-12,1
+Client_625,Persona natural,2022-07-05,2022-07-05,1
+Client_626,Persona natural,2022-01-17,2022-10-20,5
+Client_627,Persona natural,2022-04-04,2022-12-02,5
+Client_628,Persona natural,2022-09-10,2022-09-10,1
+Client_629,Persona natural,2022-06-08,2022-06-08,2
+Client_630,Persona natural,2022-08-18,2022-08-18,1
+Client_631,Persona natural,2022-10-06,2022-10-06,1
+Client_632,Persona natural,2022-11-17,2022-11-17,1
+Client_633,Persona natural,2022-05-12,2022-05-12,1
+Client_634,Persona natural,2022-01-29,2022-01-29,1
+Client_635,Persona natural,2022-06-07,2022-09-28,2
+Client_636,Empresa / Persona jurídica,2022-08-10,2022-08-10,1
+Client_637,Empresa / Persona jurídica,2022-10-04,2022-10-04,1
+Client_638,Persona natural,2022-02-16,2022-04-29,2
+Client_639,Persona natural,2022-11-30,2022-12-02,2
+Client_640,Persona natural,2022-12-02,2022-12-02,1
+Client_641,Persona natural,2022-11-18,2022-12-13,2
+Client_642,Persona natural,2022-11-03,2022-11-03,1
+Client_643,Persona natural,2022-10-27,2022-11-05,2
+Client_644,Persona natural,2022-04-21,2022-04-21,1
+Client_645,Persona natural,2022-12-20,2022-12-20,1
+Client_646,Persona natural,2022-10-25,2022-10-25,1
+Client_647,Persona natural,2022-07-01,2022-12-22,5
+Client_648,Persona natural,2022-12-03,2022-12-03,2
+Client_649,Empresa / Persona jurídica,2022-06-01,2022-11-22,2
+Client_650,Persona natural,2022-07-07,2022-07-07,1
+Client_651,Persona natural,2022-11-18,2022-11-18,1
+Client_652,Persona natural,2022-09-06,2022-09-06,1
+Client_653,Empresa / Persona jurídica,2022-01-17,2022-01-17,1
+Client_654,Persona natural,2022-03-29,2022-07-08,4
+Client_655,Persona natural,2022-06-04,2022-06-04,1
+Client_656,Persona natural,2022-01-13,2022-11-02,3
+Client_657,Persona natural,2022-11-21,2022-11-21,1
+Client_658,Persona natural,2022-11-26,2022-11-26,1
+Client_659,Persona natural,2022-05-10,2022-05-10,1
+Client_660,Persona natural,2022-01-07,2022-01-07,1
+Client_661,Empresa / Persona jurídica,2022-11-19,2022-11-19,2
+Client_662,Persona natural,2022-08-24,2022-08-24,2
+Client_663,Persona natural,2022-03-16,2022-03-29,2
+Client_664,Persona natural,2022-09-13,2022-09-13,1
+Client_665,Persona natural,2022-02-01,2022-05-05,3
+Client_666,Persona natural,2022-11-25,2022-11-25,1
+Client_667,Persona natural,2022-06-30,2022-10-25,4
+Client_668,Persona natural,2022-08-27,2022-08-27,1
+Client_669,Persona natural,2022-02-18,2022-02-18,1
+Client_670,Persona natural,2022-02-02,2022-02-02,1
+Client_671,Persona natural,2022-11-02,2022-12-22,3
+Client_672,Persona natural,2022-01-11,2022-01-11,1
+Client_673,Persona natural,2022-08-26,2022-08-26,1
+Client_674,Persona natural,2022-02-28,2022-12-14,6
+Client_675,Persona natural,2022-07-25,2022-07-25,1
+Client_676,Persona natural,2022-10-08,2022-11-02,2
+Client_677,Persona natural,2022-09-13,2022-09-13,1
+Client_678,Persona natural,2022-03-04,2022-03-04,1
+Client_679,Empresa / Persona jurídica,2022-09-26,2022-09-26,1
+Client_680,Persona natural,2022-04-04,2022-11-28,2
+Client_681,Persona natural,2022-01-11,2022-01-11,1
+Client_682,Persona natural,2022-05-20,2022-05-20,1
+Client_683,Persona natural,2022-02-24,2022-02-24,1
+Client_684,Persona natural,2022-03-08,2022-03-24,2
+Client_685,Persona natural,2022-12-21,2022-12-21,1
+Client_686,Persona natural,2022-01-04,2022-01-04,1
+Client_687,Persona natural,2022-06-03,2022-06-03,1
+Client_688,Persona natural,2022-05-24,2022-05-24,1
+Client_689,Empresa / Persona jurídica,2022-10-12,2022-10-14,2
+Client_690,Persona natural,2022-11-04,2022-11-04,1
+Client_691,Persona natural,2022-05-27,2022-05-27,1
+Client_692,Persona natural,2022-03-09,2022-03-09,1
+Client_693,Persona natural,2022-07-21,2022-07-21,1
+Client_694,Persona natural,2022-04-12,2022-04-12,1
+Client_695,Persona natural,2022-10-27,2022-10-27,1
+Client_696,Empresa / Persona jurídica,2022-09-22,2022-09-22,1
+Client_697,Empresa / Persona jurídica,2022-08-04,2022-08-04,1
+Client_698,Empresa / Persona jurídica,2022-10-04,2022-10-04,1
+Client_699,Persona natural,2022-01-28,2022-01-28,1
+Client_700,Persona natural,2022-12-23,2022-12-23,1
+Client_701,Persona natural,2022-08-19,2022-08-19,1
+Client_702,Persona natural,2022-10-15,2022-10-15,1
+Client_703,Persona natural,2022-12-12,2022-12-12,1
+Client_704,Persona natural,2022-08-01,2022-08-01,1
+Client_705,Persona natural,2022-11-02,2022-11-02,1
+Client_706,Persona natural,2022-12-22,2022-12-22,1
+Client_707,Persona natural,2022-07-22,2022-07-22,1
+Client_708,Persona natural,2022-09-27,2022-09-27,1
+Client_709,Persona natural,2022-08-16,2022-08-16,1
+Client_710,Persona natural,2022-10-08,2022-10-08,1
+Client_711,Persona natural,2022-08-31,2022-08-31,1
+Client_712,Persona natural,2022-07-21,2022-07-21,1
+Client_713,Persona natural,2022-09-23,2022-09-23,1
+Client_714,Persona natural,2022-12-20,2022-12-20,1
+Client_715,Persona natural,2022-12-20,2022-12-20,1
+Client_716,Persona natural,2022-08-16,2022-08-16,1
+Client_717,Persona natural,2022-09-28,2022-09-28,1
+Client_718,Persona natural,2022-08-02,2022-08-02,1
+Client_719,Persona natural,2022-11-21,2022-11-21,1
+Client_720,Persona natural,2022-09-29,2022-09-29,1
+Client_721,Persona natural,2022-06-10,2022-06-10,1
+Client_722,Persona natural,2022-07-16,2022-07-16,1
+Client_723,Empresa / Persona jurídica,2022-06-25,2022-06-25,1
+Client_724,Persona natural,2022-07-01,2022-07-01,1
+Client_725,Persona natural,2022-05-31,2022-05-31,1
+Client_726,Persona natural,2022-06-25,2022-06-25,1
+Client_727,Persona natural,2022-06-18,2022-06-18,1
+Client_728,Persona natural,2022-08-18,2022-08-18,1
+Client_729,Persona natural,2022-07-29,2022-07-29,1
+Client_730,Persona natural,2022-07-22,2022-07-22,1
+Client_731,Persona natural,2022-02-09,2022-02-10,2
+Client_732,Empresa / Persona jurídica,2022-01-11,2022-01-11,1
+Client_733,Persona natural,2022-09-06,2022-09-06,1
+Client_734,Persona natural,2022-12-07,2022-12-07,1
+Client_735,Persona natural,2022-08-16,2022-08-16,1
+Client_736,Persona natural,2022-03-28,2022-03-28,1
+Client_737,Persona natural,2022-01-19,2022-01-19,1
+Client_738,Persona natural,2022-03-07,2022-03-07,1
+Client_739,Persona natural,2022-03-29,2022-03-29,1
+Client_740,Empresa / Persona jurídica,2022-01-11,2022-01-11,1
+Client_741,Persona natural,2022-05-02,2022-05-02,1
+Client_742,Persona natural,2022-04-25,2022-04-25,1
+Client_743,Persona natural,2022-03-31,2022-03-31,1
+Client_744,Empresa / Persona jurídica,2022-03-25,2022-03-25,1
+Client_745,Empresa / Persona jurídica,2022-01-11,2022-01-11,1
+Client_746,Empresa / Persona jurídica,2022-05-14,2022-05-14,1
+Client_747,Persona natural,2022-02-02,2022-02-02,1
+Client_748,Empresa / Persona jurídica,2022-02-22,2022-02-22,1
+Client_749,Persona natural,2022-03-29,2022-03-29,1
+Client_750,Persona natural,2022-05-06,2022-05-06,1
+Client_751,Persona natural,2022-05-10,2022-05-10,1
+Client_752,Persona natural,2022-09-30,2022-12-06,2
+Client_753,Persona natural,2022-08-30,2022-08-30,1
+Client_754,Persona natural,2022-12-29,2022-12-29,1
+Client_755,Persona natural,2022-10-19,2022-10-19,1
+Client_756,Persona natural,2022-07-05,2022-07-05,1
+Client_757,Persona natural,2022-02-22,2022-02-22,1
+Client_758,Empresa / Persona jurídica,2022-09-23,2022-09-23,1
+Client_759,Persona natural,2022-12-27,2022-12-27,1
+Client_760,Persona natural,2022-10-10,2022-10-10,1
+Client_761,Persona natural,2022-04-20,2022-11-17,5
+Client_762,Persona natural,2022-03-30,2022-03-30,1
+Client_763,Persona natural,2022-04-09,2022-04-09,1
+Client_764,Persona natural,2022-03-28,2022-03-28,1
+Client_765,Empresa / Persona jurídica,2022-12-21,2022-12-21,1
+Client_766,Persona natural,2022-06-04,2022-06-04,1
+Client_767,Empresa / Persona jurídica,2022-06-21,2022-06-21,1
+Client_768,Persona natural,2022-12-07,2022-12-07,1
+Client_769,Persona natural,2022-02-17,2022-02-17,1
+Client_770,Empresa / Persona jurídica,2022-09-05,2022-09-05,1
+Client_771,Persona natural,2022-03-16,2022-05-24,2
+Client_772,Empresa / Persona jurídica,2022-08-19,2022-08-19,1
+Client_773,Empresa / Persona jurídica,2022-10-20,2022-10-20,1
+Client_774,Persona natural,2022-09-23,2022-09-23,1
+Client_775,Persona natural,2022-01-12,2022-01-12,1
+Client_776,Empresa / Persona jurídica,2022-01-26,2022-01-26,1
+Client_777,Persona natural,2022-02-09,2022-02-09,1
+Client_778,Persona natural,2022-11-24,2022-11-24,1
+Client_779,Persona natural,2022-06-22,2022-06-22,1
+Client_780,Persona natural,2022-02-25,2022-02-25,1
+Client_781,Persona natural,2022-03-31,2022-03-31,1
+Client_782,Persona natural,2022-04-18,2022-04-18,1
+Client_783,Persona natural,2022-06-23,2022-10-27,2
+Client_784,Persona natural,2022-03-03,2022-03-03,1
+Client_785,Persona natural,2022-02-19,2022-02-19,1
+Client_786,Persona natural,2022-01-31,2022-12-02,3
+Client_787,Persona natural,2022-03-17,2022-08-23,2
+Client_788,Persona natural,2022-10-26,2022-10-26,1
+Client_789,Persona natural,2022-10-12,2022-10-12,1
+Client_790,Persona natural,2022-10-03,2022-10-03,1
+Client_791,Persona natural,2022-05-09,2022-05-09,1
+Client_792,Empresa / Persona jurídica,2022-06-29,2022-06-29,1
+Client_793,Persona natural,2022-07-23,2022-07-23,1
+Client_794,Persona natural,2022-02-02,2022-02-02,1
+Client_795,Persona natural,2022-02-05,2022-02-05,1
+Client_796,Persona natural,2022-08-31,2022-08-31,1
+Client_797,Persona natural,2022-02-16,2022-02-16,1
+Client_798,Persona natural,2022-08-30,2022-08-30,1
+Client_799,Persona natural,2022-04-04,2022-04-04,1
+Client_800,Persona natural,2022-02-01,2022-02-01,1
+Client_801,Persona natural,2022-07-07,2022-07-07,1
+Client_802,Persona natural,2022-06-15,2022-06-15,1
+Client_803,Persona natural,2022-07-01,2022-07-01,1
+Client_804,Persona natural,2022-02-10,2022-02-16,2
+Client_805,Persona natural,2022-08-27,2022-08-30,2
+Client_806,Persona natural,2022-08-05,2022-08-08,2
+Client_807,Empresa / Persona jurídica,2022-06-30,2022-07-01,2
+Client_808,Persona natural,2022-07-01,2022-07-14,2
+Client_809,Empresa / Persona jurídica,2022-05-27,2022-06-10,2
+Client_810,Empresa / Persona jurídica,2022-05-19,2022-05-19,1
+Client_811,Empresa / Persona jurídica,2022-01-05,2022-12-26,8

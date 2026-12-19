@@ -1,0 +1,952 @@
+{
+ "kpis": {
+  "venta_neta": 10946000505.0,
+  "venta_bruta": 10981548031.0,
+  "facturas": 4954,
+  "ticket_promedio": 2215146.0,
+  "m2_vendidos": 42398.0,
+  "precio_m2": 149493.0,
+  "clientes": 806,
+  "pct_clientes_recurrentes": 0.4516,
+  "concentracion_top3": 0.9339,
+  "tasa_anulacion_lineas": 0.0289,
+  "tasa_anulacion_valor": 0.624,
+  "tasa_devolucion": 0.0032,
+  "pct_no_operacional": 0.039,
+  "avisos_cartagena": 10080,
+  "valor_anulado": 18213682388.0,
+  "venta_promedio_mes": 912166709.0
+ },
+ "ventas_mes": [
+  {
+   "id_mes": 202201,
+   "mes": "Ene",
+   "venta_neta": 666531189.0,
+   "venta_real": 741682198.0,
+   "var_pct": null,
+   "m2": 1875.3,
+   "clientes": 163,
+   "clientes_nuevos": 163,
+   "ipc_var_anual": 6.94
+  },
+  {
+   "id_mes": 202202,
+   "mes": "Feb",
+   "venta_neta": 660837980.0,
+   "venta_real": 723528891.0,
+   "var_pct": -0.0085,
+   "m2": 1898.5,
+   "clientes": 165,
+   "clientes_nuevos": 88,
+   "ipc_var_anual": 8.0
+  },
+  {
+   "id_mes": 202203,
+   "mes": "Mar",
+   "venta_neta": 928517560.0,
+   "venta_real": 1006546259.0,
+   "var_pct": 0.4051,
+   "m2": 4201.4,
+   "clientes": 189,
+   "clientes_nuevos": 91,
+   "ipc_var_anual": 8.53
+  },
+  {
+   "id_mes": 202204,
+   "mes": "Abr",
+   "venta_neta": 901823800.0,
+   "venta_real": 965566677.0,
+   "var_pct": -0.0287,
+   "m2": 3754.0,
+   "clientes": 166,
+   "clientes_nuevos": 45,
+   "ipc_var_anual": 9.23
+  },
+  {
+   "id_mes": 202205,
+   "mes": "May",
+   "venta_neta": 713566879.0,
+   "venta_real": 757631287.0,
+   "var_pct": -0.2088,
+   "m2": 3790.3,
+   "clientes": 161,
+   "clientes_nuevos": 52,
+   "ipc_var_anual": 9.06
+  },
+  {
+   "id_mes": 202206,
+   "mes": "Jun",
+   "venta_neta": 942526582.0,
+   "venta_real": 995613319.0,
+   "var_pct": 0.3209,
+   "m2": 4031.3,
+   "clientes": 178,
+   "clientes_nuevos": 62,
+   "ipc_var_anual": 9.68
+  },
+  {
+   "id_mes": 202207,
+   "mes": "Jul",
+   "venta_neta": 1035078373.0,
+   "venta_real": 1084650597.0,
+   "var_pct": 0.0982,
+   "m2": 4799.4,
+   "clientes": 184,
+   "clientes_nuevos": 46,
+   "ipc_var_anual": 10.2
+  },
+  {
+   "id_mes": 202208,
+   "mes": "Ago",
+   "venta_neta": 957639230.0,
+   "venta_real": 993343803.0,
+   "var_pct": -0.0748,
+   "m2": 4993.2,
+   "clientes": 174,
+   "clientes_nuevos": 47,
+   "ipc_var_anual": 10.84
+  },
+  {
+   "id_mes": 202209,
+   "mes": "Sep",
+   "venta_neta": 1021008478.0,
+   "venta_real": 1049316631.0,
+   "var_pct": 0.0662,
+   "m2": 3460.5,
+   "clientes": 177,
+   "clientes_nuevos": 51,
+   "ipc_var_anual": 11.44
+  },
+  {
+   "id_mes": 202210,
+   "mes": "Oct",
+   "venta_neta": 961475293.0,
+   "venta_real": 981092471.0,
+   "var_pct": -0.0583,
+   "m2": 3216.5,
+   "clientes": 187,
+   "clientes_nuevos": 44,
+   "ipc_var_anual": 12.22
+  },
+  {
+   "id_mes": 202211,
+   "mes": "Nov",
+   "venta_neta": 915782761.0,
+   "venta_real": 927334897.0,
+   "var_pct": -0.0475,
+   "m2": 3508.9,
+   "clientes": 186,
+   "clientes_nuevos": 48,
+   "ipc_var_anual": 12.53
+  },
+  {
+   "id_mes": 202212,
+   "mes": "Dic",
+   "venta_neta": 1241212382.0,
+   "venta_real": 1241212382.0,
+   "var_pct": 0.3554,
+   "m2": 2868.7,
+   "clientes": 212,
+   "clientes_nuevos": 66,
+   "ipc_var_anual": 13.12
+  }
+ ],
+ "uen": [
+  {
+   "codigo": "PNAT",
+   "nombre": "Piedras Naturales",
+   "tipo": "Operacional",
+   "venta_neta": 6668170472.0,
+   "participacion": 0.6092
+  },
+  {
+   "codigo": "PART",
+   "nombre": "Piedras Artificiales",
+   "tipo": "Operacional",
+   "venta_neta": 2577251877.0,
+   "participacion": 0.2355
+  },
+  {
+   "codigo": "MORT",
+   "nombre": "Mortero",
+   "tipo": "Operacional",
+   "venta_neta": 506814986.0,
+   "participacion": 0.0463
+  },
+  {
+   "codigo": "VAR",
+   "nombre": "Varios",
+   "tipo": "No operacional",
+   "venta_neta": 419542995.0,
+   "participacion": 0.0383
+  },
+  {
+   "codigo": "CCAM",
+   "nombre": "Comercializacion Cantera",
+   "tipo": "Operacional",
+   "venta_neta": 383625981.0,
+   "participacion": 0.035
+  },
+  {
+   "codigo": "CCEL",
+   "nombre": "Cocinas Y Electrodomesticos",
+   "tipo": "Operacional",
+   "venta_neta": 235210731.0,
+   "participacion": 0.0215
+  },
+  {
+   "codigo": "PMAN",
+   "nombre": "Productos De Mantenimiento",
+   "tipo": "Operacional",
+   "venta_neta": 64735024.0,
+   "participacion": 0.0059
+  },
+  {
+   "codigo": "HDIA",
+   "nombre": "Herramientas Diamantadas",
+   "tipo": "Operacional",
+   "venta_neta": 44089637.0,
+   "participacion": 0.004
+  },
+  {
+   "codigo": "CPLA",
+   "nombre": "Cenefas, Paños Y Lavamanos",
+   "tipo": "Operacional",
+   "venta_neta": 38880486.0,
+   "participacion": 0.0036
+  },
+  {
+   "codigo": "NOPE",
+   "nombre": "No Operacionales",
+   "tipo": "No operacional",
+   "venta_neta": 7678316.0,
+   "participacion": 0.0007
+  }
+ ],
+ "materiales": [
+  {
+   "material": "Obra Enchape Piso Marmol Crema",
+   "venta_neta": 1456553805.0,
+   "m2": 8478.0
+  },
+  {
+   "material": "Obra Instalacion Rejillas De Bano",
+   "venta_neta": 706000395.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Suministro De Material Por Acta De Avance",
+   "venta_neta": 622178534.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Marmol Importado 36",
+   "venta_neta": 531744334.0,
+   "m2": 4805.1
+  },
+  {
+   "material": "Obra Meson De Cocina En Sinterizado",
+   "venta_neta": 490695178.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Obra Zocalo Terraza En Marmol Blanco",
+   "venta_neta": 481665548.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Obra Enchape Muro Bano En Sinterizado",
+   "venta_neta": 461853642.0,
+   "m2": 2753.9
+  },
+  {
+   "material": "Mortero",
+   "venta_neta": 437756124.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Venta De Activo No Operacional",
+   "venta_neta": 394506000.0,
+   "m2": 0.0
+  },
+  {
+   "material": "Ccam",
+   "venta_neta": 383625981.0,
+   "m2": 0.0
+  }
+ ],
+ "asesores": [
+  {
+   "asesor": "Asesor 01",
+   "venta_neta": 4598101855.0,
+   "documentos": 562,
+   "participacion": 0.4201
+  },
+  {
+   "asesor": "Asesor 02",
+   "venta_neta": 3126542266.0,
+   "documentos": 908,
+   "participacion": 0.2856
+  },
+  {
+   "asesor": "Asesor 03",
+   "venta_neta": 2497853712.0,
+   "documentos": 3493,
+   "participacion": 0.2282
+  },
+  {
+   "asesor": "Asesor 04",
+   "venta_neta": 398721998.0,
+   "documentos": 13,
+   "participacion": 0.0364
+  },
+  {
+   "asesor": "Asesor 05",
+   "venta_neta": 166059465.0,
+   "documentos": 162,
+   "participacion": 0.0152
+  },
+  {
+   "asesor": "Asesor 06",
+   "venta_neta": 88469803.0,
+   "documentos": 26,
+   "participacion": 0.0081
+  },
+  {
+   "asesor": "Asesor 07",
+   "venta_neta": 32437160.0,
+   "documentos": 2,
+   "participacion": 0.003
+  },
+  {
+   "asesor": "Asesor SIN_COMISION",
+   "venta_neta": 25609763.0,
+   "documentos": 2,
+   "participacion": 0.0023
+  },
+  {
+   "asesor": "Asesor 09",
+   "venta_neta": 24271559.0,
+   "documentos": 7,
+   "participacion": 0.0022
+  },
+  {
+   "asesor": "Asesor 10",
+   "venta_neta": 1755239.0,
+   "documentos": 5,
+   "participacion": 0.0002
+  },
+  {
+   "asesor": "Asesor 11",
+   "venta_neta": 1029696.0,
+   "documentos": 2,
+   "participacion": 0.0001
+  },
+  {
+   "asesor": "Asesor 12",
+   "venta_neta": 781498.0,
+   "documentos": 1,
+   "participacion": 0.0001
+  },
+  {
+   "asesor": "Asesor 13",
+   "venta_neta": 76396.0,
+   "documentos": 1,
+   "participacion": 0.0
+  },
+  {
+   "asesor": "Asesor 14",
+   "venta_neta": 45086.0,
+   "documentos": 1,
+   "participacion": 0.0
+  },
+  {
+   "asesor": "Asesor 15",
+   "venta_neta": -15754992.0,
+   "documentos": 1,
+   "participacion": -0.0014
+  }
+ ],
+ "segmentos": [
+  {
+   "segmento": "Empresa / Persona jurídica",
+   "venta_neta": 8723342046.0,
+   "clientes": 265,
+   "participacion": 0.7969
+  },
+  {
+   "segmento": "Persona natural",
+   "venta_neta": 2222658459.0,
+   "clientes": 546,
+   "participacion": 0.2031
+  }
+ ],
+ "pareto": {
+  "clientes_total": 811,
+  "clientes80": 32,
+  "curva": [
+   0.1345,
+   0.6064,
+   0.7193,
+   0.769,
+   0.8053,
+   0.8325,
+   0.8541,
+   0.8715,
+   0.8858,
+   0.8989,
+   0.9097,
+   0.919,
+   0.9268,
+   0.9339,
+   0.94,
+   0.9453,
+   0.9503,
+   0.9549,
+   0.9589,
+   0.9626,
+   0.9659,
+   0.9689,
+   0.9716,
+   0.974,
+   0.9762,
+   0.9782,
+   0.98,
+   0.9816,
+   0.9829,
+   0.9842,
+   0.9854,
+   0.9864,
+   0.9874,
+   0.9884,
+   0.9892,
+   0.99,
+   0.9908,
+   0.9915,
+   0.9921,
+   0.9928,
+   0.9933,
+   0.9939,
+   0.9944,
+   0.9948,
+   0.9952,
+   0.9956,
+   0.996,
+   0.9963,
+   0.9967,
+   0.997,
+   0.9972,
+   0.9975,
+   0.9977,
+   0.9979,
+   0.9981,
+   0.9983,
+   0.9985,
+   0.9986,
+   0.9988,
+   0.9989,
+   0.999,
+   0.9992,
+   0.9993,
+   0.9994,
+   0.9995,
+   0.9996,
+   0.9996,
+   0.9997,
+   0.9998,
+   0.9999,
+   0.9999,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "mercado_mes": [
+  {
+   "id_mes": 202007,
+   "avisos": 651,
+   "pct_proyecto_nuevo": 0.0998,
+   "precio_m2_real": 5070835.0
+  },
+  {
+   "id_mes": 202008,
+   "avisos": 944,
+   "pct_proyecto_nuevo": 0.0816,
+   "precio_m2_real": 5539730.0
+  },
+  {
+   "id_mes": 202009,
+   "avisos": 670,
+   "pct_proyecto_nuevo": 0.0761,
+   "precio_m2_real": 5756163.0
+  },
+  {
+   "id_mes": 202010,
+   "avisos": 978,
+   "pct_proyecto_nuevo": 0.0706,
+   "precio_m2_real": 5514194.0
+  },
+  {
+   "id_mes": 202011,
+   "avisos": 969,
+   "pct_proyecto_nuevo": 0.0599,
+   "precio_m2_real": 4371542.0
+  },
+  {
+   "id_mes": 202012,
+   "avisos": 353,
+   "pct_proyecto_nuevo": 0.0708,
+   "precio_m2_real": 5779310.0
+  },
+  {
+   "id_mes": 202101,
+   "avisos": 962,
+   "pct_proyecto_nuevo": 0.1029,
+   "precio_m2_real": 5173794.0
+  },
+  {
+   "id_mes": 202102,
+   "avisos": 1280,
+   "pct_proyecto_nuevo": 0.0602,
+   "precio_m2_real": 6757097.0
+  },
+  {
+   "id_mes": 202103,
+   "avisos": 926,
+   "pct_proyecto_nuevo": 0.068,
+   "precio_m2_real": 6751401.0
+  },
+  {
+   "id_mes": 202104,
+   "avisos": 608,
+   "pct_proyecto_nuevo": 0.0609,
+   "precio_m2_real": 5482235.0
+  },
+  {
+   "id_mes": 202105,
+   "avisos": 566,
+   "pct_proyecto_nuevo": 0.053,
+   "precio_m2_real": 6616790.0
+  },
+  {
+   "id_mes": 202106,
+   "avisos": 460,
+   "pct_proyecto_nuevo": 0.063,
+   "precio_m2_real": 6105660.0
+  },
+  {
+   "id_mes": 202107,
+   "avisos": 414,
+   "pct_proyecto_nuevo": 0.0628,
+   "precio_m2_real": 6211284.0
+  },
+  {
+   "id_mes": 202108,
+   "avisos": 299,
+   "pct_proyecto_nuevo": 0.0468,
+   "precio_m2_real": 5275272.0
+  }
+ ],
+ "estacionalidad": [
+  {
+   "mes": "Ene",
+   "indice_avisos": 129.3,
+   "indice_ventas": 73.1
+  },
+  {
+   "mes": "Feb",
+   "indice_avisos": 172.1,
+   "indice_ventas": 72.4
+  },
+  {
+   "mes": "Mar",
+   "indice_avisos": 124.5,
+   "indice_ventas": 101.8
+  },
+  {
+   "mes": "Abr",
+   "indice_avisos": 81.7,
+   "indice_ventas": 98.9
+  },
+  {
+   "mes": "May",
+   "indice_avisos": 76.1,
+   "indice_ventas": 78.2
+  },
+  {
+   "mes": "Jun",
+   "indice_avisos": 61.8,
+   "indice_ventas": 103.3
+  },
+  {
+   "mes": "Jul",
+   "indice_avisos": 71.6,
+   "indice_ventas": 113.5
+  },
+  {
+   "mes": "Ago",
+   "indice_avisos": 83.6,
+   "indice_ventas": 105.0
+  },
+  {
+   "mes": "Sep",
+   "indice_avisos": 90.1,
+   "indice_ventas": 111.9
+  },
+  {
+   "mes": "Oct",
+   "indice_avisos": 131.5,
+   "indice_ventas": 105.4
+  },
+  {
+   "mes": "Nov",
+   "indice_avisos": 130.3,
+   "indice_ventas": 100.4
+  },
+  {
+   "mes": "Dic",
+   "indice_avisos": 47.5,
+   "indice_ventas": 136.1
+  }
+ ],
+ "zonas": [
+  {
+   "zona": "Bocagrande - Castillogrande",
+   "avisos": 1074,
+   "precio_m2_real": 9459936.0,
+   "pct_menciona_piedra": 0.0894,
+   "peso_piedra": 0.0158
+  },
+  {
+   "zona": "Centro Histórico",
+   "avisos": 473,
+   "precio_m2_real": 8958666.0,
+   "pct_menciona_piedra": 0.0169,
+   "peso_piedra": 0.0167
+  },
+  {
+   "zona": "Zona Norte",
+   "avisos": 2057,
+   "precio_m2_real": 6026161.0,
+   "pct_menciona_piedra": 0.0724,
+   "peso_piedra": 0.0248
+  },
+  {
+   "zona": "Manga - Pie de la Popa",
+   "avisos": 857,
+   "precio_m2_real": 5515041.0,
+   "pct_menciona_piedra": 0.0513,
+   "peso_piedra": 0.0271
+  },
+  {
+   "zona": "Insular y rural",
+   "avisos": 85,
+   "precio_m2_real": 3805706.0,
+   "pct_menciona_piedra": 0.0235,
+   "peso_piedra": 0.0393
+  },
+  {
+   "zona": "Suroccidente residencial",
+   "avisos": 891,
+   "precio_m2_real": 3205218.0,
+   "pct_menciona_piedra": 0.0572,
+   "peso_piedra": 0.0466
+  },
+  {
+   "zona": "Industrial - Mamonal",
+   "avisos": 67,
+   "precio_m2_real": 2023763.0,
+   "pct_menciona_piedra": 0.0448,
+   "peso_piedra": 0.0739
+  }
+ ],
+ "tipos_inmueble": [
+  {
+   "Tipo_Inmueble": "Apartamento",
+   "Operacion": "Venta",
+   "avisos": 5070
+  },
+  {
+   "Tipo_Inmueble": "Apartamento",
+   "Operacion": "Arriendo",
+   "avisos": 2075
+  },
+  {
+   "Tipo_Inmueble": "Casa",
+   "Operacion": "Venta",
+   "avisos": 1184
+  },
+  {
+   "Tipo_Inmueble": "Lote",
+   "Operacion": "Venta",
+   "avisos": 426
+  },
+  {
+   "Tipo_Inmueble": "Local comercial",
+   "Operacion": "Arriendo",
+   "avisos": 304
+  },
+  {
+   "Tipo_Inmueble": "Casa",
+   "Operacion": "Arriendo",
+   "avisos": 249
+  },
+  {
+   "Tipo_Inmueble": "Oficina",
+   "Operacion": "Arriendo",
+   "avisos": 204
+  },
+  {
+   "Tipo_Inmueble": "Otro",
+   "Operacion": "Venta",
+   "avisos": 204
+  },
+  {
+   "Tipo_Inmueble": "Otro",
+   "Operacion": "Arriendo",
+   "avisos": 155
+  },
+  {
+   "Tipo_Inmueble": "Oficina",
+   "Operacion": "Venta",
+   "avisos": 68
+  },
+  {
+   "Tipo_Inmueble": "Local comercial",
+   "Operacion": "Venta",
+   "avisos": 65
+  },
+  {
+   "Tipo_Inmueble": "Finca",
+   "Operacion": "Venta",
+   "avisos": 25
+  },
+  {
+   "Tipo_Inmueble": "Depósito",
+   "Operacion": "Venta",
+   "avisos": 16
+  },
+  {
+   "Tipo_Inmueble": "Lote",
+   "Operacion": "Arriendo",
+   "avisos": 15
+  },
+  {
+   "Tipo_Inmueble": "Finca",
+   "Operacion": "Arriendo",
+   "avisos": 10
+  },
+  {
+   "Tipo_Inmueble": "Depósito",
+   "Operacion": "Arriendo",
+   "avisos": 9
+  },
+  {
+   "Tipo_Inmueble": "Parqueadero",
+   "Operacion": "Arriendo",
+   "avisos": 1
+  }
+ ],
+ "anuladas_top": [
+  {
+   "documento": "C500819",
+   "fecha": "2022-03-08",
+   "valor": 17697535403.0,
+   "lineas": 12
+  },
+  {
+   "documento": "C503169",
+   "fecha": "2022-08-26",
+   "valor": 68889636.0,
+   "lineas": 10
+  },
+  {
+   "documento": "C503511",
+   "fecha": "2022-09-21",
+   "valor": 57890451.0,
+   "lineas": 10
+  },
+  {
+   "documento": "C504545",
+   "fecha": "2022-12-01",
+   "valor": 56616771.0,
+   "lineas": 1
+  },
+  {
+   "documento": "C502372",
+   "fecha": "2022-06-30",
+   "valor": 55126380.0,
+   "lineas": 32
+  }
+ ],
+ "tipos_documento": [
+  {
+   "Tipo_Documento": "Ajuste contable",
+   "lineas": 4
+  },
+  {
+   "Tipo_Documento": "Factura",
+   "lineas": 10778
+  },
+  {
+   "Tipo_Documento": "Nota crédito",
+   "lineas": 351
+  },
+  {
+   "Tipo_Documento": "Otro ajuste",
+   "lineas": 49
+  },
+  {
+   "Tipo_Documento": "Recibo / reposición",
+   "lineas": 10
+  }
+ ],
+ "calidad": {
+  "total": 19,
+  "errores": 0,
+  "resultados": [
+   {
+    "chequeo": "Id_Linea es única",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "11192 líneas"
+   },
+   {
+    "chequeo": "Id_Aviso es único",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "10990 avisos"
+   },
+   {
+    "chequeo": "Llave Id_Mes existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Vendedor existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Cliente existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Producto existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Codigo_UEN existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Municipio existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Mes existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Municipio existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Zona_Barrio existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "Llave Id_Mes existe en su dimensión",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "100 % cubierto"
+   },
+   {
+    "chequeo": "IPC completo (36 meses)",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "36 meses"
+   },
+   {
+    "chequeo": "Líneas anuladas vienen en pares (factura + nota crédito)",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "622 líneas"
+   },
+   {
+    "chequeo": "Venta neta = suma de Total_Prod sin anuladas",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "10.946.000.505"
+   },
+   {
+    "chequeo": "Precio por m² solo con precio válido",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "ok"
+   },
+   {
+    "chequeo": "Sin columnas de nombres reales",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "el modelo usa solo llaves sustitutas"
+   },
+   {
+    "chequeo": "Sin teléfonos ni correos en el modelo",
+    "ok": true,
+    "nivel": "error",
+    "detalle": "0 coincidencias"
+   },
+   {
+    "chequeo": "Avisos con barrio identificado (Cartagena)",
+    "ok": true,
+    "nivel": "info",
+    "detalle": "81.9%"
+   }
+  ]
+ }
+}

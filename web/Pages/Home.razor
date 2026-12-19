@@ -1,0 +1,49 @@
+@page "/"
+@inherits PaginaBase
+
+<PageTitle>Resumen · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Resumen de ventas 2022</h1>
+    <p class="bajada">Sala de ventas de piedra natural y sintética en Cartagena. Objetivo OB1: venta real creciente y estable frente a una meta mensual.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Venta neta" Valor="@MilesMillones(d.Kpis.VentaNeta)" Nota="sin líneas anuladas" />
+        <Kpi Titulo="Facturas" Valor="@Num(d.Kpis.Facturas)" Nota="@($"ticket promedio {Pesos(d.Kpis.TicketPromedio)}")" />
+        <Kpi Titulo="m² vendidos" Valor="@Num(d.Kpis.M2Vendidos)" Nota="@($"{Pesos(d.Kpis.PrecioM2)} por m²")" />
+        <Kpi Titulo="Clientes activos" Valor="@Num(d.Kpis.Clientes)" Nota="@($"{Pct(d.Kpis.PctClientesRecurrentes)} compran en 2 o más meses")" />
+        <Kpi Titulo="Cumplimiento de meta" Valor="@Pct(Cumplimiento(d))" Estado="@(Cumplimiento(d) >= 1 ? "ok" : "alerta")"
+             Nota="@($"{MesesSobreMeta(d)} de 12 meses sobre la meta")" />
+    </section>
+
+    <div class="control">
+        <label for="meta">Meta mensual: <b>@Millones(meta ?? 0)</b></label>
+        <input id="meta" type="range" min="400000000" max="1400000000" step="25000000"
+               value="@meta" @oninput="e => meta = double.Parse(e.Value!.ToString()!)" />
+        <small>La meta es un parámetro del director comercial; arranca en el promedio mensual del año.</small>
+    </div>
+
+    <LineChart Titulo="Venta neta por mes"
+               Etiquetas="Meses(d)"
+               Series="@([new Serie("Venta neta", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.VentaNeta).ToList())])"
+               Referencia="meta" EtiquetaReferencia="Meta"
+               Formatear="Millones" />
+
+    <Hallazgo Id="H1" Titulo="El año se mueve a saltos: marzo y diciembre">
+        Diciembre crece @Pct(d.VentasMes[^1].VarPct) frente a noviembre y marzo @Pct(d.VentasMes[2].VarPct) frente a febrero.
+        Con la meta que elijas arriba, quedan por debajo: @string.Join(", ", d.VentasMes.Where(m => m.VentaNeta < meta).Select(m => m.Mes)).
+    </Hallazgo>
+</Cargando>
+
+@code {
+    private double? meta;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        if (Datos is not null) meta = Math.Round(Datos.Kpis.VentaPromedioMes / 25e6) * 25e6;
+    }
+
+    private double Cumplimiento(Tablero d) => d.Kpis.VentaNeta / ((meta ?? 1) * d.VentasMes.Count);
+    private int MesesSobreMeta(Tablero d) => d.VentasMes.Count(m => m.VentaNeta >= meta);
+}

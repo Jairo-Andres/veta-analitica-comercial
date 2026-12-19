@@ -1,0 +1,33 @@
+@page "/clientes"
+@inherits PaginaBase
+
+<PageTitle>Clientes · LITOS</PageTitle>
+
+<Cargando Datos="Datos" Context="d">
+    <h1>Clientes</h1>
+    <p class="bajada">OB2: aumentar los clientes que vuelven a comprar.</p>
+
+    <section class="kpis">
+        <Kpi Titulo="Clientes activos" Valor="@Num(d.Kpis.Clientes)" />
+        <Kpi Titulo="Clientes recurrentes" Valor="@Pct(d.Kpis.PctClientesRecurrentes)" Nota="compran en 2 o más meses" />
+        <Kpi Titulo="80 % de la venta" Valor="@($"{d.Pareto.Clientes80} clientes")" Nota="@($"de {Num(d.Pareto.ClientesTotal)} en total")" Estado="alerta" />
+    </section>
+
+    <BarList Titulo="Venta por segmento" Formatear="Millones"
+                 Barras="@(d.Segmentos.Select(s => new Barra(s.Nombre, s.VentaNeta, $"{Pct(s.Participacion)} · {Num(s.Clientes)} clientes")).ToList())" />
+    <LineChart Titulo="Curva de Pareto: % de la venta según % de clientes" Alto="200"
+                   Etiquetas="@(d.Pareto.Curva.Select((_, i) => $"{Math.Round(i * 100.0 / (d.Pareto.Curva.Count - 1))} %").ToList())"
+                   Series="@([new Serie("% acumulado de la venta", "var(--serie-1)", d.Pareto.Curva.Select(x => (double?)x).ToList())])"
+                   Referencia="0.8" EtiquetaReferencia="80 %"
+                   Formatear="v => Pct(v, 0)" />
+
+    <LineChart Titulo="Clientes por mes" Etiquetas="Meses(d)" Formatear="v => Num(v)"
+               Series="@([new Serie("Activos", "var(--serie-1)", d.VentasMes.Select(m => (double?)m.Clientes).ToList()),
+                          new Serie("Nuevos", "var(--serie-2)", d.VentasMes.Select(m => (double?)m.ClientesNuevos).ToList())])" />
+    <p class="nota">Enero cuenta a todos como nuevos porque los datos empiezan en 2022.</p>
+
+    <Hallazgo Id="H4" Titulo="Pocas empresas, mucha venta">
+        @d.Pareto.Clientes80 clientes explican el 80 % de la venta, y las empresas aportan @Pct(d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion)
+        con menos de la mitad de los clientes.
+    </Hallazgo>
+</Cargando>

@@ -1,0 +1,13 @@
+<aside class="hallazgo">
+    <span class="hallazgo-id">@Id</span>
+    <div>
+        <strong>@Titulo</strong>
+        <p>@ChildContent</p>
+    </div>
+</aside>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

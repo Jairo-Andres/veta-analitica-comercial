@@ -1,0 +1,171 @@
+# LITOS · Tablero comercial de una sala de piedra en Cartagena
+
+Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de una empresa de piedra natural y sintética en Cartagena (Colombia). Cruza las ventas de 2022 con la oferta de vivienda de la ciudad y la inflación para responder qué vende, quién lo vende, a quién, cuándo y con qué calidad de registro.
+
+**LITOS es un nombre ficticio.** Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
+
+| | |
+|---|---|
+| **Demo web** | Visor en Blazor WebAssembly · `web/` |
+| **Tablero** | Power BI (formato `.pbip`, 9 páginas, 30+ medidas DAX) · `powerbi/` |
+| **Pipeline** | Python + pandas orquestado con Apache Airflow 3 · `etl/`, `airflow/` |
+| **Radar en vivo** | 6 fuentes públicas (DANE, datos.gov.co, festivos) en DuckDB, DAGs por fuente conectados con *Assets* · `etl/fuentes/`, `etl/radar.py` |
+| **Calidad** | 19 chequeos del modelo + 5 del radar, 13 pruebas con pytest, CI en GitHub Actions |
+
+![Resumen del visor web](docs/img/web_home.png)
+
+## El problema
+
+El director comercial tenía un Excel con 11.192 líneas de facturación y ninguna forma de ver tendencias, concentración de clientes o errores de registro. Se definieron seis objetivos de negocio (OB1 a OB6) y, para cada uno, un indicador, una línea base 2022 y una página del tablero:
+
+| Objetivo | Pregunta | Página |
+|---|---|---|
+| OB1 Venta real | ¿Crece la venta por encima de la inflación y de la meta? | Resumen, Precios reales |
+| OB2 Clientes | ¿Cuántos clientes vuelven a comprar? | Clientes |
+| OB3 Fuerza de ventas | ¿Qué tanto depende la sala de pocos asesores? | Asesores |
+| OB4 Portafolio | ¿Qué materiales y obras sostienen la venta, a qué precio por m²? | Portafolio |
+| OB5 Mercado | ¿La oferta de vivienda anticipa la demanda de acabados? | Mercado |
+| OB6 Calidad del dato | ¿Cuántos errores de facturación hay y cuánto pesan? | Calidad del dato |
+
+## Hallazgos
+
+- **H1.** El año se mueve a saltos: marzo crece 40,5 % y diciembre 35,5 % frente al mes anterior.
+- **H2.** Cinco de los diez primeros renglones de venta son proyectos de obra, no productos de catálogo.
+- **H3.** Tres asesores concentran el 93,4 % de la venta.
+- **H4.** 32 de 811 clientes explican el 80 % de la venta; las empresas aportan el 79,7 %.
+- **H5.** Los avisos de vivienda suben en enero y febrero; la venta de la sala repunta en marzo.
+- **H6.** Con 13,1 % de inflación, el crecimiento real del segundo semestre es 20,9 % y no 27,4 %.
+- **H7.** Una sola factura mal digitada explica el 97,2 % del valor anulado del año.
+
+Los porcentajes son los reales: la anonimización no los altera.
+
+## Radar de demanda (datos públicos, en vivo)
+
+El tablero de 2022 explica el pasado. El radar mira hacia adelante: una sala de piedra vende cuando las obras llegan a acabados, y eso se anuncia meses antes en datos públicos. Airflow los descarga solo cuando hay un mes nuevo y recalcula un **índice adelantado de demanda** para Cartagena (promedio 2019-hoy = 100).
+
+| Fuente | Qué aporta | DAG | Peso en el índice |
+|---|---|---|---|
+| DANE ELIC, licencias de construcción | m² de vivienda estrato 4-6 y de comercio, hoteles y oficinas | `fuentes_dane` | 35 % y 15 % |
+| DANE ECG, despachos de cemento gris | obras en ejecución en Bolívar | `fuentes_dane` | 30 % |
+| TRM (datos.gov.co) | costo de la piedra importada | `fuente_trm` | 10 %, resta |
+| DANE ICOCED deflactado con el IPC | costo real de construir en Cartagena | `fuentes_dane` | 10 %, resta |
+| Festivos de Colombia (`holidays`) | días hábiles, quincenas, temporadas | `calendario_colombia` | contexto |
+
+Cada componente se suaviza con un promedio de 3 meses y se lleva a puntaje z; si un componente falta en un mes, su peso se reparte entre los demás.
+
+**Hallazgos del radar** (datos a octubre de 2026):
+- **R1.** Los m² licenciados se parecen más a los despachos de cemento de 16 meses después que a los del mismo mes (correlación 0,34, moderada): la licencia anticipa la obra con más de un año.
+- **R2.** El índice está en 102,5, sostenido por el cemento y un dólar más barato, pero entre enero y octubre de 2026 se licenciaron 77 % menos m² de vivienda que en el mismo periodo de 2025 (−91 % en estratos 4-6). Es la señal de menos obras para acabados hacia 2027-2028.
+
+En la página **Radar de demanda** del visor, el panel de escenarios deja mover cada componente (por ejemplo, el dólar +10 %) y ver cómo cambia el índice.
+
+![Radar de demanda](docs/img/web_radar.png)
+
+```mermaid
+flowchart LR
+    subgraph fuentes_dane [DAG fuentes_dane · diario]
+        H[hay_periodo_nuevo<br/>HEAD al DANE] -->|sí| C[cargar<br/>upsert DuckDB]
+    end
+    T[DAG fuente_trm<br/>lunes a viernes] --> AT((Asset trm))
+    C --> AL((Assets licencias,<br/>cemento, icoced, ipc))
+    AT & AL --> R[DAG radar_demanda<br/>construir → validar → publicar]
+    R --> RJ[(radar.json)] --> BZ2[Blazor: Radar y Salud del pipeline]
+```
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    A[Ventas 2022<br/>Excel interno] -->|anonimizar_fuente.py<br/>privado| B[ventas_2022_anonimizado.csv]
+    P[Properati Colombia<br/>1 M avisos] -->|preparar_properati.py| Q[properati_bolivar.csv.gz]
+    I[IPC DANE] --> J[ipc_dane_mensual.csv]
+    subgraph Airflow [DAG litos_pipeline]
+        E[extraer] --> TV[transformar_ventas]
+        E --> TI[transformar_inmuebles]
+        TV --> M[construir_modelo]
+        TI --> M
+        M --> V[validar<br/>19 chequeos]
+        V --> W[exportar_web]
+    end
+    B & Q & J --> E
+    M --> CSV[(data/modelo<br/>3 hechos + 7 dimensiones)]
+    CSV --> PBI[Power BI .pbip]
+    W --> JSON[(tablero.json)] --> BZ[Visor Blazor WASM]
+```
+
+**Modelo de datos.** Constelación de hechos con tres tablas de hechos (`fact_ventas`, `fact_oferta_inmuebles`, `fact_ipc`) y siete dimensiones. Las fuentes se unen por dos llaves conformadas: `Id_Mes` (AAAAMM) e `Id_Municipio` (código DIVIPOLA). El calendario es mensual porque ventas (2022) y avisos (2020-2021) no comparten meses: se comparan por mes del año, no por fecha.
+
+**Reglas de negocio que implementa el ETL**
+- Una factura reversada por una nota crédito idéntica (mismo cliente, producto, cantidad y precio) se marca como anulada y sale de la venta neta.
+- Segmento empresa / persona a partir de la razón social.
+- Precio por m² de los avisos llevado a pesos de diciembre de 2022 con el IPC.
+- Barrio y zona de Cartagena extraídos del texto libre de cada aviso (82 % identificados).
+- Señales de demanda de acabados: proyecto nuevo, menciona mármol o granito.
+
+## Anonimización con lógica
+
+El objetivo era publicar el proyecto sin exponer a la empresa, a sus clientes ni a sus empleados, y sin romper el análisis.
+
+| Dato | Tratamiento | Qué se conserva |
+|---|---|---|
+| Nombre de la empresa | Nombre ficticio (LITOS) | Sector, ciudad y unidades de negocio |
+| Asesores | `ASESOR 01`…, luego `Seller_01` ordenado por venta | Ranking y concentración |
+| Clientes | `EMPRESA 0001 S.A.S.` o `CLIENTE 0001` | Segmento, recurrencia, Pareto |
+| Montos en pesos | Multiplicados por un factor único y secreto | Proporciones, variaciones, rankings, precios relativos |
+| Facturas | Renumeradas conservando la letra de tipo (C, N, O, R, H) | Pareo factura / nota crédito |
+| Productos | Códigos nuevos; sin marcas, direcciones, contratos ni nombres de personas | Material, formato, espesor, acabado, tipo de obra |
+| Avisos de Properati (públicos) | Teléfonos, correos y enlaces enmascarados | Todo lo demás |
+| Fechas, cantidades, m², IPC | Sin cambios | — |
+
+El factor monetario, la semilla aleatoria y el archivo original **no están en este repositorio**. El pipeline público arranca desde los datos ya anonimizados, y el chequeo `Sin teléfonos ni correos en el modelo` corre en cada ejecución.
+
+## Cómo correrlo
+
+**Pipeline en local (Python 3.11+)**
+```bash
+pip install -r requirements-dev.txt
+python -m etl.pipeline        # los 6 pasos
+pytest -q
+```
+
+**Radar sin Airflow** (descarga los anexos del DANE la primera vez, unos 40 MB)
+```bash
+python -c "from etl import ingesta; [ingesta.cargar_anexo_dane(f) for f in ('licencias','cemento','icoced','ipc')]; ingesta.cargar_trm(); ingesta.cargar_calendario()"
+python -c "from etl import radar; t, rez, res = radar.construir(); radar.validar(t); radar.exportar_web(t, rez, res)"
+```
+
+**Con Airflow (Docker)**
+```bash
+cd airflow
+docker compose up --build     # http://localhost:8080
+```
+Activar `litos_pipeline` (tablero 2022), `calendario_colombia`, `fuente_trm` y `fuentes_dane`. `radar_demanda` no tiene horario: corre solo cuando alguna fuente carga un dato nuevo.
+
+**Visor web (.NET 10)**
+```bash
+cd web
+dotnet run                    # o: dotnet publish -c Release y servir wwwroot
+```
+
+**Power BI.** Abrir `powerbi/LITOS.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
+
+## Estructura
+
+```
+data/raw/        fuentes ya anonimizadas (ventas, Properati Bolívar, IPC)
+data/modelo/     tablas del modelo que lee Power BI + bitácora y chequeos
+etl/             paquete del pipeline: ventas, inmuebles, modelo, calidad, web
+etl/fuentes/     lectores de DANE (ELIC, ECG, ICOCED, IPC), TRM y calendario
+etl/almacen.py   DuckDB con upsert y bitácora de cargas; etl/radar.py índice adelantado
+airflow/         5 DAGs, Assets, Dockerfile y docker-compose
+web/             visor Blazor WebAssembly (gráficos SVG propios, sin librerías)
+powerbi/         informe y modelo semántico en formato PBIP
+tests/           pruebas de reglas de negocio y privacidad
+docs/img/        capturas
+```
+
+## Créditos
+
+Proyecto final de Visualización de Datos, Pontificia Universidad Javeriana, 2026-2. Trabajo en equipo de tres personas. Pipeline de Airflow, anonimización y visor web: Jairo Andrés Sierra.
+
+Fuentes públicas: [Properati Colombia](https://www.kaggle.com/) (avisos 2020-2021) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).

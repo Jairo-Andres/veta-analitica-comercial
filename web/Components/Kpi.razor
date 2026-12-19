@@ -1,0 +1,16 @@
+<div class="kpi @(Estado is null ? "" : "kpi-" + Estado)">
+    <span class="kpi-titulo">@Titulo</span>
+    <span class="kpi-valor">@Valor</span>
+    @if (Nota is not null)
+    {
+        <span class="kpi-nota">@if (Estado is "alerta") {<b aria-hidden="true">▲ </b>}@Nota</span>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+    [Parameter, EditorRequired] public string Valor { get; set; } = "";
+    [Parameter] public string? Nota { get; set; }
+    /// <summary>null, "ok" o "alerta". Siempre va con texto, nunca solo color.</summary>
+    [Parameter] public string? Estado { get; set; }
+}

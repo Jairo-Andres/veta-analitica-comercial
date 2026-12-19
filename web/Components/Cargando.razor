@@ -1,0 +1,13 @@
+@if (Datos is null)
+{
+    <p class="cargando">Cargando datos…</p>
+}
+else
+{
+    @ChildContent(Datos)
+}
+
+@code {
+    [Parameter] public Tablero? Datos { get; set; }
+    [Parameter, EditorRequired] public RenderFragment<Tablero> ChildContent { get; set; } = default!;
+}

@@ -1,0 +1,73 @@
+@page "/pipeline"
+@inject TableroService Servicio
+
+<PageTitle>Salud del pipeline · LITOS</PageTitle>
+
+<h1>Salud del pipeline</h1>
+<p class="bajada">
+    Cada fuente tiene su propio DAG en Airflow. Un DAG revisa a diario si el DANE publicó un mes nuevo y solo descarga
+    cuando lo hay. Al cargar, marca un <em>Asset</em> y eso dispara el DAG del radar: no hay horarios encadenados a mano.
+</p>
+
+@if (r is null)
+{
+    <p class="cargando">Cargando estado…</p>
+}
+else
+{
+    <section class="kpis">
+        <Kpi Titulo="Fuentes conectadas" Valor="@Num(r.EstadoFuentes.Count)" />
+        <Kpi Titulo="Filas en el almacén" Valor="@Num(r.EstadoFuentes.Sum(f => f.Filas))" Nota="DuckDB, con carga incremental (upsert)" />
+        <Kpi Titulo="Última actualización" Valor="@r.EstadoFuentes.Max(f => f.UltimaCarga)" Nota="hora UTC del último DAG exitoso" />
+    </section>
+
+    <figure class="grafico">
+        <figcaption><span class="grafico-titulo">Estado por fuente</span></figcaption>
+        <table class="tabla">
+            <thead><tr><th>Fuente</th><th>DAG y frecuencia</th><th>Último periodo</th><th class="num">Filas</th><th>Última carga</th></tr></thead>
+            <tbody>
+                @foreach (var f in r.EstadoFuentes)
+                {
+                    var info = Info.GetValueOrDefault(f.Fuente, (f.Fuente, "–", "–"));
+                    <tr>
+                        <td><strong>@info.Item1</strong></td>
+                        <td><code>@info.Item2</code> · @info.Item3</td>
+                        <td>@PeriodoLegible(f.Periodo)</td>
+                        <td class="num">@Num(f.Filas)</td>
+                        <td>@f.UltimaCarga</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </figure>
+
+    <figure class="grafico">
+        <figcaption><span class="grafico-titulo">Cómo fluyen los datos</span></figcaption>
+        <ol class="pasos">
+            <li><b>Detectar.</b> <code>hay_periodo_nuevo</code> busca el anexo más reciente en el sitio del DANE (petición HEAD) y lo compara con la bitácora. Si no hay nada nuevo, el resto del grupo se salta.</li>
+            <li><b>Cargar.</b> Descarga el Excel una sola vez, lo normaliza y hace <em>upsert</em> en DuckDB. Cada carga queda en <code>bitacora_cargas</code>.</li>
+            <li><b>Publicar el evento.</b> La tarea emite un Asset (<code>litos://almacen/licencias</code>, <code>litos://almacen/trm</code>…).</li>
+            <li><b>Recalcular.</b> <code>radar_demanda</code> corre cuando cualquier Asset cambia: construye la tabla mensual, valida (meses sin huecos, rangos plausibles, atraso del DANE) y solo publica si pasa.</li>
+            <li><b>Mostrar.</b> El radar se exporta a <code>radar.json</code> y este sitio Blazor lo lee sin servidor.</li>
+        </ol>
+    </figure>
+}
+
+@code {
+    private Radar? r;
+
+    private static readonly Dictionary<string, (string, string, string)> Info = new()
+    {
+        ["licencias"] = ("Licencias de construcción (DANE ELIC)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["cemento"] = ("Despachos de cemento gris (DANE ECG)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["icoced"] = ("Costos de construcción (DANE ICOCED)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["ipc"] = ("Inflación (DANE IPC)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["trm"] = ("Dólar TRM (datos.gov.co)", "fuente_trm", "lunes a viernes"),
+        ["calendario"] = ("Festivos y días hábiles de Colombia", "calendario_colombia", "anual"),
+    };
+
+    protected override async Task OnInitializedAsync() => r = await Servicio.ObtenerRadarAsync();
+
+    private static string PeriodoLegible(string p) =>
+        p.Length == 6 && int.TryParse(p, out var id) ? Mes(id) : p;
+}

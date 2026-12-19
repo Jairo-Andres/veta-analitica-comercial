@@ -1,0 +1,18 @@
+data/staging/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# Blazor
+web/bin/
+web/obj/
+web/publish/
+# Power BI: caché local y configuración del usuario
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+# Nunca publicar fuentes originales ni la configuración de anonimización
+_privado/
+*.xlsx
+# Radar: anexos descargados del DANE y almacén local (se regeneran con Airflow)
+data/descargas/
+data/almacen/
