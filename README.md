@@ -4,6 +4,8 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 **Veta** es el nombre del proyecto: la veta es la línea natural del mármol. La empresa real no se nombra. Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
 
+**[Ver la demo en vivo](https://veta-analitica.vercel.app)**
+
 | | |
 |---|---|
 | **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
@@ -38,6 +40,18 @@ El director comercial tenía un Excel con 11.192 líneas de facturación y ningu
 - **H7.** Una sola factura mal digitada explica el 97,2 % del valor anulado del año.
 
 Los porcentajes son los reales: la anonimización no los altera.
+
+## Qué hacer con esto
+
+Cada hallazgo termina en una decisión y en un indicador que el tablero ya mide, para saber si funcionó.
+
+| Hallazgo | Recomendación | Impacto esperado | Indicador para seguirlo |
+|---|---|---|---|
+| H3, H4 | Asignar cada uno de los 32 clientes que hacen el 80 % de la venta a dos asesores, uno titular y uno de respaldo. | Si un asesor se va, la venta no se va con él. La sala deja de depender de tres personas (93,4 %). | Participación de los 3 primeros asesores, con meta por debajo de 80 % |
+| H5, radar | Preparar inventario y campaña comercial en febrero, cuando suben los avisos de vivienda y antes del repunte de marzo. Para 2027, buscar obra de remodelación y no residencial, porque las licencias de vivienda de estratos 4-6 cayeron 91 % en 2026. | Llegar al pico de demanda con material y cotizaciones listas, y no quedarse esperando obra nueva que el radar muestra en caída. | Variación mensual de la venta en marzo y el índice del radar |
+| H7 | Exigir una segunda revisión a toda factura cuyo precio unitario salga del rango normal de su producto, antes de emitirla. | Una sola factura mal digitada explicó el 97,2 % del valor anulado del año: ese tipo de error se detiene antes de distorsionar las cifras. | Tasa de anulación y valor anulado por mes |
+
+El radar es una señal, no un pronóstico validado: ver [limitaciones](#limitaciones-y-validación).
 
 ### Tablero en Power BI
 
