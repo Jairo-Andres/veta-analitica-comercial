@@ -5,7 +5,13 @@
 
 <Cargando Datos="Datos" Context="d">
     <Encabezado Titulo="Clientes" Pregunta="¿Qué clientes sostienen la venta?"
-                Objetivo="OB4" Meta="55 % de clientes con compra en 2 o más meses" />
+                Objetivo="OB4" Meta="55 % de clientes con compra en 2 o más meses">
+        <ChildContent>
+            Los clientes también están anonimizados. Se separan en empresas y personas naturales para ver quién sostiene la venta
+            y cuántos vuelven a comprar.
+        </ChildContent>
+        <Lateral><Receta Pasos="Recetas.Clientes" /></Lateral>
+    </Encabezado>
 
     <BarraFiltros Datos="d" />
 

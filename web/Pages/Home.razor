@@ -70,7 +70,13 @@
     </div>
 
     <Encabezado Titulo="Ventas" Pregunta="¿Cómo se comportan las ventas mes a mes y frente a la meta?"
-                Objetivo="OB1" Meta="meta mensual cumplida en 10 de 12 meses" />
+                Objetivo="OB1" Meta="meta mensual cumplida en 10 de 12 meses">
+        <ChildContent>
+            Venta neta de cada mes frente a una meta mensual. La meta es un parámetro: muévela con el control de abajo y el gráfico
+            se recalcula, igual que en el Power BI.
+        </ChildContent>
+        <Lateral><Receta Pasos="Recetas.Ventas" /></Lateral>
+    </Encabezado>
 
     <BarraFiltros Datos="d" />
 

@@ -6,7 +6,10 @@
 <Cargando Datos="Datos" Context="d">
     <Encabezado Titulo="Calidad del dato" Pregunta="¿Cuántas ventas se anulan o devuelven y dónde se originan?"
                 Objetivo="OB7" Meta="anulación menor a 1 % y cero líneas genéricas o sin UEN (unidad de negocio)">
+        <ChildContent>
         Una línea anulada es una factura reversada por una nota crédito idéntica (mismo cliente, producto, cantidad y precio).
+        </ChildContent>
+        <Lateral><Receta Pasos="Recetas.Calidad" /></Lateral>
     </Encabezado>
 
     <section class="kpis">

@@ -18,9 +18,15 @@
             <p class="banda-meta"><b>@Objetivo</b> (objetivo de negocio @Objetivo[2..]) · Meta 2023: @Meta</p>
         }
     </div>
-    @if (ChildContent is not null)
+    @if (ChildContent is not null || Lateral is not null)
     {
-        <p class="bajada">@ChildContent</p>
+        <div class="encabezado-cuerpo @(Lateral is null ? "" : "con-lateral")">
+            @if (ChildContent is not null)
+            {
+                <p class="bajada">@ChildContent</p>
+            }
+            @Lateral
+        </div>
     }
 </header>
 
@@ -34,4 +40,6 @@
     /// <summary>null (azul, ventas) o "mercado" (naranja, datos externos).</summary>
     [Parameter] public string? Tono { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Contenido a la derecha de la bajada (p. ej. el pictograma "Cómo se calcula").</summary>
+    [Parameter] public RenderFragment? Lateral { get; set; }
 }

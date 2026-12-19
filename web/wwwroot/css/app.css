@@ -432,3 +432,42 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
     .pbi-intro { grid-template-columns: minmax(0, 1fr); }
     .pbi-miniaturas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Cómo se calcula (pictograma interactivo) ---------- */
+.encabezado-cuerpo.con-lateral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1rem 1.5rem; align-items: start; }
+.encabezado-cuerpo.con-lateral .bajada { max-width: none; }
+.receta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: .9rem 1.1rem 1rem; }
+.receta-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; margin-bottom: .7rem; }
+.receta-ayuda { font-size: .74rem; color: var(--texto-3); }
+.receta-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.receta-pasos li { position: relative; }
+.receta-pasos li + li::before { content: ""; position: absolute; top: 22px; right: calc(50% + 24px); left: calc(-50% + 24px); height: 2px;
+    background: var(--borde); border-radius: 2px; }
+.receta-pasos li.hecho::before, .receta-pasos li.activo::before { background: var(--serie-1); }
+.receta-pasos button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .35rem;
+    text-align: center; padding: 0 .15rem .2rem; border-radius: 10px; }
+.receta-pasos button:focus-visible { outline: 2px solid var(--serie-1); outline-offset: 2px; }
+.receta-icono { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--fondo); border: 2px solid var(--borde);
+    color: var(--texto-3); transition: background .25s, border-color .25s, color .25s, transform .25s; }
+.receta-icono svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.receta-pasos li.hecho .receta-icono { border-color: var(--serie-1); color: var(--serie-1-fuerte); }
+.receta-pasos li.activo .receta-icono { background: var(--serie-1); border-color: var(--serie-1); color: #fff; transform: scale(1.08);
+    box-shadow: 0 0 0 5px var(--serie-1-suave); }
+.receta-nombre { font-size: .76rem; line-height: 1.2; color: var(--texto-2); }
+.receta-pasos li.activo .receta-nombre { color: var(--texto); font-weight: 600; }
+.receta-detalle { margin-top: .8rem; background: var(--fondo); border-radius: 10px; padding: .7rem .85rem; animation: receta-entra .3s ease-out; }
+.receta-detalle p { margin: 0 0 .55rem; font-size: .86rem; color: var(--texto); line-height: 1.45; }
+.receta-tec { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip-tec { font-size: .72rem; font-weight: 600; color: var(--serie-1-fuerte); background: var(--serie-1-suave); border-radius: 99px; padding: .15rem .6rem; }
+.receta-barras { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .3rem; }
+.receta-barras li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 3.2rem; gap: .5rem; align-items: center; font-size: .76rem; color: var(--texto-2); }
+.receta-barra-pista { height: 8px; background: var(--borde); border-radius: 4px; overflow: hidden; }
+.receta-barra { display: block; height: 100%; background: var(--serie-1); border-radius: 4px; animation: receta-barra .6s ease-out; }
+.receta-barra.resta { background: var(--serie-2); }
+.receta-barra-valor { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--texto); }
+@keyframes receta-entra { from { opacity: 0; transform: translateY(4px); } }
+@keyframes receta-barra { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .receta-detalle, .receta-barra { animation: none; } .receta-icono { transition: none; } }
+@media (max-width: 1000px) { .encabezado-cuerpo.con-lateral { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .receta-nombre { font-size: .68rem; } .receta-icono { width: 38px; height: 38px; }
+    .receta-pasos li + li::before { top: 19px; right: calc(50% + 21px); left: calc(-50% + 21px); } }

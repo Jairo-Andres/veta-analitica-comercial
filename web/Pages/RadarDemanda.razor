@@ -19,9 +19,12 @@ else
 
     <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Radar de demanda de acabados · Cartagena"
                 Pregunta="¿Viene más o menos trabajo de acabados en los próximos meses?">
+        <ChildContent>
         Una sala de piedra vende cuando las obras llegan a acabados. Este índice combina datos públicos que se mueven antes:
         licencias de construcción y despachos de cemento (DANE, Departamento Administrativo Nacional de Estadística), el dólar (TRM, Tasa Representativa del Mercado) y el costo de construir (ICOCED, Índice de Costos de la Construcción de Edificaciones).
         Airflow lo recalcula solo cuando una fuente publica un mes nuevo.
+        </ChildContent>
+        <Lateral><Receta Pasos="Recetas.Radar" /></Lateral>
     </Encabezado>
 
     <section class="kpis">

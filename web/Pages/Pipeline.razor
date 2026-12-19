@@ -4,8 +4,11 @@
 <PageTitle>Salud del pipeline · Veta</PageTitle>
 
 <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Pregunta="¿Están al día los datos del radar?">
+    <ChildContent>
     Cada fuente tiene su propio DAG (flujo de tareas programado) en Airflow (orquestador de datos). Revisa si el DANE (Departamento Administrativo Nacional de Estadística) publicó un mes nuevo y solo descarga cuando lo hay.
     Al cargar, emite un <em>Asset</em> (aviso de "este dato cambió") y eso dispara el DAG del radar: no hay horarios encadenados a mano.
+    </ChildContent>
+    <Lateral><Receta Pasos="Recetas.Pipeline" /></Lateral>
 </Encabezado>
 
 @if (r is null)

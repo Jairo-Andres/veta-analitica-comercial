@@ -1,0 +1,105 @@
+@* "Cómo se calcula": pictograma interactivo del camino del dato en cada página (fuente → transformación →
+   análisis → gráfico), con la tecnología de cada paso. Avanza solo hasta que la persona toca un paso. *@
+@implements IDisposable
+
+<section class="receta" aria-label="@Titulo">
+    <div class="receta-cabeza">
+        <span class="grafico-titulo">@Titulo</span>
+        <span class="receta-ayuda">Toca o pasa el cursor por cada paso</span>
+    </div>
+    <ol class="receta-pasos" role="tablist" style="--n:@Pasos.Count">
+        @for (var i = 0; i < Pasos.Count; i++)
+        {
+            var j = i;
+            var p = Pasos[i];
+            <li class="@(i < activo ? "hecho" : i == activo ? "activo" : "")">
+                <button role="tab" aria-selected="@(i == activo ? "true" : "false")" id="@($"{id}-t{i}")" aria-controls="@($"{id}-p")"
+                        @onclick="() => Elegir(j)" @onmouseenter="() => Elegir(j)" @onfocus="() => Elegir(j)">
+                    <span class="receta-icono" aria-hidden="true">@((MarkupString)Icono(p.Icono))</span>
+                    <span class="receta-nombre">@p.Titulo</span>
+                </button>
+            </li>
+        }
+    </ol>
+    @{ var a = Pasos[activo]; }
+    <div class="receta-detalle" role="tabpanel" id="@($"{id}-p")" aria-labelledby="@($"{id}-t{activo}")" @key="activo">
+        <p>@a.Detalle</p>
+        @if (a.Barras is { Count: > 0 })
+        {
+            <ul class="receta-barras" aria-label="Peso de cada componente">
+                @foreach (var b in a.Barras)
+                {
+                    <li>
+                        <span class="receta-barra-nombre">@b.Nombre</span>
+                        <span class="receta-barra-pista"><span class="receta-barra @(b.Resta ? "resta" : "")" style="width:@((b.Valor * 100 / a.Barras.Max(x => x.Valor)).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></span></span>
+                        <span class="receta-barra-valor">@(b.Resta ? "−" : "+")@b.Valor %</span>
+                    </li>
+                }
+            </ul>
+        }
+        <div class="receta-tec">
+            @foreach (var t in a.Tecnologias)
+            {
+                <span class="chip-tec">@t</span>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    public record Barra(string Nombre, double Valor, bool Resta = false);
+    public record Paso(string Icono, string Titulo, string Detalle, string[] Tecnologias, List<Barra>? Barras = null);
+
+    [Parameter] public string Titulo { get; set; } = "Cómo se calcula";
+    [Parameter, EditorRequired] public List<Paso> Pasos { get; set; } = [];
+
+    private readonly string id = "receta-" + Guid.NewGuid().ToString("N")[..6];
+    private int activo;
+    private readonly CancellationTokenSource cts = new();
+
+    protected override void OnInitialized() => _ = AvanzarSolo(cts.Token);
+
+    private async Task AvanzarSolo(CancellationToken ct)
+    {
+        try
+        {
+            using var reloj = new PeriodicTimer(TimeSpan.FromSeconds(3.5));
+            while (await reloj.WaitForNextTickAsync(ct))
+            {
+                activo = (activo + 1) % Pasos.Count;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    private void Elegir(int i)
+    {
+        cts.Cancel();
+        activo = i;
+    }
+
+    public void Dispose() { cts.Cancel(); cts.Dispose(); }
+
+    // Pictogramas de línea de 24 px (sin librerías externas)
+    private static string Icono(string n) => "<svg viewBox='0 0 24 24'>" + (n switch
+    {
+        "excel" => "<rect x='4' y='3' width='16' height='18' rx='2'/><path d='M4 8h16M4 13h16M10 3v18'/>",
+        "nube" => "<path d='M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-1 7z'/><path d='M12 11v6M9.5 14.5 12 17l2.5-2.5'/>",
+        "escoba" => "<path d='M4 20l7-7'/><path d='M14 4l6 6-6.5 6.5-6-6z'/><path d='M3 21h6'/>",
+        "estrella" => "<circle cx='12' cy='12' r='3'/><circle cx='4' cy='5' r='2'/><circle cx='20' cy='5' r='2'/><circle cx='4' cy='19' r='2'/><circle cx='20' cy='19' r='2'/><path d='M6 6.5l4 3.5M18 6.5l-4 3.5M6 17.5l4-3.5M18 17.5l-4-3.5'/>",
+        "candado" => "<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4M12 15v2'/>",
+        "lupa" => "<circle cx='11' cy='11' r='6'/><path d='M20 20l-4.5-4.5'/>",
+        "calculo" => "<rect x='5' y='3' width='14' height='18' rx='2'/><path d='M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01'/>",
+        "grafico" => "<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>",
+        "mapa" => "<path d='M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z'/><path d='M9 4v14M15 6v14'/>",
+        "termometro" => "<path d='M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z'/><path d='M12 9v7'/>",
+        "pesos" => "<path d='M12 3v18M16.5 7.5C15.8 6 14.2 5.5 12 5.5c-2.6 0-4 1.2-4 3s1.6 2.6 4 3.2 4.5 1.3 4.5 3.3-1.6 3.4-4.5 3.4c-2.4 0-4-.8-4.7-2.4'/>",
+        "base" => "<ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'/><path d='M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/>",
+        "reloj" => "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
+        "escudo" => "<path d='M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6zM9 12l2 2 4-4'/>",
+        "flujo" => "<circle cx='5' cy='6' r='2'/><circle cx='19' cy='6' r='2'/><circle cx='12' cy='18' r='2'/><path d='M7 6h10M6 8l5 8.3M18 8l-5 8.3'/>",
+        "web" => "<rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8M12 17v4M7 13l3-3 2 2 4-4'/>",
+        _ => "<circle cx='12' cy='12' r='8'/>",
+    }) + "</svg>";
+}
