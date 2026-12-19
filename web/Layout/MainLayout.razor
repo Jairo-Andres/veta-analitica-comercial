@@ -8,18 +8,20 @@
         </button>
         <a class="marca" href="">
             <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-                <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7de9" /><stop offset="1" stop-color="#1757ac" /></linearGradient></defs>
-            <rect x="2" y="2" width="28" height="28" rx="8" class="logo-fondo" fill="url(#logo-grad)" />
-                <path d="M9 22 L14 12 L18 18 L21 14 L24 22 Z" class="logo-piedra" />
+                <defs>
+                    <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7de9" /><stop offset="1" stop-color="#123f80" /></linearGradient>
+                    <clipPath id="logo-gema"><path d="M10 8.5h12l4.5 5.5L16 25.5 5.5 14Z" /></clipPath>
+                </defs>
+                <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#logo-grad)" />
+                <path d="M10 8.5h12l4.5 5.5L16 25.5 5.5 14Z" fill="#fff" />
+                <path d="M5.5 14h21M10 8.5 13 14l3 11.5L19 14l3-5.5M13 14l3-5.5 3 5.5" fill="none" stroke="#c9dcf5" stroke-width=".9" stroke-linejoin="round" />
+                <path clip-path="url(#logo-gema)" d="M4 19c4-1 6-5 10-4.5s5 3.5 8.5 1.5 4-4 6-5" fill="none" stroke="#f08a24" stroke-width="2" stroke-linecap="round" />
             </svg>
             <span class="marca-texto">VETA <small>Ventas y demanda de acabados</small></span>
         </a>
         <span class="aviso-datos" title="Los montos están multiplicados por un factor secreto; proporciones y hallazgos son los reales.">
             <i aria-hidden="true"></i> Caso real · datos anonimizados
         </span>
-        <a class="boton-linkedin" href="https://www.linkedin.com/in/jairo-andres31-analyst" target="_blank" rel="noopener" title="Jairo Andrés Sierra en LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" /><path d="M7.5 10v6.5M7.5 7.2v.1M11 16.5V10M11 13c0-1.8 1.1-3 2.7-3s2.8 1 2.8 3v3.5" /></svg><span>LinkedIn</span>
-        </a>
         <button class="boton-tema" onclick="vetaTema.alternar()" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
             <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
             <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
@@ -41,13 +43,24 @@
         <span class="menu-grupo">Proyecto</span>
         <NavLink href="proyecto"><Icono Nombre="engranaje" />Cómo se hizo</NavLink>
         <div class="menu-autor">
-            <span class="menu-autor-avatar" aria-hidden="true">JS</span>
-            <div>
-                <strong>Jairo Andrés Sierra</strong>
-                <span>Datos · Backend · QA</span>
+            <div class="menu-autor-marca">
+                <svg viewBox="0 0 74 40" aria-hidden="true">
+                    <path d="M28 8h34M28 20h34M28 32h34" fill="none" stroke-width="5" stroke-linecap="round" class="autor-lineas" />
+                    <path d="M28 8h34" stroke="#4f86f0" stroke-width="5" />
+                    <path d="M28 20h34" stroke="#f0b400" stroke-width="5" />
+                    <path d="M28 32h34" stroke="#e0569b" stroke-width="5" />
+                    <circle cx="65" cy="8" r="6.5" fill="#4f86f0" /><circle cx="65" cy="8" r="3.4" class="autor-centro" />
+                    <circle cx="65" cy="20" r="6.5" fill="#f0b400" /><circle cx="65" cy="20" r="3.4" class="autor-centro" />
+                    <circle cx="65" cy="32" r="6.5" fill="#e0569b" /><circle cx="65" cy="32" r="3.4" class="autor-centro" />
+                    <rect x="1" y="2" width="33" height="36" rx="9" class="autor-placa" />
+                    <text x="17.5" y="25" text-anchor="middle" class="autor-jas">JAS</text>
+                </svg>
+                <strong>Jairo Sierra</strong>
             </div>
-            <a href="https://www.linkedin.com/in/jairo-andres31-analyst" target="_blank" rel="noopener" aria-label="Jairo Andrés Sierra en LinkedIn" title="LinkedIn">
+            <span class="menu-autor-rol">Fullstack · Datos · QA</span>
+            <a class="menu-autor-linkedin" href="https://www.linkedin.com/in/jairo-andres31-analyst" target="_blank" rel="noopener" aria-label="Jairo Andrés Sierra en LinkedIn">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" /><path d="M7.5 10v6.5M7.5 7.2v.1M11 16.5V10M11 13c0-1.8 1.1-3 2.7-3s2.8 1 2.8 3v3.5" /></svg>
+                Ver mi LinkedIn
             </a>
         </div>
     </nav>
