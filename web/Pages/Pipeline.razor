@@ -3,7 +3,7 @@
 
 <PageTitle>Salud del pipeline · Veta</PageTitle>
 
-<Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Pregunta="¿Están al día los datos del radar?">
+<Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Muestra="El estado de cada <b>flujo automático</b> que descarga los datos públicos del radar." Importa="Un tablero solo sirve si sus datos están al día: aquí se ve <b>cuándo se actualizó cada fuente</b> y si alguna está atrasada." Pregunta="¿Están al día los datos del radar?">
     <ChildContent>
     Cada fuente tiene <b>su propio DAG</b> (flujo de tareas programado) en Airflow (orquestador de datos). Revisa si el DANE (Departamento Administrativo Nacional de Estadística) publicó un mes nuevo y <b>solo descarga cuando lo hay</b>.
     Al cargar, emite un <em>Asset</em> (aviso de "este dato cambió") y eso <b>dispara el DAG del radar</b>: no hay horarios encadenados a mano.
