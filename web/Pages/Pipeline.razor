@@ -4,8 +4,8 @@
 <PageTitle>Salud del pipeline · Veta</PageTitle>
 
 <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Salud del pipeline" Pregunta="¿Están al día los datos del radar?">
-    Cada fuente tiene su propio DAG en Airflow. Revisa si el DANE publicó un mes nuevo y solo descarga cuando lo hay.
-    Al cargar, emite un <em>Asset</em> y eso dispara el DAG del radar: no hay horarios encadenados a mano.
+    Cada fuente tiene su propio DAG (flujo de tareas programado) en Airflow (orquestador de datos). Revisa si el DANE (Departamento Administrativo Nacional de Estadística) publicó un mes nuevo y solo descarga cuando lo hay.
+    Al cargar, emite un <em>Asset</em> (aviso de "este dato cambió") y eso dispara el DAG del radar: no hay horarios encadenados a mano.
 </Encabezado>
 
 @if (r is null)
@@ -16,8 +16,8 @@ else
 {
     <section class="kpis">
         <Kpi Titulo="Fuentes conectadas" Valor="@Num(r.EstadoFuentes.Count)" />
-        <Kpi Titulo="Filas en el almacén" Valor="@Num(r.EstadoFuentes.Sum(f => f.Filas))" Nota="DuckDB, con carga incremental (upsert)" />
-        <Kpi Titulo="Última actualización" Valor="@r.EstadoFuentes.Max(f => f.UltimaCarga)![..10]" Nota="@($"{r.EstadoFuentes.Max(f => f.UltimaCarga)![11..]} UTC, último DAG exitoso")" />
+        <Kpi Titulo="Filas en el almacén" Valor="@Num(r.EstadoFuentes.Sum(f => f.Filas))" Nota="DuckDB (base de datos analítica), con carga incremental: inserta o actualiza" />
+        <Kpi Titulo="Última actualización" Valor="@r.EstadoFuentes.Max(f => f.UltimaCarga)![..10]" Nota="@($"{r.EstadoFuentes.Max(f => f.UltimaCarga)![11..]} UTC (hora universal), último DAG exitoso")" />
         <Kpi Titulo="Fuentes al día" Valor="@($"{r.EstadoFuentes.Count(f => AlDia(f.Periodo))} de {r.EstadoFuentes.Count}")" Estado="@(r.EstadoFuentes.All(f => AlDia(f.Periodo)) ? "ok" : "alerta")" EtiquetaEstado="@(r.EstadoFuentes.All(f => AlDia(f.Periodo)) ? "Sin atrasos" : "Revisar")" />
     </section>
 
@@ -46,8 +46,8 @@ else
     <h2>Cómo fluyen los datos</h2>
     <figure class="grafico">
         <ol class="pasos">
-            <li><b>Detectar.</b> <code>hay_periodo_nuevo</code> busca el anexo más reciente en el sitio del DANE (petición HEAD) y lo compara con la bitácora. Si no hay nada nuevo, el resto del grupo se salta.</li>
-            <li><b>Cargar.</b> Descarga el Excel una sola vez, lo normaliza y hace <em>upsert</em> en DuckDB. Cada carga queda en <code>bitacora_cargas</code>.</li>
+            <li><b>Detectar.</b> <code>hay_periodo_nuevo</code> busca el anexo más reciente en el sitio del DANE (una petición que solo lee la fecha, sin descargar) y lo compara con la bitácora. Si no hay nada nuevo, el resto del grupo se salta.</li>
+            <li><b>Cargar.</b> Descarga el Excel una sola vez, lo normaliza y hace <em>upsert</em> (inserta lo nuevo y actualiza lo que cambió) en DuckDB. Cada carga queda en <code>bitacora_cargas</code>.</li>
             <li><b>Publicar el evento.</b> La tarea emite un Asset (<code>veta://almacen/licencias</code>, <code>veta://almacen/trm</code>…).</li>
             <li><b>Recalcular.</b> <code>radar_demanda</code> corre cuando cualquier Asset cambia: construye la tabla mensual, valida (meses sin huecos, rangos plausibles, atraso del DANE) y solo publica si pasa.</li>
             <li><b>Mostrar.</b> El radar se exporta a <code>radar.json</code> y este sitio Blazor lo lee sin servidor.</li>
@@ -60,11 +60,11 @@ else
 
     private static readonly Dictionary<string, (string, string, string)> Info = new()
     {
-        ["licencias"] = ("Licencias de construcción (DANE ELIC)", "fuentes_dane", "revisión diaria, dato mensual"),
-        ["cemento"] = ("Despachos de cemento gris (DANE ECG)", "fuentes_dane", "revisión diaria, dato mensual"),
-        ["icoced"] = ("Costos de construcción (DANE ICOCED)", "fuentes_dane", "revisión diaria, dato mensual"),
-        ["ipc"] = ("Inflación (DANE IPC)", "fuentes_dane", "revisión diaria, dato mensual"),
-        ["trm"] = ("Dólar TRM (datos.gov.co)", "fuente_trm", "lunes a viernes"),
+        ["licencias"] = ("Licencias de construcción (DANE ELIC: Estadísticas de Licencias de Construcción)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["cemento"] = ("Despachos de cemento gris (DANE ECG: Estadísticas de Cemento Gris)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["icoced"] = ("Costos de construcción (DANE ICOCED: Índice de Costos de la Construcción de Edificaciones)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["ipc"] = ("Inflación (DANE IPC: Índice de Precios al Consumidor)", "fuentes_dane", "revisión diaria, dato mensual"),
+        ["trm"] = ("Dólar TRM (Tasa Representativa del Mercado, datos.gov.co)", "fuente_trm", "lunes a viernes"),
         ["calendario"] = ("Festivos y días hábiles de Colombia", "calendario_colombia", "anual"),
     };
 

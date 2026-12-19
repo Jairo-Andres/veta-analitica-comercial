@@ -15,7 +15,7 @@
         </div>
         @if (!string.IsNullOrEmpty(Objetivo))
         {
-            <p class="banda-meta"><b>@Objetivo</b> · Meta 2023: @Meta</p>
+            <p class="banda-meta"><b>@Objetivo</b> (objetivo de negocio @Objetivo[2..]) · Meta 2023: @Meta</p>
         }
     </div>
     @if (ChildContent is not null)

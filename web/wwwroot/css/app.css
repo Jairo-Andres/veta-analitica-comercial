@@ -245,6 +245,7 @@ input[type=range] { accent-color: var(--serie-1); height: 22px; cursor: pointer;
 .hallazgo-mercado .hallazgo-id { color: var(--serie-2); background: var(--serie-2-suave); }
 .hallazgo-alerta .hallazgo-id { color: var(--alerta); background: var(--alerta-suave); }
 .hallazgo strong { font-size: 1rem; }
+.hallazgo-tipo { display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--texto-3); }
 .hallazgo p { margin: .3rem 0 0; color: var(--texto-2); }
 .hallazgo-accion { color: var(--texto) !important; font-size: .9rem; }
 .hallazgo-accion span { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--bueno);
@@ -372,3 +373,33 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
 .seg-1 { background: var(--serie-3); }
 .apilada .seg-1 { color: #062a22; }
 .seg-2 { background: var(--neutro); }
+
+/* ---------- Proceso animado (Resumen) ---------- */
+.proceso { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+    padding: 1rem 1.2rem 1.1rem; margin: 0 0 1.5rem; }
+.proceso-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .8rem; }
+.proceso-cabeza a { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; text-decoration: none; }
+.proceso-cabeza .icono { width: 14px; height: 14px; }
+.proceso-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; }
+.proceso-pasos li { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem .85rem; border-radius: 12px;
+    border: 1px solid var(--borde); background: var(--superficie-2); font-size: .8rem; color: var(--texto-2); line-height: 1.4;
+    animation: paso-activo 10s infinite; animation-delay: calc(var(--i) * 2s); }
+.proceso-pasos li b { color: var(--texto); font-size: .9rem; }
+.proceso-icono svg { width: 30px; height: 30px; padding: 5px; border-radius: 9px; fill: none; stroke: var(--serie-1-fuerte); stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; background: var(--serie-1-suave); transition: background .3s; }
+/* Conector con un punto que viaja al siguiente paso */
+.proceso-pasos li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -1.6rem; width: 1.6rem; height: 2px;
+    background: linear-gradient(90deg, var(--serie-1) 0 50%, var(--borde) 50%) 100% 0 / 200% 100%;
+    animation: conector 10s infinite; animation-delay: calc(var(--i) * 2s); }
+@keyframes paso-activo {
+    0%, 18% { border-color: var(--serie-1); background: var(--serie-1-suave); transform: translateY(-3px);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--serie-1) 22%, transparent); }
+    22%, 100% { border-color: var(--borde); background: var(--superficie-2); transform: none; box-shadow: none; }
+}
+@keyframes conector { 0%, 12% { background-position: 100% 0; } 20% { background-position: 0 0; } 24%, 100% { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .proceso-pasos li, .proceso-pasos li::after { animation: none; } }
+@media (max-width: 1000px) {
+    .proceso-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .proceso-pasos li::after { display: none; }
+}
+.glosario th { background: none; color: var(--texto); font-size: .86rem; width: 190px; vertical-align: top; border-bottom: 1px solid var(--grid); }

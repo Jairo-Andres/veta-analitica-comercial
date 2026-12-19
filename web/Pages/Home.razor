@@ -11,7 +11,7 @@
             <p>
                 Una sala de ventas de mármol, granito y cuarzo tenía 11.192 líneas de facturación de 2022 en un Excel.
                 Las convertimos en un tablero que responde seis preguntas del director comercial, y en un radar que mira
-                hacia adelante con datos públicos del DANE.
+                hacia adelante con datos públicos del DANE (Departamento Administrativo Nacional de Estadística).
             </p>
             <div class="chips">
                 <span>Python</span><span>Airflow</span><span>DuckDB</span><span>Power BI</span><span>Blazor</span>
@@ -24,6 +24,8 @@
             <div><b>@Num(d.Kpis.M2Vendidos)</b><span>m² de piedra vendidos</span></div>
         </div>
     </section>
+
+    <Proceso />
 
     <h2>Lo que encontramos</h2>
     <div class="tarjetas-hallazgos">
@@ -76,9 +78,9 @@
         <Kpi Titulo="Meses que cumplen" Valor="@($"{n - bajo.Count} de {n}")" Estado="@(n - bajo.Count >= Math.Ceiling(n * 10 / 12.0) ? "ok" : "alerta")"
              EtiquetaEstado="@(n - bajo.Count >= Math.Ceiling(n * 10 / 12.0) ? "Cumple OB1" : "No cumple OB1")"
              Nota="@(bajo.Count == 0 ? "todos sobre la meta" : $"bajo la meta: {string.Join(", ", bajo)}")" />
-        <Kpi Titulo="Ticket promedio" Valor="@Pesos(V.Ticket)" Nota="@($"{Num(V.Facturas)} facturas")" />
+        <Kpi Titulo="Ticket promedio" Valor="@Pesos(V.Ticket)" Nota="@($"venta promedio por factura · {Num(V.Facturas)} facturas")" />
         <Kpi Titulo="Clientes activos" Valor="@Num(V.ClientesActivos)" Nota="compraron en el periodo" />
-        <Kpi Titulo="m² vendidos" Valor="@Num(V.M2)" Nota="piedra por metro cuadrado" />
+        <Kpi Titulo="m² vendidos" Valor="@Num(V.M2)" Nota="metros cuadrados de piedra" />
     </section>
 
     <div class="control">

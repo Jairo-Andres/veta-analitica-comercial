@@ -1,7 +1,8 @@
 @* Hallazgo: qué encontramos y qué hacer con eso. *@
 <aside class="hallazgo @(Tono is null ? "" : "hallazgo-" + Tono)">
-    <span class="hallazgo-id">@Id</span>
+    <span class="hallazgo-id" title="@($"Hallazgo {Id[1..]}")">@Id</span>
     <div>
+        <span class="hallazgo-tipo">Hallazgo @Id[1..]</span>
         <strong>@Titulo</strong>
         <p>@ChildContent</p>
         @if (!string.IsNullOrEmpty(Accion))

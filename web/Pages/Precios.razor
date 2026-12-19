@@ -5,15 +5,15 @@
 
 <Cargando Datos="Datos" Context="d">
     <Encabezado Titulo="Precios reales" Pregunta="¿Cuánto vale la venta sin inflación y qué peso tiene la piedra en el m²?"
-                Objetivo="OB6" Meta="+5 % de venta real y precio por m² al ritmo del IPC">
-        Las ventas se llevan a pesos de diciembre de 2022 con el IPC del DANE.
+                Objetivo="OB6" Meta="+5 % de venta real y precio por m² al ritmo del IPC (inflación)">
+        Las ventas se llevan a pesos de diciembre de 2022 con el IPC (Índice de Precios al Consumidor) del DANE (Departamento Administrativo Nacional de Estadística).
     </Encabezado>
 
     <section class="kpis">
         <Kpi Titulo="Inflación anual a dic-2022" Valor="@($"{Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1)} %")" Estado="alerta" EtiquetaEstado="Muy alta" />
         <Kpi Titulo="Crecimiento nominal" Valor="@Pct(Crec(d, m => m.VentaNeta))" Nota="2.º semestre frente al 1.º" />
         <Kpi Titulo="Crecimiento real" Valor="@Pct(Crec(d, m => m.VentaReal))" Nota="descontando la inflación" />
-        <Kpi Titulo="Se lo come la inflación" Valor="@($"{Num((Crec(d, m => m.VentaNeta) - Crec(d, m => m.VentaReal)) * 100, 1)} pp")" Nota="puntos del crecimiento que no son reales" />
+        <Kpi Titulo="Se lo come la inflación" Valor="@($"{Num((Crec(d, m => m.VentaNeta) - Crec(d, m => m.VentaReal)) * 100, 1)} pp")" Nota="pp = puntos porcentuales del crecimiento que no son reales" />
     </section>
 
     <LineChart Titulo="Venta nominal y venta real por mes" Subtitulo="Millones de pesos · real = en pesos de diciembre de 2022" Etiquetas="Meses(d)" Formatear="Millones" Area="false"

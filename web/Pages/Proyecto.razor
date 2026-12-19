@@ -4,7 +4,7 @@
 
 <Encabezado Etiqueta="Proyecto" Titulo="Cómo se hizo">
     Proyecto final de Visualización de Datos (Pontificia Universidad Javeriana, 2026-2): un tablero de Power BI para el director
-    comercial de una sala de ventas de piedra en Cartagena, ampliado con un pipeline en Airflow, un almacén DuckDB con datos
+    comercial de una sala de ventas de piedra en Cartagena, ampliado con un pipeline en Airflow, un almacén DuckDB (base de datos analítica) con datos
     públicos y este visor en Blazor.
 </Encabezado>
 
@@ -12,9 +12,9 @@
 <ol class="flujo" aria-label="Flujo de datos">
     <li><b>Fuentes</b><span>Ventas 2022 (11.192 líneas), Properati Bolívar (11.016 avisos), IPC del DANE y 6 fuentes públicas para el radar</span></li>
     <li><b>Anonimización</b><span>Nombres, documentos, productos y montos, antes de que los datos salieran de la empresa</span></li>
-    <li><b>Airflow</b><span>5 DAGs: tablero 2022 y una carga por fuente que dispara el radar con Assets</span></li>
-    <li><b>Modelo y almacén</b><span>Constelación de 3 hechos y 7 dimensiones; DuckDB con carga incremental</span></li>
-    <li><b>Power BI y web</b><span>9 páginas en Power BI con DAX; este visor replica las medidas y agrega el radar</span></li>
+    <li><b>Airflow</b><span>5 DAGs (flujos de tareas programados): tablero 2022 y una carga por fuente que dispara el radar con Assets (avisos de dato nuevo)</span></li>
+    <li><b>Modelo y almacén</b><span>Constelación de 3 tablas de hechos (lo que pasó: ventas, avisos, IPC) y 7 dimensiones (con qué se filtra: mes, cliente, producto…); DuckDB con carga incremental</span></li>
+    <li><b>Power BI y web</b><span>9 páginas en Power BI con DAX (lenguaje de fórmulas de Power BI); este visor replica las medidas y agrega el radar</span></li>
 </ol>
 
 <div class="dos-columnas">
@@ -41,6 +41,18 @@
     </figure>
 </div>
 
+<h2 id="glosario">Glosario</h2>
+<div class="tabla-marco">
+    <table class="tabla glosario">
+        <tbody>
+            @foreach (var (termino, significado) in Glosario)
+            {
+                <tr><th scope="row">@termino</th><td>@significado</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
 <h2>Tecnologías</h2>
 <p class="etiquetas">
     @foreach (var t in new[] { "Python", "pandas", "Apache Airflow 3", "DuckDB", "Docker", "pytest", "GitHub Actions", "Power BI", "DAX", "Power Query", "Blazor WebAssembly", ".NET 10", "C#", "SVG" })
@@ -49,3 +61,33 @@
     }
 </p>
 <p class="nota" style="margin-top:1rem">Trabajo en equipo de 3 personas.</p>
+
+@code {
+    private static readonly (string, string)[] Glosario =
+    [
+        ("OB1 … OB7", "Objetivos de negocio del tablero, cada uno con su meta propuesta para 2023."),
+        ("H1 … H7", "Hallazgos: lo que encontramos en los datos y qué hacer con eso."),
+        ("UEN", "Unidad estratégica de negocio: la línea a la que pertenece cada venta (piedra natural, piedra sintética, obras…)."),
+        ("Venta neta", "Lo facturado menos devoluciones, sin las facturas anuladas."),
+        ("Venta real", "La venta llevada a pesos de diciembre de 2022 con el IPC, para quitar el efecto de la inflación."),
+        ("Ticket promedio", "Venta promedio por factura."),
+        ("Nota crédito", "Documento que reversa total o parcialmente una factura."),
+        ("m²", "Metros cuadrados: la unidad en que se vende la piedra."),
+        ("Pareto (80/20)", "Cuántos clientes hacen el 80 % de la venta."),
+        ("pp", "Puntos porcentuales: la resta entre dos porcentajes."),
+        ("Estrato 4-6", "Niveles socioeconómicos medio-alto y alto en Colombia."),
+        ("DANE", "Departamento Administrativo Nacional de Estadística de Colombia."),
+        ("IPC", "Índice de Precios al Consumidor: mide la inflación."),
+        ("TRM", "Tasa Representativa del Mercado: el precio oficial del dólar en Colombia."),
+        ("ELIC", "Estadísticas de Licencias de Construcción del DANE."),
+        ("ECG", "Estadísticas de Cemento Gris del DANE (despachos por departamento)."),
+        ("ICOCED", "Índice de Costos de la Construcción de Edificaciones del DANE."),
+        ("Properati", "Portal de avisos inmobiliarios; su dataset público de Colombia está en Kaggle."),
+        ("ETL", "Extraer, transformar y cargar: el proceso que limpia y une los datos."),
+        ("Airflow · DAG", "Airflow orquesta el pipeline; un DAG es un flujo de tareas programado."),
+        ("Asset", "Aviso de Airflow de que un dato cambió; dispara los flujos que dependen de él."),
+        ("DuckDB", "Base de datos analítica que vive en un solo archivo."),
+        ("DAX", "Lenguaje de fórmulas de Power BI con el que se calculan las medidas."),
+        ("Blazor", "Framework de Microsoft para hacer páginas web en C#; aquí corre en el navegador (WebAssembly)."),
+    ];
+}

@@ -20,7 +20,7 @@ else
     <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Radar de demanda de acabados · Cartagena"
                 Pregunta="¿Viene más o menos trabajo de acabados en los próximos meses?">
         Una sala de piedra vende cuando las obras llegan a acabados. Este índice combina datos públicos que se mueven antes:
-        licencias de construcción y despachos de cemento (DANE), el dólar (TRM) y el costo de construir (ICOCED).
+        licencias de construcción y despachos de cemento (DANE, Departamento Administrativo Nacional de Estadística), el dólar (TRM, Tasa Representativa del Mercado) y el costo de construir (ICOCED, Índice de Costos de la Construcción de Edificaciones).
         Airflow lo recalcula solo cuando una fuente publica un mes nuevo.
     </Encabezado>
 
@@ -76,7 +76,7 @@ else
     </div>
 
     <h2>Las señales, una por una</h2>
-    <LineChart Titulo="m² de vivienda estrato 4-6 licenciados en Cartagena" Subtitulo="Promedio móvil de 3 meses · DANE, Estadísticas de Licencias de Construcción" Etiquetas="etiquetas" Alto="240"
+    <LineChart Titulo="m² de vivienda estrato 4-6 (niveles socioeconómicos medio-alto y alto) licenciados en Cartagena" Subtitulo="Promedio móvil de 3 meses · DANE, Estadísticas de Licencias de Construcción" Etiquetas="etiquetas" Alto="240"
                Formatear="v => Num(v)" Series="@([new Serie("m² licenciados", "var(--serie-2)", Media3(r.Meses.Select(m => m.M2Estrato46)))])" />
     <LineChart Titulo="Despachos de cemento gris a Bolívar" Subtitulo="Toneladas, promedio móvil de 3 meses · DANE, Estadísticas de Cemento Gris" Etiquetas="etiquetas" Alto="240"
                Formatear="v => Num(v)" Series="@([new Serie("Toneladas", "var(--serie-2)", Media3(r.Meses.Select(m => m.Cemento)))])" />
