@@ -7,7 +7,7 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 | | |
 |---|---|
 | **Demo web** | Visor en Blazor WebAssembly: 10 páginas, gráficos SVG propios, modo oscuro y celular · `web/` |
-| **Tablero** | Power BI de 9 páginas sobre el mismo modelo (la copia anonimizada `.pbip` se agrega en `powerbi/`) |
+| **Tablero** | Power BI de 9 páginas sobre el mismo modelo estrella, en formato `.pbip` · `powerbi/` |
 | **Pipeline** | Python + pandas orquestado con Apache Airflow 3 · `etl/`, `airflow/` |
 | **Radar en vivo** | 6 fuentes públicas (DANE, datos.gov.co, festivos) en DuckDB, DAGs por fuente conectados con *Assets* · `etl/fuentes/`, `etl/radar.py` |
 | **Calidad** | 19 chequeos del modelo + 5 del radar, 13 pruebas con pytest, CI en GitHub Actions |
@@ -38,6 +38,16 @@ El director comercial tenía un Excel con 11.192 líneas de facturación y ningu
 - **H7.** Una sola factura mal digitada explica el 97,2 % del valor anulado del año.
 
 Los porcentajes son los reales: la anonimización no los altera.
+
+### Tablero en Power BI
+
+Nueve páginas, una por objetivo de negocio, con segmentadores comunes, meta mensual ajustable y navegación por botones. Mismo sistema visual que el visor web.
+
+![Resumen del negocio](docs/img/powerbi_resumen.jpg)
+
+| Mercado inmobiliario | Precios reales |
+|---|---|
+| ![Mercado](docs/img/powerbi_mercado.jpg) | ![Precios reales](docs/img/powerbi_precios.jpg) |
 
 ## Radar de demanda (datos públicos, en vivo)
 
@@ -173,7 +183,7 @@ cd web
 dotnet run                    # o: dotnet publish -c Release y servir wwwroot
 ```
 
-**Power BI** (cuando esté la copia anonimizada en `powerbi/`). Abrir `powerbi/Veta.pbip` con Power BI Desktop y, si pide la carpeta de datos, apuntar el parámetro `CarpetaDatos` a `data/modelo`.
+**Power BI.** Ejecutar `powershell -ExecutionPolicy Bypass -File powerbi\configurar.ps1` (apunta el parámetro `CarpetaDatos` a `data/modelo` de tu clon), abrir `powerbi/Veta.pbip` con Power BI Desktop y pulsar *Actualizar*.
 
 ## Estructura
 
@@ -185,7 +195,7 @@ etl/fuentes/     lectores de DANE (ELIC, ECG, ICOCED, IPC), TRM y calendario
 etl/almacen.py   DuckDB con upsert y bitácora de cargas; etl/radar.py índice adelantado
 airflow/         5 DAGs, Assets, Dockerfile y docker-compose
 web/             visor Blazor WebAssembly (gráficos SVG propios, sin librerías)
-powerbi/         informe y modelo semántico en formato PBIP (en preparación)
+powerbi/         informe y modelo semántico en formato PBIP
 tests/           pruebas de reglas de negocio y privacidad
 docs/img/        capturas
 ```

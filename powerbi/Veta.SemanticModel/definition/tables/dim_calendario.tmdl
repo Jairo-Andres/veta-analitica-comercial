@@ -1,0 +1,110 @@
+table dim_calendario
+	lineageTag: 3b524c79-3a1e-4a70-b18b-62bf4c1186db
+
+	column Id_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 138615f6-dd4d-49fa-b8a8-6ed4099534b2
+		summarizeBy: none
+		sourceColumn: Id_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indice_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: f455cd0b-0459-4137-96d2-78762c87b1e3
+		summarizeBy: none
+		sourceColumn: Indice_Mes
+
+		annotation SummarizationSetBy = User
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59bbf297-1b0c-4d41-8c26-822e00346931
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		variation Variación
+			isDefault
+			relationship: 1b903d79-91e3-497b-950f-430c2d1a5152
+			defaultHierarchy: LocalDateTable_1537c4b3-a8a4-4bd0-a20c-7f8e1dfa259c.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 2316f140-17a8-4a7f-be64-4b2b39629bca
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = User
+
+	column Mes_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: c7b9496b-7b8a-4bae-9db2-2374bffb2aad
+		summarizeBy: none
+		sourceColumn: Mes_Num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: 02edae03-caf4-461a-97ce-7c1c5ae73667
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: Mes_Num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: f94491e4-5147-44a0-8d20-cfdd2dfeed7a
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: string
+		lineageTag: 7468c478-6583-4c98-9d9d-660f4194a968
+		summarizeBy: none
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				// ===== Consulta: dim_calendario  (36 filas, 8 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_calendario.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Mes", Int64.Type},
+				        {"Indice_Mes", Int64.Type},
+				        {"Fecha_Mes", type date},
+				        {"Anio", Int64.Type},
+				        {"Mes_Num", Int64.Type},
+				        {"Mes", type text},
+				        {"Trimestre", type text},
+				        {"Semestre", type text}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

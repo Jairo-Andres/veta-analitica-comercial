@@ -1,0 +1,58 @@
+table dim_zona_barrio
+	lineageTag: e6fb4e2c-b0e2-4139-8706-f60002da33cd
+
+	column Id_Zona_Barrio
+		dataType: string
+		lineageTag: 60ffdf75-a925-4187-8e62-ac72b6614477
+		summarizeBy: none
+		sourceColumn: Id_Zona_Barrio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 22a2ca39-41c7-47aa-907d-01d3ab79fa24
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barrio
+		dataType: string
+		lineageTag: 2eb84d66-f633-4f3c-8577-d180c6ee3d88
+		summarizeBy: none
+		sourceColumn: Barrio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avisos
+		dataType: int64
+		formatString: 0
+		lineageTag: d6bb4747-ae7e-46dd-8ce8-120f668f7e3f
+		summarizeBy: none
+		sourceColumn: Avisos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_zona_barrio = m
+		mode: import
+		source =
+				// ===== Consulta: dim_zona_barrio  (77 filas, 4 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_zona_barrio.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Zona_Barrio", type text},
+				        {"Zona", type text},
+				        {"Barrio", type text},
+				        {"Avisos", Int64.Type}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

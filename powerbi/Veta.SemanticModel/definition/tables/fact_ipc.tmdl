@@ -1,0 +1,95 @@
+table fact_ipc
+	lineageTag: 5b7bfc38-ad22-4ca3-aa69-0bd67cd995bf
+
+	column Id_Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b4a3e9c-f7fe-46ea-8288-9f095fc88055
+		summarizeBy: none
+		sourceColumn: Id_Mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IPC_Total_Indice
+		dataType: double
+		lineageTag: 163478c1-65e6-4eee-9ab6-59440e4c410c
+		summarizeBy: sum
+		sourceColumn: IPC_Total_Indice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IPC_Var_Mensual_pct
+		dataType: double
+		lineageTag: 203ef3ce-8d59-4f90-bbbd-0a0dbda420c4
+		summarizeBy: sum
+		sourceColumn: IPC_Var_Mensual_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IPC_Var_Anual_pct
+		dataType: double
+		lineageTag: c2d68bdd-85b3-4699-8259-c917d0fddcfd
+		summarizeBy: sum
+		sourceColumn: IPC_Var_Anual_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IPC_Vivienda_Indice
+		dataType: double
+		isHidden
+		lineageTag: 6dcde14b-b132-4d99-ae38-000a709df076
+		summarizeBy: sum
+		sourceColumn: IPC_Vivienda_Indice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ICOCED_Indice
+		dataType: double
+		isHidden
+		lineageTag: 9a056355-a90d-4c98-adbf-607258ed8017
+		summarizeBy: sum
+		sourceColumn: ICOCED_Indice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_ipc = m
+		mode: import
+		source =
+				// ===== Consulta: fact_ipc  (36 filas, 6 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "fact_ipc.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Mes", Int64.Type},
+				        {"IPC_Total_Indice", type number},
+				        {"IPC_Var_Mensual_pct", type number},
+				        {"IPC_Var_Anual_pct", type number},
+				        {"IPC_Vivienda_Indice", type number},
+				        {"ICOCED_Indice", type number}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

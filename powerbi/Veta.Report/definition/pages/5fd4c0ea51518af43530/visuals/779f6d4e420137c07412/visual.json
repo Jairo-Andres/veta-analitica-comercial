@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "779f6d4e420137c07412",
+  "position": {
+    "x": 209.11854103343467,
+    "y": 10.699088145896656,
+    "z": 1000,
+    "height": 105.04559270516718,
+    "width": 191.61094224924014,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_calendario"
+                    }
+                  },
+                  "Property": "Anio"
+                }
+              },
+              "queryRef": "dim_calendario.Anio",
+              "nativeQueryRef": "Anio"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_oferta_inmuebles"
+                        }
+                      },
+                      "Property": "Id_Aviso"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "fact_oferta_inmuebles.Id_Aviso",
+              "nativeQueryRef": "Recuento de Id_Aviso"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

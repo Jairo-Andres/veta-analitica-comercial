@@ -1,0 +1,244 @@
+table fact_ventas
+	lineageTag: 92f4d5e6-5a01-4718-a1ec-a6925cf054a7
+
+	column Id_Linea
+		dataType: int64
+		formatString: 0
+		lineageTag: acc39ff2-3585-42a2-ad05-1502e7c5a206
+		summarizeBy: sum
+		sourceColumn: Id_Linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumeroDocumento
+		dataType: string
+		lineageTag: 0783e78c-4bf1-4dc2-b5ce-333169e9e7c7
+		summarizeBy: none
+		sourceColumn: NumeroDocumento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Documento
+		dataType: string
+		lineageTag: f1c8b767-ea2d-4724-9c46-04da96009657
+		summarizeBy: none
+		sourceColumn: Tipo_Documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha_Dcto
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a1cac54-7808-4a9a-8e27-2f51a971590b
+		summarizeBy: none
+		sourceColumn: Fecha_Dcto
+
+		variation Variación
+			isDefault
+			relationship: daa6aa6b-de37-469d-a670-3362683023ae
+			defaultHierarchy: LocalDateTable_19e35f7a-d077-44ee-bc94-bc65a17d48f2.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Id_Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 876a22fb-f84b-4379-b618-89aea42734d9
+		summarizeBy: none
+		sourceColumn: Id_Mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Vendedor
+		dataType: string
+		isHidden
+		lineageTag: 0f560cd7-fead-4da1-8997-f7d28b435679
+		summarizeBy: none
+		sourceColumn: Id_Vendedor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Cliente
+		dataType: string
+		isHidden
+		lineageTag: 9d7309c1-b379-4a4c-a339-e287e4aee6da
+		summarizeBy: none
+		sourceColumn: Id_Cliente
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo_UEN
+		dataType: string
+		isHidden
+		lineageTag: ebfc9747-38e4-4d70-ad02-70a07e8ecf81
+		summarizeBy: none
+		sourceColumn: Codigo_UEN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		isHidden
+		lineageTag: 1a3f8c57-b874-4140-9515-4f8aa4536752
+		summarizeBy: none
+		sourceColumn: Producto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Municipio
+		dataType: string
+		isHidden
+		lineageTag: caac2bd6-9930-4703-8331-6f6dc43b97e4
+		summarizeBy: none
+		sourceColumn: Id_Municipio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Und_Venta
+		dataType: string
+		lineageTag: f041d57a-151e-4258-aae8-6161d6ae7dd8
+		summarizeBy: none
+		sourceColumn: Und_Venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: double
+		lineageTag: e690b0e3-a9de-4924-a423-ac7e43855492
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Vlr_Venta
+		dataType: double
+		lineageTag: ea626482-524f-4266-8d77-54cd427d8c14
+		summarizeBy: sum
+		sourceColumn: Vlr_Venta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Prod
+		dataType: double
+		lineageTag: 1d23cb56-6839-46b6-affd-3b6e2619af8b
+		summarizeBy: sum
+		sourceColumn: Total_Prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Venta_Bruta
+		dataType: double
+		lineageTag: f457e02d-e779-49f2-ad65-6a6d0badcc2b
+		summarizeBy: sum
+		sourceColumn: Venta_Bruta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Venta_Neta
+		dataType: double
+		lineageTag: 137bde93-49b0-4b98-8626-7df69d1ae590
+		summarizeBy: sum
+		sourceColumn: Venta_Neta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column M2_Vendidos
+		dataType: double
+		lineageTag: 1119bb66-e99f-4c29-b4d0-331253d7532c
+		summarizeBy: sum
+		sourceColumn: M2_Vendidos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Linea_Anulada
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73e4fd8f-9b46-43b9-bc4c-fbf741a128fd
+		summarizeBy: none
+		sourceColumn: Linea_Anulada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Es_Devolucion
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2b45f248-6a89-4930-92b7-35c0f10507b3
+		summarizeBy: none
+		sourceColumn: Es_Devolucion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Es_No_Operacional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f6343d5e-cde0-4b3f-a956-02d09d26c25a
+		summarizeBy: none
+		sourceColumn: Es_No_Operacional
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ventas = m
+		mode: import
+		source =
+				// ===== Consulta: fact_ventas  (11,192 filas, 20 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "fact_ventas.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Linea", Int64.Type},
+				        {"NumeroDocumento", type text},
+				        {"Tipo_Documento", type text},
+				        {"Fecha_Dcto", type date},
+				        {"Id_Mes", Int64.Type},
+				        {"Id_Vendedor", type text},
+				        {"Id_Cliente", type text},
+				        {"Codigo_UEN", type text},
+				        {"Producto", type text},
+				        {"Id_Municipio", type text},
+				        {"Und_Venta", type text},
+				        {"Cantidad", type number},
+				        {"Vlr_Venta", type number},
+				        {"Total_Prod", type number},
+				        {"Venta_Bruta", type number},
+				        {"Venta_Neta", type number},
+				        {"M2_Vendidos", type number},
+				        {"Linea_Anulada", type logical},
+				        {"Es_Devolucion", type logical},
+				        {"Es_No_Operacional", type logical}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

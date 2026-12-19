@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "892eef8ac16ca5b6c626",
+  "position": {
+    "x": 400.7294832826748,
+    "y": 10.699088145896656,
+    "z": 2000,
+    "height": 261.6413373860182,
+    "width": 426.0182370820669,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_uen"
+                    }
+                  },
+                  "Property": "Nombre_UEN"
+                }
+              },
+              "queryRef": "dim_uen.Nombre_UEN",
+              "nativeQueryRef": "Nombre_UEN"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_ventas"
+                        }
+                      },
+                      "Property": "Venta_Neta"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_ventas.Venta_Neta)",
+              "nativeQueryRef": "Suma de Venta_Neta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

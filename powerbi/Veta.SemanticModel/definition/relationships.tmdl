@@ -1,0 +1,70 @@
+relationship daa6aa6b-de37-469d-a670-3362683023ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ventas.Fecha_Dcto
+	toColumn: LocalDateTable_19e35f7a-d077-44ee-bc94-bc65a17d48f2.Date
+
+relationship cf5d3c0a-f4d4-4598-8c17-073898a0e68c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_oferta_inmuebles.Fecha_Publicacion
+	toColumn: LocalDateTable_232a8ba4-f200-4288-ab7b-4af6bf4f4f71.Date
+
+relationship 3bc0e1aa-23d2-4ab1-b751-b10ec9b47c41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_oferta_inmuebles.Fecha_Cierre
+	toColumn: LocalDateTable_2cdfcb93-31aa-4442-9f4f-d39b969d46b2.Date
+
+relationship 1b903d79-91e3-497b-950f-430c2d1a5152
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_calendario.Fecha_Mes
+	toColumn: LocalDateTable_1537c4b3-a8a4-4bd0-a20c-7f8e1dfa259c.Date
+
+relationship 228af1e6-9537-449b-b446-e82b180243a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_cliente.Primera_Compra
+	toColumn: LocalDateTable_7f5ef863-d5bc-4836-9058-addb9c923d9c.Date
+
+relationship 39a29199-b989-4b01-987e-c700655a6628
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_cliente.Ultima_Compra
+	toColumn: LocalDateTable_88a2bf67-e56c-43f3-801e-0a1752ae8a92.Date
+
+relationship AutoDetected_bd439a36-8e91-47d2-b3dc-5252b7a16f2a
+	fromColumn: fact_ventas.Id_Vendedor
+	toColumn: dim_vendedor.Id_Vendedor
+
+relationship AutoDetected_0125caa0-cfb9-46f5-8912-cb488f204fbc
+	fromColumn: fact_ventas.Id_Cliente
+	toColumn: dim_cliente.Id_Cliente
+
+relationship AutoDetected_867cb03d-2679-4c20-9365-8639b2c83d48
+	fromColumn: fact_ventas.Codigo_UEN
+	toColumn: dim_uen.Codigo_UEN
+
+relationship AutoDetected_df781e0a-0d49-417d-85d4-d63924baba7d
+	fromColumn: fact_ventas.Producto
+	toColumn: dim_producto.Producto
+
+relationship AutoDetected_8e4aaaae-cecf-43d3-907f-73ec5b1d972f
+	fromColumn: fact_ventas.Id_Municipio
+	toColumn: dim_geografia.Id_Municipio
+
+relationship AutoDetected_66b5bde1-15b7-41cf-9864-c5edd4847353
+	fromColumn: fact_oferta_inmuebles.Id_Municipio
+	toColumn: dim_geografia.Id_Municipio
+
+relationship AutoDetected_073adbfa-0ef3-4678-a67d-297344f4be51
+	fromColumn: fact_oferta_inmuebles.Id_Zona_Barrio
+	toColumn: dim_zona_barrio.Id_Zona_Barrio
+
+relationship b46dc7eb-1c21-3ccc-d6b0-6eb13fa1b72d
+	fromColumn: fact_ipc.Id_Mes
+	toColumn: dim_calendario.Id_Mes
+
+relationship 64a8829f-a04a-2a63-6762-85f5ed6b9724
+	fromColumn: fact_ventas.Id_Mes
+	toColumn: dim_calendario.Id_Mes
+
+relationship 3bb66fba-4dda-08c9-21d5-f519418602b3
+	fromColumn: fact_oferta_inmuebles.Id_Mes
+	toColumn: dim_calendario.Id_Mes
+

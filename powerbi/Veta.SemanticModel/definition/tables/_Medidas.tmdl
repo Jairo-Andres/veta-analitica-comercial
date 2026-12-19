@@ -1,0 +1,319 @@
+table _Medidas
+	lineageTag: 70905089-1a66-492c-a154-cc45ffcd08e7
+
+	measure 'Venta Neta' = SUM ( fact_ventas[Venta_Neta] )
+		formatString: \$#,0
+		lineageTag: ff28e3de-1861-429d-be59-68dac48af5d1
+
+	measure 'Venta Bruta' = SUM ( fact_ventas[Venta_Bruta] )
+		formatString: \$#,0
+		lineageTag: c8099f4f-505b-4909-943f-8ea8bea284e0
+
+	measure 'm2 Vendidos' = SUM ( fact_ventas[M2_Vendidos] )
+		lineageTag: b267c5ce-ae98-451b-8d66-7ac073a6f5d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'N Facturas' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_ventas[NumeroDocumento] ),
+			    fact_ventas[Tipo_Documento] = "Factura",
+			    fact_ventas[Linea_Anulada] = FALSE ()
+			)
+		formatString: 0
+		lineageTag: 26e31a67-5533-4346-8382-8fb74e1d65a0
+
+	measure 'Venta Mes Anterior' =
+			
+			VAR idx = MAX ( dim_calendario[Indice_Mes] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_calendario[Id_Mes] ),
+			        CALCULATE ( [Venta Neta], REMOVEFILTERS ( dim_calendario ), dim_calendario[Indice_Mes] = idx - 1 )
+			    )
+		formatString: \$#,0
+		lineageTag: 1b76429e-f9a2-489f-9f63-a7b33b9176a3
+
+	measure 'Var % Mes' = DIVIDE ( [Venta Neta] - [Venta Mes Anterior], [Venta Mes Anterior] )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7f493c30-8b9c-4fa7-a20f-3e7810268926
+
+	measure 'Ticket Promedio' =
+			
+			DIVIDE (
+			    CALCULATE ( [Venta Neta], fact_ventas[Tipo_Documento] = "Factura" ),
+			    [N Facturas]
+			)
+		formatString: \$#,0
+		lineageTag: f05030b0-2860-4433-9f2c-7ef8898194ee
+
+	measure 'Meses con Venta' =
+			
+			COUNTROWS ( FILTER ( VALUES ( dim_calendario[Id_Mes] ), [Venta Neta] <> 0 ) )
+		formatString: 0
+		lineageTag: 67761592-b675-410e-9f66-769eebb99e35
+
+	measure 'Meta Periodo' = [Valor Meta Mensual] * [Meses con Venta]
+		formatString: \$#,0
+		lineageTag: 898978d1-9d86-4906-8067-37e616890790
+
+	measure 'Cumplimiento Meta %' = DIVIDE ( [Venta Neta], [Meta Periodo] )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 17c45cd5-9141-4508-abd4-d5a6fc46b2fc
+
+	measure 'Venta Neta Acumulada' =
+			
+			VAR idx = MAX ( dim_calendario[Indice_Mes] )
+			VAR anio = MAX ( dim_calendario[Anio] )
+			RETURN
+			    CALCULATE (
+			        [Venta Neta],
+			        REMOVEFILTERS ( dim_calendario ),
+			        dim_calendario[Anio] = anio,
+			        dim_calendario[Indice_Mes] <= idx
+			    )
+		formatString: \$#,0
+		lineageTag: fcaa202b-94fc-4f96-b8cb-fa6c84d3e4c8
+
+	measure 'Participación UEN %' =
+			
+			DIVIDE ( [Venta Neta], CALCULATE ( [Venta Neta], REMOVEFILTERS ( dim_uen ) ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: b31f99ec-6a75-48a5-bcf8-1ad3f7506dc8
+
+	measure 'Precio por m2' =
+			
+			DIVIDE ( CALCULATE ( [Venta Neta], fact_ventas[Und_Venta] = "M2" ), [m2 Vendidos] )
+		formatString: \$#,0
+		lineageTag: 97c85831-5636-43e2-b4b3-132714513fb3
+
+	measure 'Concentración Top 3 Asesores %' =
+			
+			VAR top3 = TOPN ( 3, ALLSELECTED ( dim_vendedor[Id_Vendedor] ), [Venta Neta] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Venta Neta], top3 ),
+			        CALCULATE ( [Venta Neta], ALLSELECTED ( dim_vendedor[Id_Vendedor] ) )
+			    )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 58960852-f951-4b53-b54f-44e676e96446
+
+	measure 'Base Comisión' =
+			
+			CALCULATE (
+			    [Venta Neta],
+			    fact_ventas[Es_No_Operacional] = FALSE (),
+			    dim_vendedor[Activo_Comisiona] = TRUE ()
+			)
+		formatString: \$#,0
+		lineageTag: 575214c3-ac80-4b71-99bd-18ba09008b62
+
+	measure 'Clientes Activos' =
+			
+			CALCULATE ( DISTINCTCOUNT ( fact_ventas[Id_Cliente] ), fact_ventas[Linea_Anulada] = FALSE () )
+		formatString: 0
+		lineageTag: 41c86162-4f9f-4576-849d-bc5a6e6d50df
+
+	measure 'Clientes Nuevos' =
+			
+			VAR ini = MIN ( dim_calendario[Fecha_Mes] )
+			VAR fin = EOMONTH ( MAX ( dim_calendario[Fecha_Mes] ), 0 )
+			RETURN
+			    CALCULATE (
+			        [Clientes Activos],
+			        FILTER ( dim_cliente, dim_cliente[Primera_Compra] >= ini && dim_cliente[Primera_Compra] <= fin )
+			    )
+		formatString: 0
+		lineageTag: 2ef605db-bc6c-4f2c-93a4-d01a3f030605
+
+	measure 'Participación Segmento %' =
+			
+			DIVIDE ( [Venta Neta], CALCULATE ( [Venta Neta], REMOVEFILTERS ( dim_cliente[Segmento_Cliente] ) ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 5812aa9f-e1e7-4ee5-b18b-dc5cffc01f88
+
+	measure 'Clientes 80% Venta' =
+			
+			VAR t = ADDCOLUMNS ( VALUES ( dim_cliente[Id_Cliente] ), "@v", [Venta Neta] )
+			VAR total = SUMX ( t, [@v] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            t,
+			            VAR v = [@v]
+			            RETURN SUMX ( FILTER ( t, [@v] >= v ), [@v] ) - v < 0.8 * total
+			        )
+			    )
+		formatString: 0
+		lineageTag: 018fcf29-e525-4130-904b-2fe37592a8d8
+
+	measure '% Acumulado Clientes' =
+			
+			VAR v = [Venta Neta]
+			VAR t = ADDCOLUMNS ( ALLSELECTED ( dim_cliente[Id_Cliente] ), "@v", [Venta Neta] )
+			RETURN DIVIDE ( SUMX ( FILTER ( t, [@v] >= v ), [@v] ), SUMX ( t, [@v] ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 13a03534-358b-479e-b2a4-ea4f479b28f8
+
+	measure Avisos = COUNTROWS ( fact_oferta_inmuebles )
+		formatString: 0
+		lineageTag: b2e42545-761d-4501-bd6d-8974ad5e709b
+
+	measure '% Proyectos Nuevos' =
+			
+			DIVIDE ( CALCULATE ( [Avisos], fact_oferta_inmuebles[Es_Proyecto_Nuevo] = TRUE () ), [Avisos] )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b36021f7-3bad-460f-bfb5-53c8a5e3023d
+
+	measure 'Avisos Promedio Mes' =
+			
+			AVERAGEX ( FILTER ( VALUES ( dim_calendario[Id_Mes] ), [Avisos] > 0 ), [Avisos] )
+		lineageTag: 5002afa6-2110-4369-a298-510cd0f6909c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice Avisos' =
+			
+			DIVIDE ( [Avisos Promedio Mes], CALCULATE ( [Avisos Promedio Mes], REMOVEFILTERS ( dim_calendario ) ) ) * 100
+		lineageTag: feed34c4-28b5-4d2c-837c-e5cbaa16dac7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice Ventas' =
+			
+			DIVIDE ( [Venta Promedio Mes], CALCULATE ( [Venta Promedio Mes], REMOVEFILTERS ( dim_calendario ) ) ) * 100
+		lineageTag: 09e1ad42-b9c3-4e28-93bd-38deb7be05b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Venta Promedio Mes' =
+			
+			AVERAGEX ( FILTER ( VALUES ( dim_calendario[Id_Mes] ), [Venta Neta] <> 0 ), [Venta Neta] )
+		formatString: \$#,0
+		lineageTag: d60e5edd-a3be-4ddf-9fe6-fedb45be846f
+
+	measure 'Venta Real' =
+			
+			VAR base =
+			    CALCULATE ( MAX ( fact_ipc[IPC_Total_Indice] ), REMOVEFILTERS ( dim_calendario ), dim_calendario[Id_Mes] = 202212 )
+			RETURN
+			    SUMX (
+			        VALUES ( dim_calendario[Id_Mes] ),
+			        [Venta Neta] * DIVIDE ( base, CALCULATE ( MAX ( fact_ipc[IPC_Total_Indice] ) ) )
+			    )
+		formatString: \$#,0
+		lineageTag: de4faa5a-74aa-407d-86ad-d52b7bfc0ac4
+
+	measure 'Precio m2 Inmueble' =
+			
+			CALCULATE ( MEDIAN ( fact_oferta_inmuebles[Precio_m2] ), fact_oferta_inmuebles[Operacion] = "Venta" )
+		formatString: \$#,0
+		lineageTag: 732f70c0-8142-446e-a7f8-151b9ecab3c5
+
+	measure 'Precio m2 Inmueble 2022' =
+			
+			CALCULATE ( MEDIAN ( fact_oferta_inmuebles[Precio_m2_2022] ), fact_oferta_inmuebles[Operacion] = "Venta" )
+		formatString: \$#,0
+		lineageTag: 9247e875-a5aa-4bd3-b406-45a8f01d6d28
+
+	measure 'Precio m2 Piedra' =
+			
+			CALCULATE ( [Precio por m2], dim_uen[Codigo_UEN] IN { "PNAT", "PART" }, REMOVEFILTERS ( dim_calendario ) )
+		formatString: \$#,0
+		lineageTag: 494398b6-9574-4cc2-b752-365298d9bc3f
+
+	measure 'Peso Piedra en m2 %' =
+			
+			DIVIDE ( [Precio m2 Piedra], CALCULATE ( [Precio m2 Inmueble 2022], REMOVEFILTERS ( dim_calendario ) ) )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d7f8537a-6313-4708-b7bc-8f2091371b22
+
+	measure 'Tasa Anulación' =
+			
+			CALCULATE (
+			    DIVIDE ( CALCULATE ( COUNTROWS ( fact_ventas ), fact_ventas[Linea_Anulada] = TRUE () ), COUNTROWS ( fact_ventas ) ),
+			    fact_ventas[Tipo_Documento] = "Factura"
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: a3548d2e-a853-4399-9c82-0f5ec7b2ba1e
+
+	measure 'Tasa Anulación Valor' =
+			
+			DIVIDE (
+			    CALCULATE ( SUM ( fact_ventas[Total_Prod] ), fact_ventas[Tipo_Documento] = "Factura", fact_ventas[Linea_Anulada] = TRUE () ),
+			    CALCULATE ( SUM ( fact_ventas[Total_Prod] ), fact_ventas[Tipo_Documento] = "Factura", fact_ventas[Total_Prod] > 0 )
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 855be315-f648-42c7-b825-2c616c312ec1
+
+	measure 'Tasa Devolución' = DIVIDE ( -CALCULATE ( [Venta Neta], fact_ventas[Es_Devolucion] = TRUE () ), [Venta Bruta] )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 0332cc8a-089c-4bc8-bc9f-7169c127edce
+
+	measure '% No Operacional' = DIVIDE ( CALCULATE ( [Venta Neta], fact_ventas[Es_No_Operacional] = TRUE () ), [Venta Neta] )
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ff96e806-b140-4b2f-a5b0-7a8d05943f5b
+
+	measure 'Ticket Mediano' =
+			VAR docs =
+			    CALCULATETABLE (
+			        VALUES ( fact_ventas[NumeroDocumento] ),
+			        fact_ventas[Tipo_Documento] = "Factura",
+			        fact_ventas[Linea_Anulada] = FALSE ()
+			    )
+			RETURN
+			    MEDIANX ( FILTER ( docs, [Venta Neta] > 0 ), [Venta Neta] )
+		formatString: \$#,0
+		lineageTag: 27c217a4-563f-4ec6-af40-94151ce26cc6
+
+	measure '% Clientes Recurrentes' =
+			VAR c = FILTER ( VALUES ( fact_ventas[Id_Cliente] ), [Venta Neta] > 0 )
+			VAR rec =
+			    FILTER ( c, CALCULATE ( DISTINCTCOUNT ( fact_ventas[Id_Mes] ), fact_ventas[Venta_Neta] > 0 ) >= 2 )
+			RETURN
+			    DIVIDE ( COUNTROWS ( rec ), COUNTROWS ( c ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 505d0e26-481e-4021-858b-873341524d27
+
+	measure 'Precio m2 Real' =
+			VAR base =
+			    CALCULATE ( MAX ( fact_ipc[IPC_Total_Indice] ), REMOVEFILTERS ( dim_calendario ), dim_calendario[Id_Mes] = 202212 )
+			VAR ventaReal =
+			    SUMX (
+			        VALUES ( dim_calendario[Id_Mes] ),
+			        CALCULATE ( [Venta Neta], fact_ventas[Und_Venta] = "M2" )
+			            * DIVIDE ( base, CALCULATE ( MAX ( fact_ipc[IPC_Total_Indice] ) ) )
+			    )
+			RETURN
+			    DIVIDE ( ventaReal, [m2 Vendidos] )
+		formatString: \$#,0
+		lineageTag: a50ac2cc-76c0-4805-9ea7-466cfb08efa2
+
+	measure 'Color Top 3' = IF ( [Concentración Top 3 Asesores %] <= 0.85, "#0A7D1E", "#C0322F" )
+		lineageTag: 91a5d6b9-a2e4-4a4c-af77-df0cb40c44c4
+
+	measure 'Color Recurrentes' = IF ( [% Clientes Recurrentes] >= 0.55, "#0A7D1E", "#C0322F" )
+		lineageTag: a2bb81ed-5836-4a1a-bee8-dbe691d4b386
+
+	measure 'Color Anulación' = IF ( [Tasa Anulación] < 0.01, "#0A7D1E", "#C0322F" )
+		lineageTag: 0e80a72e-a00a-4750-99e9-bd7ce05096df
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Columna 1" = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna 1"})
+				in
+				  #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+	/// Tope del medidor de cumplimiento: 130 % de la meta del periodo
+	measure 'Escala Medidor' = [Meta Periodo] * 1.3
+		formatString: \$#,0
+		lineageTag: c87a5676-9c8d-4297-b500-593a6a61da38
+

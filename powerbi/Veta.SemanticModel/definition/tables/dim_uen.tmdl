@@ -1,0 +1,48 @@
+table dim_uen
+	lineageTag: cb60b827-6d38-485a-b9bb-76c0d348a78b
+
+	column Codigo_UEN
+		dataType: string
+		lineageTag: 128c4449-00aa-4e06-ac69-fd3a583677f1
+		summarizeBy: none
+		sourceColumn: Codigo_UEN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_UEN
+		dataType: string
+		lineageTag: fb73742c-ef1f-4e98-a2fd-1372b3887638
+		summarizeBy: none
+		sourceColumn: Nombre_UEN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_UEN
+		dataType: string
+		lineageTag: c13eefa1-111f-4583-83f2-475f830eb37b
+		summarizeBy: none
+		sourceColumn: Tipo_UEN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_uen = m
+		mode: import
+		source =
+				// ===== Consulta: dim_uen  (10 filas, 3 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_uen.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Codigo_UEN", type text},
+				        {"Nombre_UEN", type text},
+				        {"Tipo_UEN", type text}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

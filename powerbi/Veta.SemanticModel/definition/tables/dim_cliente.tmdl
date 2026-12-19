@@ -1,0 +1,83 @@
+table dim_cliente
+	lineageTag: 0a27a3b0-a7c6-427e-9061-118b73c01338
+
+	column Id_Cliente
+		dataType: string
+		lineageTag: 6b31560b-33ef-453d-9a98-8951d51d948d
+		summarizeBy: none
+		sourceColumn: Id_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento_Cliente
+		dataType: string
+		lineageTag: 78797f71-40ca-4b2e-b7ab-98746a3ef205
+		summarizeBy: none
+		sourceColumn: Segmento_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primera_Compra
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b6c29e0-a908-4099-8f67-7e3e5ab6578f
+		summarizeBy: none
+		sourceColumn: Primera_Compra
+
+		variation Variación
+			isDefault
+			relationship: 228af1e6-9537-449b-b446-e82b180243a9
+			defaultHierarchy: LocalDateTable_7f5ef863-d5bc-4836-9058-addb9c923d9c.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ultima_Compra
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7dd7f347-efb2-4de2-ba58-ee9301d070b1
+		summarizeBy: none
+		sourceColumn: Ultima_Compra
+
+		variation Variación
+			isDefault
+			relationship: 39a29199-b989-4b01-987e-c700655a6628
+			defaultHierarchy: LocalDateTable_88a2bf67-e56c-43f3-801e-0a1752ae8a92.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Documentos
+		dataType: int64
+		formatString: 0
+		lineageTag: 4973c7c8-3a24-46c1-a4dd-23193615fb1a
+		summarizeBy: sum
+		sourceColumn: Documentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cliente = m
+		mode: import
+		source =
+				// ===== Consulta: dim_cliente  (811 filas, 5 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_cliente.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Cliente", type text},
+				        {"Segmento_Cliente", type text},
+				        {"Primera_Compra", type date},
+				        {"Ultima_Compra", type date},
+				        {"Documentos", Int64.Type}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

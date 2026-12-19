@@ -1,0 +1,68 @@
+table dim_geografia
+	lineageTag: 359d1264-fcb3-487a-94aa-dd11f76ebbff
+
+	column Id_Municipio
+		dataType: string
+		lineageTag: f507378e-4d4d-484d-a2a3-58b09577770a
+		summarizeBy: none
+		sourceColumn: Id_Municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Municipio
+		dataType: string
+		lineageTag: 1e2a2cc4-6841-4169-a21e-8d701c910894
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento
+		dataType: string
+		lineageTag: 8ef9fce6-47ef-4d8f-a6e8-c65051073c6f
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cod_Departamento
+		dataType: string
+		lineageTag: 7cb168f9-73d3-4632-9d1a-222e3438e6e3
+		summarizeBy: none
+		sourceColumn: Cod_Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tiene_Sala_Propia
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2f3b5566-5bc8-4083-bf40-30110be7bfcc
+		summarizeBy: none
+		sourceColumn: Tiene_Sala_Propia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geografia = m
+		mode: import
+		source =
+				// ===== Consulta: dim_geografia  (11 filas, 5 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_geografia.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Municipio", type text},
+				        {"Municipio", type text},
+				        {"Departamento", type text},
+				        {"Cod_Departamento", type text},
+				        {"Tiene_Sala_Propia", type logical}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

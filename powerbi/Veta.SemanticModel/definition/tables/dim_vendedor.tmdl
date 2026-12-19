@@ -1,0 +1,70 @@
+table dim_vendedor
+	lineageTag: 8932b63d-8091-4e19-991c-1e02df916959
+
+	column Id_Vendedor
+		dataType: string
+		lineageTag: 22973013-b9b8-4fcd-9198-a9a05180bb19
+		summarizeBy: none
+		sourceColumn: Id_Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lineas
+		dataType: int64
+		formatString: 0
+		lineageTag: 963db8ff-2f0c-43a0-97b1-814a5b5860c1
+		summarizeBy: none
+		sourceColumn: Lineas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primer_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b9cfd83-ebd5-497a-854d-6785b7b6534a
+		summarizeBy: none
+		sourceColumn: Primer_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ultimo_Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 50db553a-2924-4107-a46a-1bdf01828492
+		summarizeBy: none
+		sourceColumn: Ultimo_Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Activo_Comisiona
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1137c19d-e694-4bf6-9a02-ff31341cd3ef
+		summarizeBy: none
+		sourceColumn: Activo_Comisiona
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendedor = m
+		mode: import
+		source =
+				// ===== Consulta: dim_vendedor  (15 filas, 5 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_vendedor.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Vendedor", type text},
+				        {"Lineas", Int64.Type},
+				        {"Primer_Mes", Int64.Type},
+				        {"Ultimo_Mes", Int64.Type},
+				        {"Activo_Comisiona", type logical}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

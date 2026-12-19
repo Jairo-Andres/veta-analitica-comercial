@@ -1,0 +1,26 @@
+table 'Meta Mensual'
+	lineageTag: d6293def-fe43-41de-9e80-b18aff75d236
+
+	measure 'Valor Meta Mensual' = SELECTEDVALUE('Meta Mensual'[Meta Mensual], 900000000)
+		formatString: 0
+		lineageTag: 9891edfc-4fb9-4462-872b-0d9e4c2ec242
+
+	column 'Meta Mensual'
+		formatString: 0
+		lineageTag: bdb049d7-ab3f-4dd4-98d1-af02780aae65
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Meta Mensual' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1300000000, 25000000)
+
+	annotation PBI_Id = 576f904168b64f3e8df0c754d6936b7b
+

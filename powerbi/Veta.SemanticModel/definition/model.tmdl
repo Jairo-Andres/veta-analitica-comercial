@@ -1,0 +1,37 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["CarpetaDatos","fact_ventas","fact_oferta_inmuebles","fact_ipc","dim_calendario","dim_geografia","dim_zona_barrio","dim_vendedor","dim_cliente","dim_uen","dim_producto","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_ventas
+ref table DateTableTemplate_7438c3a1-82e3-4ac5-bcb5-27993f108afa
+ref table LocalDateTable_19e35f7a-d077-44ee-bc94-bc65a17d48f2
+ref table fact_oferta_inmuebles
+ref table LocalDateTable_232a8ba4-f200-4288-ab7b-4af6bf4f4f71
+ref table LocalDateTable_2cdfcb93-31aa-4442-9f4f-d39b969d46b2
+ref table fact_ipc
+ref table dim_calendario
+ref table LocalDateTable_1537c4b3-a8a4-4bd0-a20c-7f8e1dfa259c
+ref table dim_geografia
+ref table dim_zona_barrio
+ref table dim_vendedor
+ref table dim_cliente
+ref table LocalDateTable_7f5ef863-d5bc-4836-9058-addb9c923d9c
+ref table LocalDateTable_88a2bf67-e56c-43f3-801e-0a1752ae8a92
+ref table dim_uen
+ref table dim_producto
+ref table _Medidas
+ref table 'Meta Mensual'
+
+ref cultureInfo es-ES
+

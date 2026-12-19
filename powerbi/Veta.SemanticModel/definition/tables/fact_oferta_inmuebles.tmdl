@@ -1,0 +1,327 @@
+table fact_oferta_inmuebles
+	lineageTag: bbde13b2-6ca1-4af7-8051-4764203402c5
+
+	column Id_Aviso
+		dataType: string
+		lineageTag: 12e87792-fbbe-482c-be03-fafd292277df
+		summarizeBy: none
+		sourceColumn: Id_Aviso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha_Publicacion
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 96e42572-592c-42dc-b794-2795fa32b954
+		summarizeBy: none
+		sourceColumn: Fecha_Publicacion
+
+		variation Variación
+			isDefault
+			relationship: cf5d3c0a-f4d4-4598-8c17-073898a0e68c
+			defaultHierarchy: LocalDateTable_232a8ba4-f200-4288-ab7b-4af6bf4f4f71.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Cierre
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a8db086-1b8e-48da-a38b-fa8aa61344ef
+		summarizeBy: none
+		sourceColumn: Fecha_Cierre
+
+		variation Variación
+			isDefault
+			relationship: 3bc0e1aa-23d2-4ab1-b751-b10ec9b47c41
+			defaultHierarchy: LocalDateTable_2cdfcb93-31aa-4442-9f4f-d39b969d46b2.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Id_Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed18b167-65d3-4c9a-afe3-59c142c7c6c6
+		summarizeBy: none
+		sourceColumn: Id_Mes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Municipio
+		dataType: string
+		isHidden
+		lineageTag: e3d606af-b920-44a5-97cb-5e0c59800afd
+		summarizeBy: none
+		sourceColumn: Id_Municipio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id_Zona_Barrio
+		dataType: string
+		isHidden
+		lineageTag: 72220b84-7fef-45c8-a6a1-a0451543f534
+		summarizeBy: none
+		sourceColumn: Id_Zona_Barrio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: c5a764fa-c7cb-4a7b-abbf-75046d47b48d
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barrio
+		dataType: string
+		lineageTag: eeebcda3-ca96-4961-a81e-b83e5e701109
+		summarizeBy: none
+		sourceColumn: Barrio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Urbana_Rural
+		dataType: string
+		lineageTag: efd85493-118e-485d-9495-5778ca8339e7
+		summarizeBy: none
+		sourceColumn: Area_Urbana_Rural
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Inmueble
+		dataType: string
+		lineageTag: 9c461ed8-2302-4ef7-b222-0a750dc889f0
+		summarizeBy: none
+		sourceColumn: Tipo_Inmueble
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operacion
+		dataType: string
+		lineageTag: af171e49-7c8e-4943-9596-3bd18ea22dca
+		summarizeBy: none
+		sourceColumn: Operacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ambientes
+		dataType: double
+		lineageTag: edcb7ce7-494e-428d-aa82-0f500426d344
+		summarizeBy: sum
+		sourceColumn: Ambientes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Habitaciones
+		dataType: double
+		lineageTag: 806e4e66-002b-4e86-b37f-429f0edfa862
+		summarizeBy: sum
+		sourceColumn: Habitaciones
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Banos
+		dataType: double
+		lineageTag: 6d453a3d-3f75-4e9b-a04c-2ec60611f7bd
+		summarizeBy: sum
+		sourceColumn: Banos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area_m2
+		dataType: double
+		lineageTag: e4ee0581-5c01-476b-9215-8746806714a3
+		summarizeBy: sum
+		sourceColumn: Area_m2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area_Fuente
+		dataType: string
+		lineageTag: c16e84fa-2d39-4575-bc4c-174e05bc27e2
+		summarizeBy: none
+		sourceColumn: Area_Fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Precio
+		dataType: double
+		lineageTag: 3366ea8b-5a04-49fb-8ec7-b4ff510e6d79
+		summarizeBy: sum
+		sourceColumn: Precio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Precio_m2
+		dataType: double
+		lineageTag: da0d2387-4341-4b61-9e25-732ff561d9e8
+		summarizeBy: sum
+		sourceColumn: Precio_m2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Precio_m2_2022
+		dataType: double
+		lineageTag: bf43f8b8-bb3f-467d-a76b-68e0a9a22d6d
+		summarizeBy: sum
+		sourceColumn: Precio_m2_2022
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Precio_Valido
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 675b661e-d713-4a85-beb9-d57e73c2e9cd
+		summarizeBy: none
+		sourceColumn: Precio_Valido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aviso_Abierto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1bf6057d-d8dd-4392-9a86-0df80be8b43d
+		summarizeBy: none
+		sourceColumn: Aviso_Abierto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias_Publicado
+		dataType: double
+		lineageTag: 82af3fdb-40d0-4e1d-b87c-334611eb0c0f
+		summarizeBy: sum
+		sourceColumn: Dias_Publicado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Es_Proyecto_Nuevo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2da42a49-682e-4d22-b25a-7f80a9dea653
+		summarizeBy: none
+		sourceColumn: Es_Proyecto_Nuevo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Menciona_Marmol_Granito
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1460f23-41a3-4825-9289-ded54dfb997f
+		summarizeBy: none
+		sourceColumn: Menciona_Marmol_Granito
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coordenada_Valida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1a562fe-aa64-4874-8a96-92493d409abd
+		summarizeBy: none
+		sourceColumn: Coordenada_Valida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geo_Inconsistente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71e625cc-1e8d-40d4-8371-f69c4618a97a
+		summarizeBy: none
+		sourceColumn: Geo_Inconsistente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitud
+		dataType: double
+		lineageTag: 06cc855a-775a-476b-9f5f-f8c0be853b3c
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: Latitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitud
+		dataType: double
+		lineageTag: 9dd4462b-7836-48bb-aedb-adc818064a16
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: Longitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_oferta_inmuebles = m
+		mode: import
+		source =
+				// ===== Consulta: fact_oferta_inmuebles  (10,990 filas, 28 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "fact_oferta_inmuebles.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Id_Aviso", type text},
+				        {"Fecha_Publicacion", type date},
+				        {"Fecha_Cierre", type date},
+				        {"Id_Mes", Int64.Type},
+				        {"Id_Municipio", type text},
+				        {"Id_Zona_Barrio", type text},
+				        {"Zona", type text},
+				        {"Barrio", type text},
+				        {"Area_Urbana_Rural", type text},
+				        {"Tipo_Inmueble", type text},
+				        {"Operacion", type text},
+				        {"Ambientes", type number},
+				        {"Habitaciones", type number},
+				        {"Banos", type number},
+				        {"Area_m2", type number},
+				        {"Area_Fuente", type text},
+				        {"Precio", type number},
+				        {"Precio_m2", type number},
+				        {"Precio_m2_2022", type number},
+				        {"Precio_Valido", type logical},
+				        {"Aviso_Abierto", type logical},
+				        {"Dias_Publicado", type number},
+				        {"Es_Proyecto_Nuevo", type logical},
+				        {"Menciona_Marmol_Granito", type logical},
+				        {"Coordenada_Valida", type logical},
+				        {"Geo_Inconsistente", type logical},
+				        {"Latitud", type number},
+				        {"Longitud", type number}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

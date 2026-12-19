@@ -1,0 +1,7 @@
+expression CarpetaDatos = "C:\ruta\al\repo\data\modelo\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5502f253-8f22-48fd-9f06-4b9051da12f3
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+

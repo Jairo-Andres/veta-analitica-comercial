@@ -1,0 +1,76 @@
+table dim_producto
+	lineageTag: 1d423e2d-2f7e-4a84-ab65-1be875cbab06
+
+	column Producto
+		dataType: string
+		lineageTag: 841064e9-fce0-427c-a406-c30c30f2fe34
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_Producto
+		dataType: string
+		lineageTag: 1e2b6571-c4f7-4585-b760-3044ab9e90af
+		summarizeBy: none
+		sourceColumn: Nombre_Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Und_Venta
+		dataType: string
+		lineageTag: 0b2119cb-6fd1-4bca-aad6-10b85a04642b
+		summarizeBy: none
+		sourceColumn: Und_Venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material_Linea
+		dataType: string
+		lineageTag: e199a1c7-35e1-48fe-8248-35cc858719b2
+		summarizeBy: none
+		sourceColumn: Material_Linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formato
+		dataType: string
+		lineageTag: 732b433e-199e-441b-85d2-8169066f6c73
+		summarizeBy: none
+		sourceColumn: Formato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Es_Servicio
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e14e6269-c0ea-4253-93e6-cb3e7ae7807b
+		summarizeBy: none
+		sourceColumn: Es_Servicio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_producto = m
+		mode: import
+		source =
+				// ===== Consulta: dim_producto  (645 filas, 6 columnas) =====
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dim_producto.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    // "en-US": los CSV usan punto decimal y fechas AAAA-MM-DD
+				    Tipos = Table.TransformColumnTypes(Encabezados, {
+				        {"Producto", type text},
+				        {"Nombre_Producto", type text},
+				        {"Und_Venta", type text},
+				        {"Material_Linea", type text},
+				        {"Formato", type text},
+				        {"Es_Servicio", type logical}
+				    }, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
