@@ -218,8 +218,8 @@ docs/img/        capturas
 
 ## Créditos y licencia
 
-Proyecto final de Visualización de Datos, Pontificia Universidad Javeriana, 2026-2. Trabajo en equipo de tres personas. Pipeline de Airflow, anonimización y visor web: Jairo Andrés Sierra.
+Parte del proyecto final de Visualización de Datos (Pontificia Universidad Javeriana, 2026-2), hecho en equipo de tres personas: el tablero original en Power BI, sus objetivos y la validación con usuarios. La extensión para este repositorio es de Jairo Andrés Sierra: anonimización, pipeline en Python con Airflow, radar de demanda con datos públicos, visor en Blazor y rediseño del Power BI.
 
-Fuentes públicas: DANE ([ELIC](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/licencias-de-construccion), [cemento gris](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/estadisticas-de-cemento-gris), [ICOCED](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-costos-de-la-construccion-de-edificaciones-icoced)), [TRM en datos.gov.co](https://www.datos.gov.co/d/32sa-8pi3), Properati Colombia (avisos 2020-2021, dataset público de Properati) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).
+Fuentes públicas: DANE ([ELIC](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/licencias-de-construccion), [cemento gris](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/estadisticas-de-cemento-gris), [ICOCED](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-costos-de-la-construccion-de-edificaciones-icoced)), [TRM en datos.gov.co](https://www.datos.gov.co/d/32sa-8pi3), Properati Colombia (avisos 2020-2021, [dataset *Colombian properties* en Kaggle](https://www.kaggle.com/datasets/lauramartinezortiz/colombian-properties)) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).
 
 Código bajo licencia [MIT](LICENSE); los datos tienen la nota de uso que está al final de ese archivo.
