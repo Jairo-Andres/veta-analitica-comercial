@@ -77,7 +77,7 @@ h1:focus { outline: none; }
     border-bottom: 1px solid var(--borde); }
 .marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--texto); }
 .logo { width: 30px; height: 30px; }
-.logo-fondo { fill: var(--serie-1); }
+.logo-fondo { }
 .logo-piedra { fill: #fff; opacity: .95; }
 .marca-texto { font-weight: 750; letter-spacing: .12em; font-size: 1.02rem; }
 .marca-texto small { font-weight: 500; letter-spacing: 0; color: var(--texto-2); margin-left: .45rem; font-size: .88rem; }
@@ -103,7 +103,7 @@ h1:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .punto-vivo { animation: none; } }
 
 main { padding: 1.75rem 2.25rem 3.5rem; width: 100%; max-width: 1560px; min-width: 0; justify-self: center; }
-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
+footer { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
     padding: 1.1rem 1.5rem; font-size: .8rem; color: var(--texto-3); border-top: 1px solid var(--borde); background: var(--superficie); }
 
 /* ---------- Encabezado de página (banda como en el Power BI) ---------- */
@@ -575,3 +575,96 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
 .pbi-ahora-pasos button:focus-visible { outline: 2px solid var(--serie-1); outline-offset: 2px; }
 @keyframes pbi-vivo { 50% { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .pbi-ahora-etiqueta i { animation: none; } }
+
+/* ---------- Pie de página y LinkedIn ---------- */
+footer { align-items: center; padding: 1.3rem 2.25rem; }
+.pie-autor { display: flex; flex-direction: column; gap: .1rem; }
+.pie-autor strong { color: var(--texto); font-size: .95rem; }
+.pie-enlaces { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pie-boton { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--borde);
+    color: var(--texto); font-weight: 600; font-size: .85rem; text-decoration: none; background: var(--superficie); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.pie-boton:hover { transform: translateY(-1px); box-shadow: var(--sombra-alta); border-color: var(--texto-3); }
+.pie-boton svg, .boton-linkedin svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pie-linkedin { background: #0a66c2; border-color: #0a66c2; color: #fff; }
+.pie-linkedin:hover { border-color: #0a66c2; filter: brightness(1.1); }
+.pie-fuentes { width: 100%; margin: .4rem 0 0; padding-top: .7rem; border-top: 1px dashed var(--borde); font-size: .75rem; color: var(--texto-3); }
+.boton-linkedin { display: inline-flex; align-items: center; gap: .4rem; background: #0a66c2; color: #fff; border-radius: 10px; padding: .38rem .75rem;
+    font-size: .84rem; font-weight: 600; text-decoration: none; }
+.boton-linkedin:hover { filter: brightness(1.1); }
+@media (max-width: 900px) {
+    footer { grid-column: 1 / -1; padding: 1.1rem 1rem; }
+    .boton-linkedin span { display: none; }
+    .boton-linkedin { padding: .38rem; }
+}
+
+/* ---------- Tarjetas con más diseño ---------- */
+:root { --sombra-alta: 0 4px 10px rgb(16 24 40 / .07), 0 12px 28px rgb(16 24 40 / .08); }
+:root[data-tema="oscuro"] { --sombra-alta: 0 6px 18px rgb(0 0 0 / .45); }
+.kpi, .grafico, .receta, .hallazgo, .pbi-datos li, .filtros, .control { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.kpi { padding: 1.1rem 1.2rem 1rem; background:
+        radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--serie-1) 9%, transparent) 0%, transparent 60%), var(--superficie); }
+.kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--serie-1), color-mix(in srgb, var(--serie-1) 35%, transparent)); }
+.kpi-ok::before { background: linear-gradient(90deg, var(--bueno), color-mix(in srgb, var(--bueno) 35%, transparent)); }
+.kpi-alerta::before { background: linear-gradient(90deg, var(--alerta), color-mix(in srgb, var(--alerta) 35%, transparent)); }
+.kpi:hover, .grafico:hover, .pbi-datos li:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); border-color: color-mix(in srgb, var(--serie-1) 35%, var(--borde)); }
+.kpi-titulo { text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; font-weight: 700; color: var(--texto-3); }
+@media (min-width: 901px) { .kpi-valor { font-size: 1.95rem; } }
+.tarjeta-h { background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--serie-1) 9%, transparent), transparent 60%), var(--superficie); }
+.tarjeta-h:hover { box-shadow: var(--sombra-alta); }
+.grafico { padding: 1.15rem 1.3rem .8rem; }
+.grafico > figcaption { padding-bottom: .7rem; border-bottom: 1px dashed var(--borde); }
+.grafico-titulo { position: relative; padding-left: .75rem; font-weight: 700; }
+.grafico-titulo::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 4px; border-radius: 2px; background: var(--serie-1); }
+.mapa-avisos .grafico-titulo::before { background: var(--serie-2); }
+.receta .grafico-titulo::before { background: var(--serie-1); }
+.pbi-datos li { background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--serie-1) 10%, transparent), transparent 55%), var(--superficie); }
+.pbi-datos b { background: var(--serie-1-suave); border-radius: 10px; padding: .1rem .5rem; text-align: center; }
+.hallazgo { box-shadow: var(--sombra-alta); }
+.receta { background: linear-gradient(135deg, color-mix(in srgb, var(--serie-1) 6%, var(--superficie)), var(--superficie) 45%); }
+.filtros { background: linear-gradient(180deg, var(--superficie), color-mix(in srgb, var(--serie-1) 3%, var(--superficie))); }
+@media (prefers-reduced-motion: reduce) { .kpi:hover, .grafico:hover, .pbi-datos li:hover { transform: none; } }
+
+/* ---------- Barra superior ---------- */
+.barra-superior { padding: .65rem 1.4rem; box-shadow: 0 1px 0 var(--borde), 0 6px 20px rgb(16 24 40 / .05); border-bottom: 0; }
+.barra-superior::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: linear-gradient(90deg, var(--serie-1), #1757ac 40%, var(--serie-2) 75%, transparent); opacity: .85; }
+.logo { width: 34px; height: 34px; filter: drop-shadow(0 3px 6px rgb(23 87 172 / .35)); transition: transform .2s; }
+.marca:hover .logo { transform: rotate(-6deg) scale(1.05); }
+.marca-texto { font-size: 1.08rem; background: linear-gradient(90deg, var(--texto), var(--serie-1-fuerte)); -webkit-background-clip: text; background-clip: text;
+    color: transparent; }
+.marca-texto small { -webkit-text-fill-color: var(--texto-2); border-left: 1px solid var(--borde); padding-left: .6rem; margin-left: .6rem; }
+.aviso-datos { background: var(--bueno-suave); border-color: color-mix(in srgb, var(--bueno) 30%, transparent); color: var(--texto); font-weight: 600; }
+.aviso-datos i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bueno) 25%, transparent); }
+.boton-linkedin { box-shadow: 0 3px 10px rgb(10 102 194 / .3); transition: transform .15s, filter .15s; }
+.boton-linkedin:hover { transform: translateY(-1px); }
+.boton-tema { width: 36px; height: 36px; border-radius: 50%; background: var(--superficie-2); transition: transform .3s, color .15s; }
+.boton-tema:hover { transform: rotate(25deg); }
+
+/* ---------- Barra lateral ---------- */
+.menu { background: linear-gradient(180deg, var(--superficie), color-mix(in srgb, var(--serie-1) 4%, var(--superficie)) 70%, var(--superficie)); padding: 1rem .8rem; }
+.menu-grupo { display: flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--texto-3); }
+.menu-grupo::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--serie-1); opacity: .7; }
+.menu-grupo:nth-of-type(2)::before { background: var(--serie-2); }
+.menu-grupo:nth-of-type(3)::before { background: var(--texto-3); }
+.menu a { position: relative; font-weight: 500; transition: background .15s, color .15s, padding-left .15s; }
+.menu a .icono { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: var(--superficie-2); border: 1px solid var(--borde);
+    transition: background .15s, color .15s, border-color .15s; }
+.menu a:hover { padding-left: .9rem; }
+.menu a:hover .icono { border-color: var(--serie-1); color: var(--serie-1-fuerte); }
+.menu a.active { background: linear-gradient(90deg, var(--serie-1-suave), transparent); color: var(--serie-1-fuerte); font-weight: 700; }
+.menu a.active::before { content: ""; position: absolute; left: -.8rem; top: 20%; bottom: 20%; width: 4px; border-radius: 0 4px 4px 0; background: var(--serie-1); }
+.menu a.active .icono { background: var(--serie-1); border-color: var(--serie-1); color: #fff; box-shadow: 0 3px 8px rgb(43 125 233 / .35); }
+.menu-autor { margin-top: auto; display: flex; align-items: center; gap: .6rem; padding: .7rem; border-radius: 12px; border: 1px solid var(--borde);
+    background: var(--superficie); box-shadow: var(--sombra); font-size: .78rem; }
+.menu-autor > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.menu-autor strong { font-size: .82rem; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-autor span { color: var(--texto-3); }
+.menu-autor-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .75rem;
+    color: #fff; background: linear-gradient(135deg, #2b7de9, #1757ac); }
+.menu-autor a { flex: none; padding: .35rem; border-radius: 8px; background: #0a66c2; color: #fff; display: grid; place-items: center; }
+.menu-autor a:hover { padding: .35rem; filter: brightness(1.1); }
+.menu-autor a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) { .barra-superior { padding: .6rem 1rem; } .marca-texto small { display: none; } .menu-autor { margin-top: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .marca:hover .logo, .boton-tema:hover, .boton-linkedin:hover { transform: none; } .menu a:hover { padding-left: .7rem; } }
+.menu-autor .menu-autor-avatar { color: #fff; }
+@media (min-width: 901px) { .kpis-resumen .kpi-valor { font-size: 1.65rem; white-space: nowrap; } }
