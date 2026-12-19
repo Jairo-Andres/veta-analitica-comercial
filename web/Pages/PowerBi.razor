@@ -1,27 +1,46 @@
 @page "/powerbi"
+@inject IJSRuntime JS
 
 <PageTitle>Tablero en Power BI · Veta</PageTitle>
 
 <Encabezado Titulo="Tablero en Power BI" Etiqueta="El tablero original"
             Pregunta="Las 9 páginas del Power BI que construimos para el director comercial, tal como se ven en Power BI Desktop.">
-    Este visor web replica sus medidas y su diseño; aquí está el original. Cada página responde un objetivo de negocio (OB, ver el
+    Este visor web replica sus medidas y su diseño; <b>aquí está el original</b>. Cada página responde un objetivo de negocio (OB, ver el
     <a href="proyecto#glosario">glosario</a>) y tiene segmentadores sincronizados (filtros que se mantienen al cambiar de página)
     y botones de navegación.
 </Encabezado>
 
 <div class="pbi-intro">
     <figure class="grafico pbi-video">
-        <video src="img/powerbi/recorrido.mp4" poster="img/powerbi/resumen.webp" autoplay muted loop playsinline preload="metadata"
+        <video @ref="video" @ontimeupdate="Avanzo" src="img/powerbi/recorrido.mp4" poster="img/powerbi/resumen.webp" autoplay muted loop playsinline preload="metadata"
                aria-label="Recorrido de 30 segundos por el tablero de Power BI: inicio, resumen, mercado, precios y calidad"></video>
         <p class="grafico-fuente">Recorrido de 30 s en Power BI Desktop: botón al cuadro de control, filtro cruzado al hacer clic en una barra y cambio de página.</p>
     </figure>
+    <div class="pbi-lado">
     <ul class="pbi-datos">
-        <li><b>9</b><span>páginas: inicio, cuadro de control y 7 de análisis</span></li>
-        <li><b>42</b><span>medidas DAX (fórmulas de Power BI)</span></li>
-        <li><b>3 + 7</b><span>tablas de hechos y dimensiones en el modelo</span></li>
-        <li><b>6</b><span>segmentadores sincronizados: mes, trimestre, UEN, asesor, segmento y zona</span></li>
-        <li><b>1</b><span>parámetro «Meta mensual» que recalcula el cumplimiento</span></li>
+        <li><b>9</b><span><strong>páginas</strong>: inicio, cuadro de control y 7 de análisis</span></li>
+        <li><b>42</b><span><strong>medidas DAX</strong> (fórmulas de Power BI)</span></li>
+        <li><b>3 + 7</b><span><strong>tablas de hechos y dimensiones</strong> en el modelo</span></li>
+        <li><b>6</b><span><strong>segmentadores sincronizados</strong>: mes, trimestre, UEN, asesor, segmento y zona</span></li>
+        <li><b>1</b><span>parámetro <strong>«Meta mensual»</strong> que recalcula el cumplimiento</span></li>
     </ul>
+    <section class="pbi-ahora" aria-live="polite" aria-label="Qué se ve en el video">
+        <div class="pbi-ahora-cabeza">
+            <span class="pbi-ahora-etiqueta"><i></i>En el video ahora</span>
+            <span class="pbi-ahora-paso">@(escena + 1) de @Escenas.Length</span>
+        </div>
+        <strong class="pbi-ahora-titulo">@Escenas[escena].Titulo</strong>
+        <p>@((MarkupString)Escenas[escena].Texto)</p>
+        <ol class="pbi-ahora-pasos">
+            @for (var i = 0; i < Escenas.Length; i++)
+            {
+                var k = i;
+                <li><button class="@(i == escena ? "activo" : i < escena ? "hecho" : "")" title="@Escenas[i].Titulo"
+                            aria-label="@($"Ir a {Escenas[i].Titulo}")" @onclick="() => Ir(k)"></button></li>
+            }
+        </ol>
+    </section>
+    </div>
 </div>
 
 <h2>Las 9 páginas</h2>
@@ -77,6 +96,35 @@
         new("precios", "Precios reales", "OB6: venta nominal frente a real, inflación (IPC) y precio del m² de vivienda por zona.", "precios"),
         new("calidad", "Calidad del dato", "OB7: anulaciones, devoluciones y las facturas anuladas de mayor valor.", "calidad"),
     ];
+
+    // Escenas del video recorrido.mp4 (segundo de inicio), detectadas con el filtro de escenas de ffmpeg
+    private record Escena(double Desde, string Titulo, string Texto);
+    private static readonly Escena[] Escenas =
+    [
+        new(0, "Portada", "Un botón por sección. Con <b>Ctrl + clic</b> en <b>Ir al cuadro de control</b> se entra al tablero."),
+        new(2.7, "Cuadro de control", "Los 7 objetivos en una página: venta neta <b>$10,9 mil M</b>, cumplimiento de la meta <b>101,4 %</b> y <b>806</b> clientes activos."),
+        new(7.1, "Filtro cruzado", "Clic en la barra <b>Piedras artificiales</b>: toda la página se filtra a esa UEN. La venta baja a <b>$2,6 mil M</b> y el cumplimiento a <b>23,9 %</b>."),
+        new(12, "Ventas · OB1", "Venta neta <b>$10,95 mil M</b> en <b>4.954 facturas</b>, medidor de cumplimiento y venta acumulada. Un marcador cambia entre <b>gráfico y tabla</b>."),
+        new(15.7, "Mercado · OB5", "<b>10.080 avisos</b> de vivienda en un mapa de <b>Azure Maps</b>, <b>7,1 %</b> de proyectos nuevos y la estacionalidad de avisos frente a ventas."),
+        new(23, "Precios reales · OB6", "Con el IPC, la venta pasa a pesos de dic-2022: <b>$11,47 mil M</b>. Y el <b>peso de la piedra</b> en el precio del m² por zona."),
+        new(26.7, "Calidad del dato · OB7", "Solo el <b>2,89 %</b> de las líneas se anula, pero es el <b>62,4 %</b> del valor: casi todo por <b>una sola factura</b> mal digitada."),
+    ];
+
+    private ElementReference video;
+    private int escena;
+
+    private async Task Avanzo()
+    {
+        var t = await JS.InvokeAsync<double>("vetaVideo.tiempo", video);
+        var nueva = Array.FindLastIndex(Escenas, e => e.Desde <= t + 0.05);
+        if (nueva >= 0 && nueva != escena) escena = nueva;
+    }
+
+    private async Task Ir(int i)
+    {
+        escena = i;
+        await JS.InvokeVoidAsync("vetaVideo.ir", video, Escenas[i].Desde + 0.1);
+    }
 
     private int indice = 1;
     private Pagina actual => Paginas[indice];

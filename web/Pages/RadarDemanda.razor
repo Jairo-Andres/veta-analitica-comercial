@@ -20,9 +20,9 @@ else
     <Encabezado Etiqueta="En vivo · datos públicos" Tono="mercado" Titulo="Radar de demanda de acabados · Cartagena"
                 Pregunta="¿Viene más o menos trabajo de acabados en los próximos meses?">
         <ChildContent>
-        Una sala de piedra vende cuando las obras llegan a acabados. Este índice combina datos públicos que se mueven antes:
+        <b>Una sala de piedra vende cuando las obras llegan a acabados.</b> Este índice combina datos públicos que se mueven antes:
         licencias de construcción y despachos de cemento (DANE, Departamento Administrativo Nacional de Estadística), el dólar (TRM, Tasa Representativa del Mercado) y el costo de construir (ICOCED, Índice de Costos de la Construcción de Edificaciones).
-        Airflow lo recalcula solo cuando una fuente publica un mes nuevo.
+        Airflow lo <b>recalcula solo cuando una fuente publica un mes nuevo</b>.
         </ChildContent>
         <Lateral><Receta Pasos="Recetas.Radar" /></Lateral>
     </Encabezado>
@@ -94,13 +94,13 @@ else
 
     <Hallazgo Id="R1" Titulo="La licencia anticipa la obra, no la venta inmediata" Tono="mercado"
               Accion="Usar las licencias de estratos altos para planear compras de piedra importada con un año de anticipación.">
-        El metraje licenciado se parece más a los despachos de cemento de @mejor.Meses meses después que a los del mismo mes
+        El metraje licenciado se parece más a los despachos de cemento de <b>@mejor.Meses meses después</b> que a los del mismo mes
         (correlación @Num(mejor.Correlacion, 2), moderada). Para la sala, una ola de licencias en estratos altos es una señal
-        de que viene trabajo de acabados en algo más de un año.
+        de que <b>viene trabajo de acabados en algo más de un año</b>.
     </Hallazgo>
     <Hallazgo Id="R2" Titulo="El índice está arriba, pero la señal más adelantada se apagó" Tono="alerta"
               Accion="Cuidar el inventario importado para 2027 y buscar obras comerciales y hoteleras que compensen.">
-        Entre enero y @Mes(r.Resumen.Hasta)[..3].ToLower() de @a se licenciaron @Num(viv / 1000) mil m² de vivienda en Cartagena,
+        Entre enero y @Mes(r.Resumen.Hasta)[..3].ToLower() de @a se licenciaron <b>@Num(viv / 1000) mil m²</b> de vivienda en Cartagena,
         @Pct(Math.Abs(viv / vivAnt - 1), 0) @(viv < vivAnt ? "menos" : "más") que en el mismo periodo de @(a - 1); en estratos 4-6 la variación es
         @(alto < altoAnt ? "−" : "+")@Pct(Math.Abs(alto / altoAnt - 1), 0). El índice se sostiene por el cemento y un dólar más barato, que reflejan
         obras ya en curso. Con el rezago de @mejor.Meses meses, la caída de licencias anticipa menos obras para acabados hacia @(a + 1)-@(a + 2).

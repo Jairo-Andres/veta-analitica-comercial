@@ -72,7 +72,7 @@
     <Encabezado Titulo="Ventas" Pregunta="¿Cómo se comportan las ventas mes a mes y frente a la meta?"
                 Objetivo="OB1" Meta="meta mensual cumplida en 10 de 12 meses">
         <ChildContent>
-            Venta neta de cada mes frente a una meta mensual. La meta es un parámetro: muévela con el control de abajo y el gráfico
+            <b>Venta neta de cada mes frente a una meta mensual.</b> La meta es un parámetro: muévela con el control de abajo y el gráfico
             se recalcula, igual que en el Power BI.
         </ChildContent>
         <Lateral><Receta Pasos="Recetas.Ventas" /></Lateral>
@@ -106,8 +106,8 @@
 
     <Hallazgo Id="H1" Titulo="El año se mueve a saltos: marzo y diciembre"
               Accion="Preparar inventario y asesores para marzo y diciembre; revisar por qué mayo cae.">
-        Diciembre crece @Pct(d.VentasMes[^1].VarPct) frente a noviembre y marzo @Pct(d.VentasMes[2].VarPct) frente a febrero.
-        Un promedio mensual esconde esos picos: la meta debería ser estacional.
+        <b>Diciembre</b> crece <b>@Pct(d.VentasMes[^1].VarPct)</b> frente a noviembre y <b>marzo</b> <b>@Pct(d.VentasMes[2].VarPct)</b> frente a febrero.
+        Un promedio mensual esconde esos picos: <b>la meta debería ser estacional</b>.
     </Hallazgo>
 
     <p class="nota">* Montos anonimizados: todos los pesos están multiplicados por un mismo factor secreto. Porcentajes, variaciones y rankings son los reales.</p>

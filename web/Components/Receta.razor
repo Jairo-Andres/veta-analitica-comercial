@@ -31,7 +31,7 @@
             <div class="receta-detalle @(i == activo ? "visible" : "")" role="tabpanel" id="@($"{id}-p{i}")"
                  aria-labelledby="@($"{id}-t{i}")" aria-hidden="@(i == activo ? "false" : "true")">
                 <span class="receta-paso-n">Paso @(i + 1) de @Pasos.Count · @a.Titulo</span>
-                <p>@a.Detalle</p>
+                <p>@((MarkupString)a.Detalle)</p>
                 @if (a.Barras is { Count: > 0 })
                 {
                     <ul class="receta-barras" aria-label="Peso de cada componente">

@@ -7,7 +7,7 @@
     <Encabezado Titulo="Calidad del dato" Pregunta="¿Cuántas ventas se anulan o devuelven y dónde se originan?"
                 Objetivo="OB7" Meta="anulación menor a 1 % y cero líneas genéricas o sin UEN (unidad de negocio)">
         <ChildContent>
-        Una línea anulada es una factura reversada por una nota crédito idéntica (mismo cliente, producto, cantidad y precio).
+        Una <b>línea anulada</b> es una factura reversada por una <b>nota crédito idéntica</b> (mismo cliente, producto, cantidad y precio).
         </ChildContent>
         <Lateral><Receta Pasos="Recetas.Calidad" /></Lateral>
     </Encabezado>
@@ -25,9 +25,9 @@
 
     <Hallazgo Id="H7" Titulo="Una sola factura explica casi todo lo anulado" Tono="alerta"
               Accion="Validar en el sistema de facturación precios unitarios fuera de rango antes de emitir.">
-        La factura @d.AnuladasTop[0].Documento del @d.AnuladasTop[0].Fecha se registró con un precio unitario de miles de millones,
-        un error de digitación que luego se reversó. Pesa @Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado) del valor anulado del año.
-        Por número de líneas, la tasa de anulación es solo @Pct(d.Kpis.TasaAnulacionLineas).
+        La factura @d.AnuladasTop[0].Documento del @d.AnuladasTop[0].Fecha se registró con un <b>precio unitario de miles de millones</b>,
+        un error de digitación que luego se reversó. Pesa <b>@Pct(d.AnuladasTop[0].Valor / d.Kpis.ValorAnulado)</b> del valor anulado del año.
+        Por número de líneas, la tasa de anulación es solo <b>@Pct(d.Kpis.TasaAnulacionLineas)</b>.
     </Hallazgo>
 
     @if (d.Calidad is { } c)

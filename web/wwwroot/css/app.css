@@ -544,3 +544,34 @@ code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-siz
 .mapa-leyenda i { width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--superficie), 0 0 0 3px var(--borde); }
 .mapa-datos li { background: var(--fondo); border-radius: 0 8px 8px 0; padding: .45rem .7rem; }
 .mapa-datos b { color: var(--serie-2); }
+
+/* ---------- Énfasis: negritas y selección visible ---------- */
+.bajada b, .receta-detalle b, .hallazgo p b, .pbi-datos strong, .pbi-ahora b { font-weight: 700; color: var(--texto); }
+.hallazgo p b { color: var(--serie-1-fuerte); }
+.hallazgo-mercado p b { color: var(--serie-2); }
+.hallazgo-alerta p b { color: var(--alerta, #d93f3f); }
+.hallazgo-accion { font-weight: 500; }
+.filtros label > span { font-weight: 700; color: var(--texto-2); }
+.filtros select.activo { border-color: var(--serie-1); background-color: var(--serie-1-suave); color: var(--serie-1-fuerte); font-weight: 700;
+    box-shadow: 0 0 0 3px var(--serie-1-suave); }
+.filtros .boton-sec { border-color: var(--serie-1); color: var(--serie-1-fuerte); font-weight: 700; }
+.kpi-titulo, .kpi > span:first-child { font-weight: 600; }
+/* Power BI: datos y tarjeta sincronizada con el video */
+.pbi-lado { display: flex; flex-direction: column; gap: .8rem; }
+.pbi-ahora { background: var(--superficie); border: 1.5px solid var(--serie-1); border-left-width: 5px; border-radius: var(--radio); box-shadow: var(--sombra);
+    padding: .85rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.pbi-ahora-cabeza { display: flex; justify-content: space-between; align-items: center; }
+.pbi-ahora-etiqueta { display: inline-flex; align-items: center; gap: .45rem; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--serie-1-fuerte); }
+.pbi-ahora-etiqueta i { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; animation: pbi-vivo 1.4s ease-in-out infinite; }
+.pbi-ahora-paso { font-size: .75rem; color: var(--texto-3); font-variant-numeric: tabular-nums; }
+.pbi-ahora-titulo { font-size: 1.1rem; color: var(--texto); }
+.pbi-ahora p { margin: 0; font-size: .88rem; color: var(--texto-2); line-height: 1.5; min-height: 4.4em; }
+.pbi-ahora-pasos { list-style: none; margin: .3rem 0 0; padding: 0; display: flex; gap: .35rem; }
+.pbi-ahora-pasos li { flex: 1; }
+.pbi-ahora-pasos button { width: 100%; height: 7px; border: 0; border-radius: 4px; background: var(--borde); cursor: pointer; padding: 0; }
+.pbi-ahora-pasos button.hecho { background: var(--serie-1-suave); }
+.pbi-ahora-pasos button.activo { background: var(--serie-1); }
+.pbi-ahora-pasos button:focus-visible { outline: 2px solid var(--serie-1); outline-offset: 2px; }
+@keyframes pbi-vivo { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .pbi-ahora-etiqueta i { animation: none; } }

@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="css/app.css" />
     <script>
         // Tema antes de pintar (sin parpadeo): lo guardado por el usuario o, si no hay, el del sistema.
+        window.vetaVideo = {
+            tiempo: v => v.currentTime,
+            ir: (v, t) => { v.currentTime = t; v.play(); }
+        };
         window.vetaTema = {
             poner(t) { document.documentElement.dataset.tema = t; },
             alternar() {

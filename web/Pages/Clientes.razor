@@ -7,8 +7,8 @@
     <Encabezado Titulo="Clientes" Pregunta="¿Qué clientes sostienen la venta?"
                 Objetivo="OB4" Meta="55 % de clientes con compra en 2 o más meses">
         <ChildContent>
-            Los clientes también están anonimizados. Se separan en empresas y personas naturales para ver quién sostiene la venta
-            y cuántos vuelven a comprar.
+            Los clientes también están anonimizados. Se separan en <b>empresas y personas naturales</b> para ver quién sostiene la venta
+            y <b>cuántos vuelven a comprar</b>.
         </ChildContent>
         <Lateral><Receta Pasos="Recetas.Clientes" /></Lateral>
     </Encabezado>
@@ -81,7 +81,7 @@
 
     <Hallazgo Id="H4" Titulo="Pocas empresas, mucha venta"
               Accion="Programa de cuentas clave para las 32 empresas y una campaña para que las personas vuelvan.">
-        @d.Pareto.Clientes80 clientes explican el 80 % de la venta, y las empresas aportan @Pct(d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion)
+        <b>@d.Pareto.Clientes80 clientes</b> explican el <b>80 %</b> de la venta, y las empresas aportan <b>@Pct(d.Segmentos.FirstOrDefault(s => s.Nombre.StartsWith("Empresa"))?.Participacion)</b>
         con menos de la mitad de los clientes.
     </Hallazgo>
 </Cargando>

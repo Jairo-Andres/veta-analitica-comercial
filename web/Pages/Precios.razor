@@ -7,7 +7,7 @@
     <Encabezado Titulo="Precios reales" Pregunta="¿Cuánto vale la venta sin inflación y qué peso tiene la piedra en el m²?"
                 Objetivo="OB6" Meta="+5 % de venta real y precio por m² al ritmo del IPC (inflación)">
         <ChildContent>
-        Las ventas se llevan a pesos de diciembre de 2022 con el IPC (Índice de Precios al Consumidor) del DANE (Departamento Administrativo Nacional de Estadística).
+        Las ventas se llevan a <b>pesos de diciembre de 2022</b> con el IPC (Índice de Precios al Consumidor) del DANE (Departamento Administrativo Nacional de Estadística).
         </ChildContent>
         <Lateral><Receta Pasos="Recetas.Precios" /></Lateral>
     </Encabezado>
@@ -29,8 +29,8 @@
 
     <Hallazgo Id="H6" Titulo="Parte del crecimiento es inflación"
               Accion="Fijar la meta en pesos reales para que una inflación alta no parezca un buen año.">
-        Con una inflación de @Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) % al cierre del año, el crecimiento real del segundo semestre
-        es @Pct(Crec(d, m => m.VentaReal)) y no @Pct(Crec(d, m => m.VentaNeta)).
+        Con una inflación de <b>@Num(d.VentasMes[^1].IpcVarAnual ?? 0, 1) %</b> al cierre del año, el crecimiento real del segundo semestre
+        es <b>@Pct(Crec(d, m => m.VentaReal))</b> y no @Pct(Crec(d, m => m.VentaNeta)).
     </Hallazgo>
 </Cargando>
 

@@ -5,7 +5,7 @@
 <section class="filtros" aria-label="Filtros">
     <label>
         <span>Trimestre</span>
-        <select value="@(F.Trimestre?.ToString() ?? "")" @onchange="e => F.PonerTrimestre(Entero(e))">
+        <select class="@(F.Trimestre is not null ? "activo" : "")" value="@(F.Trimestre?.ToString() ?? "")" @onchange="e => F.PonerTrimestre(Entero(e))">
             <option value="">Todos</option>
             @for (var t = 1; t <= 4; t++)
             {
@@ -15,7 +15,7 @@
     </label>
     <label>
         <span>Mes</span>
-        <select value="@(F.Mes?.ToString() ?? "")" @onchange="e => F.PonerMes(Entero(e))">
+        <select class="@(F.Mes is not null ? "activo" : "")" value="@(F.Mes?.ToString() ?? "")" @onchange="e => F.PonerMes(Entero(e))">
             <option value="">Todos</option>
             @foreach (var m in MesesDisponibles)
             {
@@ -25,7 +25,7 @@
     </label>
     <label>
         <span>UEN (unidad de negocio)</span>
-        <select value="@(F.Uen ?? "")" @onchange="e => F.PonerUen(Texto(e))">
+        <select class="@(F.Uen is not null ? "activo" : "")" value="@(F.Uen ?? "")" @onchange="e => F.PonerUen(Texto(e))">
             <option value="">Todas</option>
             @foreach (var u in Datos.Uen)
             {
@@ -35,7 +35,7 @@
     </label>
     <label>
         <span>Asesor</span>
-        <select value="@(F.Asesor ?? "")" @onchange="e => F.PonerAsesor(Texto(e))">
+        <select class="@(F.Asesor is not null ? "activo" : "")" value="@(F.Asesor ?? "")" @onchange="e => F.PonerAsesor(Texto(e))">
             <option value="">Todos</option>
             @foreach (var a in Datos.Asesores)
             {
