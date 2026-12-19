@@ -16,3 +16,4 @@ _privado/
 # Radar: anexos descargados del DANE y almacén local (se regeneran con Airflow)
 data/descargas/
 data/almacen/
+publicado/
