@@ -6,7 +6,7 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 **[Ver la demo en vivo](https://veta-analitica.vercel.app)**
 
-![Recorrido de 20 segundos por la demo: resumen, radar de demanda, mercado, asesores y salud del pipeline](docs/img/demo.gif)
+![Recorrido de 20 segundos por la demo: proceso animado, filtros por trimestre y unidad de negocio, asesores, radar de demanda y tema oscuro](docs/img/demo.gif)
 
 | | |
 |---|---|
