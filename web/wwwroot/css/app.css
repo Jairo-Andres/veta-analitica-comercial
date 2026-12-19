@@ -758,3 +758,39 @@ footer { align-items: center; padding: 1.3rem 2.25rem; }
 .portada-historia strong { color: #fff; }
 .portada { align-items: start; }
 .portada-cifras { align-self: center; }
+
+/* ---------- Cómo se hizo: tarjeta con más diseño ---------- */
+.proceso { position: relative; overflow: hidden; padding: 1.3rem 1.4rem 1.4rem;
+    background: radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--serie-1) 8%, transparent), transparent 60%),
+                radial-gradient(60% 120% at 100% 100%, color-mix(in srgb, var(--serie-2) 8%, transparent), transparent 60%), var(--superficie); }
+.proceso::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #2b7de9, #6f5be0 50%, #f08a24); }
+.proceso-cabeza { align-items: flex-start; margin-bottom: 1.1rem; }
+.proceso-cabeza .grafico-titulo { font-size: 1.1rem; }
+.proceso-sub { display: block; margin-top: .2rem; font-size: .85rem; color: var(--texto-2); }
+.proceso-cabeza a { padding: .35rem .7rem; border-radius: 99px; border: 1px solid var(--borde); background: var(--superficie); white-space: nowrap; }
+.proceso-cabeza a:hover { border-color: var(--serie-1); }
+.proceso-pasos li { --c: #2b7de9; padding: 1rem .95rem .9rem; gap: .4rem; background: var(--superficie); border-top: 3px solid var(--c); overflow: hidden; }
+.proceso-pasos li:nth-child(2) { --c: #4a6fe6; }
+.proceso-pasos li:nth-child(3) { --c: #6f5be0; }
+.proceso-pasos li:nth-child(4) { --c: #b5609a; }
+.proceso-pasos li:nth-child(5) { --c: #f08a24; }
+.proceso-numero { position: absolute; top: .3rem; right: .6rem; font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+    color: color-mix(in srgb, var(--c) 16%, transparent); }
+.proceso-icono svg { width: 40px; height: 40px; padding: 8px; border-radius: 12px; stroke: #fff; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 65%, #000));
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 35%, transparent); }
+.proceso-pasos li b { font-size: .98rem; margin-top: .2rem; }
+.proceso-detalle { font-size: .8rem; color: var(--texto-2); line-height: 1.45; }
+.proceso-tec { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .45rem; }
+.proceso-tec i { font-style: normal; font-size: .68rem; font-weight: 700; padding: .1rem .5rem; border-radius: 99px;
+    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+.proceso-pasos li:not(:last-child)::after { height: 3px; border-radius: 2px; top: 2.2rem; }
+.proceso-pasos li:not(:last-child)::before { content: ""; position: absolute; z-index: 1; top: calc(2.2rem - 5px); right: -1.05rem; width: 8px; height: 8px;
+    border-top: 3px solid var(--borde); border-right: 3px solid var(--borde); transform: rotate(45deg); }
+.proceso-pasos { overflow: visible; }
+.proceso-pasos li { overflow: visible; }
+@keyframes paso-activo {
+    0%, 18% { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--superficie)); transform: translateY(-4px);
+        box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 25%, transparent); }
+    22%, 100% { border-color: var(--borde); border-top-color: var(--c); background: var(--superficie); transform: none; box-shadow: var(--sombra); }
+}
+@media (max-width: 1000px) { .proceso-pasos li::before { display: none; } }
