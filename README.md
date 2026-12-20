@@ -6,7 +6,7 @@ Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de
 
 **[Ver la demo en vivo](https://veta-analitica.vercel.app)** · **[Ver el tablero de Power BI](https://veta-analitica.vercel.app/powerbi)**
 
-![Recorrido de 20 segundos por la demo: proceso animado, filtros por trimestre y unidad de negocio, asesores, radar de demanda y tema oscuro](docs/img/demo.gif)
+![Recorrido de 30 segundos por la demo: portada con la historia del proyecto, hallazgos, asesores con filtro, mapa de avisos de Cartagena, página del Power BI, tema oscuro y radar de demanda](docs/img/demo.gif)
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ Nueve páginas, una por objetivo de negocio, con segmentadores sincronizados, me
 
 ![Recorrido de 30 segundos por el Power BI: portada, cuadro de control, filtro cruzado al hacer clic en una barra y páginas de mercado, precios y calidad](docs/img/powerbi_recorrido.gif)
 
-![Resumen del visor web](docs/img/web_home.png)
+![Portada del visor web: qué se hizo, por qué y el año 2022 en cifras](docs/img/web_home.png)
 
 ## El problema
 
@@ -93,12 +93,15 @@ En la página **Radar de demanda** del visor, el panel de escenarios deja mover 
 
 ![Radar de demanda](docs/img/web_radar.png)
 
-<details><summary>Más capturas (modo oscuro, clientes, calidad, pipeline)</summary>
+<details><summary>Más capturas (modo oscuro, mercado, asesores, clientes, calidad, pipeline, Power BI)</summary>
 
 ![Radar en modo oscuro](docs/img/web_radar_oscuro.png)
+![Mercado: mapa de avisos de vivienda sobre OpenStreetMap](docs/img/web_mercado.png)
+![Fuerza de ventas](docs/img/web_asesores.png)
 ![Clientes](docs/img/web_clientes.png)
 ![Calidad del dato](docs/img/web_calidad.png)
 ![Salud del pipeline](docs/img/web_pipeline.png)
+![Página del tablero en Power BI dentro del visor](docs/img/web_powerbi.png)
 
 </details>
 
