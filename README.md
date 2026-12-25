@@ -1,10 +1,14 @@
 # Veta · Analítica de ventas y demanda de acabados en piedra
 
+[![CI](https://github.com/Jairo-Andres/veta-analitica-comercial/actions/workflows/ci.yml/badge.svg)](https://github.com/Jairo-Andres/veta-analitica-comercial/actions/workflows/ci.yml)
+[![Radar en vivo](https://github.com/Jairo-Andres/veta-analitica-comercial/actions/workflows/radar.yml/badge.svg)](https://github.com/Jairo-Andres/veta-analitica-comercial/actions/workflows/radar.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1A7F37)](LICENSE)
+
 Proyecto de analítica de punta a punta sobre un caso real: la sala de ventas de una empresa de piedra natural y sintética en Cartagena (Colombia). Cruza las ventas de 2022 con la oferta de vivienda de la ciudad y la inflación para responder qué vende, quién lo vende, a quién, cuándo y con qué calidad de registro.
 
 **Veta** es el nombre del proyecto: la veta es la línea natural del mármol. La empresa real no se nombra. Los datos de ventas son reales, pero están anonimizados ([cómo](#anonimización-con-lógica)).
 
-**[Ver la demo en vivo](https://veta-analitica.vercel.app)** · **[Ver el tablero de Power BI](https://veta-analitica.vercel.app/powerbi)**
+**[Ver la demo en vivo](https://veta-analitica.vercel.app)** · **[Ver el tablero de Power BI](https://veta-analitica.vercel.app/powerbi)** · [English](#english)
 
 ![Recorrido de 30 segundos por la demo: portada con la historia del proyecto, hallazgos, asesores con filtro, mapa de avisos de Cartagena, página del Power BI, tema oscuro y radar de demanda](docs/img/demo.gif)
 
@@ -22,7 +26,28 @@ Nueve páginas, una por objetivo de negocio, con segmentadores sincronizados, me
 
 ![Recorrido de 30 segundos por el Power BI: portada, cuadro de control, filtro cruzado al hacer clic en una barra y páginas de mercado, precios y calidad](docs/img/powerbi_recorrido.gif)
 
+<details><summary>Ver tres páginas del tablero</summary>
+
+![Resumen del negocio](docs/img/powerbi_resumen.jpg)
+
+| Mercado inmobiliario | Precios reales |
+|---|---|
+| ![Mercado](docs/img/powerbi_mercado.jpg) | ![Precios reales](docs/img/powerbi_precios.jpg) |
+
+</details>
+
 ![Portada del visor web: qué se hizo, por qué y el año 2022 en cifras](docs/img/web_home.png)
+
+## Tecnologías
+
+| Parte | Con qué |
+|---|---|
+| Pipeline | Python 3.11+ · pandas · PyArrow · Apache Airflow 3 (DAGs y *Assets*) |
+| Almacenamiento | DuckDB con *upsert* · modelo estrella en CSV |
+| Tablero | Power BI (`.pbip`) · DAX |
+| Visor web | Blazor WebAssembly en .NET 10 · C# · SVG propio, sin librerías de gráficos |
+| Calidad | pytest · 24 chequeos de datos en cada ejecución |
+| Infraestructura | Docker · GitHub Actions · Vercel |
 
 ## El problema
 
@@ -60,16 +85,6 @@ Cada hallazgo termina en una decisión y en un indicador que el tablero ya mide,
 | H7 | Exigir una segunda revisión a toda factura cuyo precio unitario salga del rango normal de su producto, antes de emitirla. | Una sola factura mal digitada explicó el 97,2 % del valor anulado del año: ese tipo de error se detiene antes de distorsionar las cifras. | Tasa de anulación y valor anulado por mes |
 
 El radar es una señal, no un pronóstico validado: ver [limitaciones](#limitaciones-y-validación).
-
-### Tablero en Power BI
-
-El mismo sistema visual que el visor web. El recorrido animado está [arriba](#el-tablero-en-power-bi) y la galería completa, en [/powerbi](https://veta-analitica.vercel.app/powerbi).
-
-![Resumen del negocio](docs/img/powerbi_resumen.jpg)
-
-| Mercado inmobiliario | Precios reales |
-|---|---|
-| ![Mercado](docs/img/powerbi_mercado.jpg) | ![Precios reales](docs/img/powerbi_precios.jpg) |
 
 ## Radar de demanda (datos públicos, en vivo)
 
@@ -232,3 +247,21 @@ Parte del proyecto final de Visualización de Datos (Pontificia Universidad Jave
 Fuentes públicas: DANE ([ELIC](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/licencias-de-construccion), [cemento gris](https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/estadisticas-de-cemento-gris), [ICOCED](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-costos-de-la-construccion-de-edificaciones-icoced)), [TRM en datos.gov.co](https://www.datos.gov.co/d/32sa-8pi3), Properati Colombia (avisos 2020-2021, [dataset *Colombian properties* en Kaggle](https://www.kaggle.com/datasets/lauramartinezortiz/colombian-properties)) e [IPC del DANE](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-inflacion/indice-de-precios-al-consumidor-ipc).
 
 Código bajo licencia [MIT](LICENSE); los datos tienen la nota de uso que está al final de ese archivo.
+
+---
+
+## English
+
+**End-to-end analytics on a real case:** the showroom of a natural and engineered stone company in Cartagena, Colombia. It combines 2022 sales with the city's housing supply and inflation to answer what sells, who sells it, to whom, when, and how reliable the records are. The company is never named and the sales data is anonymized; percentages and trends are the real ones.
+
+- **Dashboard:** 9 Power BI pages on a star schema, also [viewable on the web](https://veta-analitica.vercel.app/powerbi).
+- **Web viewer:** Blazor WebAssembly with hand-made SVG charts, dark mode and mobile support.
+- **Pipeline:** Python and pandas orchestrated with Apache Airflow 3, with 24 data-quality checks.
+- **Demand radar:** six public sources stored in DuckDB feed a leading index of construction demand. It is a context signal, not a validated forecast: only 12 months of sales were available.
+- **Findings:** three advisors account for 93.4% of sales, and 32 of 811 customers explain 80% of them.
+
+Run the pipeline with `pip install -r requirements-dev.txt && python -m etl.pipeline`. The original Power BI dashboard was a university project by a team of three; the anonymization, pipeline, radar, web viewer and redesign are by Jairo Andrés Sierra.
+
+---
+
+Hecho por [Jairo Sierra](https://www.linkedin.com/in/jairo-andres31-analyst) · parte de su [portafolio](https://portafolio-jairo-sierra.vercel.app)
